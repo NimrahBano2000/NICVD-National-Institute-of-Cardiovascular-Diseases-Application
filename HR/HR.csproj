@@ -1,0 +1,342 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{170E3D3F-6185-43A7-AC66-E4ABEF439403}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>HRMS</RootNamespace>
+    <AssemblyName>HRMS</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MetroFramework, Version=1.2.0.3, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroFramework.RunTime.1.2.0.3\lib\net40-Client\MetroFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="MetroFramework.Design, Version=1.2.0.3, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroFramework.Design.1.2.0.3\lib\net40\MetroFramework.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MetroFramework.Fonts, Version=1.2.0.3, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroFramework.Fonts.1.2.0.3\lib\net40\MetroFramework.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Telerik.WinControls, Version=2022.2.622.40, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL">
+      <HintPath>..\..\ERP05122023\Debug\Telerik.WinControls.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.WinControls.GridView, Version=2022.2.622.40, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL">
+      <HintPath>..\..\ERP05122023\Debug\Telerik.WinControls.GridView.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.WinControls.UI, Version=2022.2.622.40, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL">
+      <HintPath>..\..\ERP05122023\Debug\Telerik.WinControls.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="TelerikCommon, Version=2022.2.622.40, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL">
+      <HintPath>..\..\ERP05122023\Debug\TelerikCommon.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\BLL\Advertisement.cs" />
+    <Compile Include="Classes\BLL\AdvertisementDetail.cs" />
+    <Compile Include="Classes\BLL\Candidate.cs" />
+    <Compile Include="Classes\BLL\CandidateEvaluation.cs" />
+    <Compile Include="Classes\BLL\Employee.cs" />
+    <Compile Include="Classes\BLL\EmployeeBeneficiaries.cs" />
+    <Compile Include="Classes\BLL\EmployeeDependants.cs" />
+    <Compile Include="Classes\BLL\EmploymentHistoryDetail.cs" />
+    <Compile Include="Classes\BLL\Leaves.cs" />
+    <Compile Include="Classes\BLL\QualificationsDetail.cs" />
+    <Compile Include="Classes\DLL\CandidateDB.cs" />
+    <Compile Include="Classes\BLL\PositionApprovalCycle.cs" />
+    <Compile Include="Classes\BLL\AdvertisementNewspaperMapping.cs" />
+    <Compile Include="Classes\BLL\PositionCertifiacteMapping.cs" />
+    <Compile Include="Classes\BLL\PositionDiplomaMapping.cs" />
+    <Compile Include="Classes\BLL\PositionQualificationMapping.cs" />
+    <Compile Include="Classes\BLL\PositionRequirements.cs" />
+    <Compile Include="Classes\DLL\AdvertisementDB.cs" />
+    <Compile Include="Classes\DLL\AdvertisementDetailDB.cs" />
+    <Compile Include="Classes\DLL\CandidateEvaluationDB.cs" />
+    <Compile Include="Classes\DLL\EmployeeBeneficiariesDB.cs" />
+    <Compile Include="Classes\DLL\EmployeeDB.cs" />
+    <Compile Include="Classes\DLL\EmployeeDependentsDB.cs" />
+    <Compile Include="Classes\DLL\EmploymentHistoryDetailDB.cs" />
+    <Compile Include="Classes\DLL\HRMasterDataDB.cs" />
+    <Compile Include="Classes\DLL\LeavesDB.cs" />
+    <Compile Include="Classes\DLL\PositionApprovalCycleDB.cs" />
+    <Compile Include="Classes\DLL\PositionRequirementsDB.cs" />
+    <Compile Include="Classes\BLL\HRMasterData.cs" />
+    <Compile Include="Classes\DLL\QualificationsDetailDB.cs" />
+    <Compile Include="Transactions\Approvals\frmEDPositionsApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmEDPositionsApproval.Designer.cs">
+      <DependentUpon>frmEDPositionsApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmCFOPositionsApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmCFOPositionsApproval.Designer.cs">
+      <DependentUpon>frmCFOPositionsApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmCOOPositionsApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmCOOPositionsApproval.Designer.cs">
+      <DependentUpon>frmCOOPositionsApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmAuditPositionsApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmAuditPositionsApproval.Designer.cs">
+      <DependentUpon>frmAuditPositionsApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmLeaveRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmLeaveRequest.Designer.cs">
+      <DependentUpon>frmLeaveRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmEmployeeProfile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmEmployeeProfile.Designer.cs">
+      <DependentUpon>frmEmployeeProfile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmInterviewEvaluation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmInterviewEvaluation.Designer.cs">
+      <DependentUpon>frmInterviewEvaluation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Dummy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Dummy.Designer.cs">
+      <DependentUpon>Dummy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmLeaves.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmLeaves.Designer.cs">
+      <DependentUpon>frmLeaves.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmMaternityLeavesTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmMaternityLeavesTable.Designer.cs">
+      <DependentUpon>frmMaternityLeavesTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmPositionAdvertisement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmPositionAdvertisement.Designer.cs">
+      <DependentUpon>frmPositionAdvertisement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmCandidateRegisteration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmCandidateRegisteration.Designer.cs">
+      <DependentUpon>frmCandidateRegisteration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmCandidateEvaluation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmCandidateEvaluation.Designer.cs">
+      <DependentUpon>frmCandidateEvaluation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmPositionRequirement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmPositionRequirement.Designer.cs">
+      <DependentUpon>frmPositionRequirement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmHRHODPositionsApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Approvals\frmHRHODPositionsApproval.Designer.cs">
+      <DependentUpon>frmHRHODPositionsApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Transactions\Approvals\frmEDPositionsApproval.resx">
+      <DependentUpon>frmEDPositionsApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Approvals\frmCFOPositionsApproval.resx">
+      <DependentUpon>frmCFOPositionsApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Approvals\frmCOOPositionsApproval.resx">
+      <DependentUpon>frmCOOPositionsApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Approvals\frmAuditPositionsApproval.resx">
+      <DependentUpon>frmAuditPositionsApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmLeaveRequest.resx">
+      <DependentUpon>frmLeaveRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmEmployeeProfile.resx">
+      <DependentUpon>frmEmployeeProfile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmInterviewEvaluation.resx">
+      <DependentUpon>frmInterviewEvaluation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Dummy.resx">
+      <DependentUpon>Dummy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmLeaves.resx">
+      <DependentUpon>frmLeaves.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmMaternityLeavesTable.resx">
+      <DependentUpon>frmMaternityLeavesTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmPositionAdvertisement.resx">
+      <DependentUpon>frmPositionAdvertisement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmCandidateRegisteration.resx">
+      <DependentUpon>frmCandidateRegisteration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmCandidateEvaluation.resx">
+      <DependentUpon>frmCandidateEvaluation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmPositionRequirement.resx">
+      <DependentUpon>frmPositionRequirement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Approvals\frmHRHODPositionsApproval.resx">
+      <DependentUpon>frmHRHODPositionsApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Security\Security.csproj">
+      <Project>{d0acc953-f8e4-412b-b28d-41dcece5bc7b}</Project>
+      <Name>Security</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Utilities\Utilities.csproj">
+      <Project>{1762aec3-e1e2-4f83-b666-5a9e326cf00a}</Project>
+      <Name>Utilities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\animated search.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\animated search2.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dependant.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\man.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\employee.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\certificate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\family.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\employees_status.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\profile.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\maternity.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.6.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.6.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="MetroFramework.txt" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

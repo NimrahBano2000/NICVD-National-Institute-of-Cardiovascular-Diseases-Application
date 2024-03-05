@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Utilities;
+
+namespace HRMS
+{
+    internal class Employee
+    {
+        #region  Attributes 
+
+		public int ID {get;set;}= 0;
+		public int EmployeeID {get;set;}= 0;
+		public int TitleID {get;set;}= 0;
+		public string EmployeeName {get;set;}= string.Empty;
+		public string EmpCNIC {get;set;}= string.Empty;
+		public string CNICIssueDate {get;set;}= string.Empty;
+		public string CNICExpiryDate {get;set;}= string.Empty;
+		public int RelatioshipId {get;set;}= 0;
+		public string FatherOrHusbandName {get;set;}= string.Empty;
+		public string FatherOrHusbandCNIC {get;set;}= string.Empty;
+		public int GenderId {get;set;}= 0;
+		public string DoBirth {get;set;}= string.Empty;
+		public string PlaceOBirth {get;set;}= string.Empty;
+		public int MaritalStatus {get;set;}= 0;
+		public int NationalityID {get;set;}= 0;
+		public Boolean IsDualNational {get;set;}= false;
+		public int DualNationalityID {get;set;}= 0;
+		public int ReligionID {get;set;}= 0;
+		public int BloodID {get;set;}= 0;
+		public int DepartmentID {get;set;}= 0;
+		public int LocationID {get;set;}= 0;
+		public int DesignationID {get;set;}= 0;
+		public int StatusID {get;set;}= 0;
+		public string Statusdate {get;set;}= string.Empty;
+		public int EmployementTypeID {get;set;}= 0;
+		public int GradeID {get;set;}= 0;
+		public int HODID {get;set;}= 0;
+		public int ManagerID {get;set;} = 0;
+		public string DateOfJoining {get;set;} = string.Empty;
+		public int ProbationPeriodID {get;set;} = 0;
+		public DateTime DateofConfirmation {get;set; }  = Helper.GetDefaultDateTime();
+		
+        public int CandidateID { get; set; } = 0;
+        public bool IsPG { get; set; } = false;
+        public bool IsActive { get; set; } = true;
+		public int SessionID_Create { get; set; }  = 0;
+		public int SessionID_Update { get; set; } = 0;
+        public DateTime CreatedOn { get; set; } =DateTime.Today;
+        public DateTime UpdatedOn { get; set; } = DateTime.Today;
+        public int BranchID { get; set; }  = Security.Session.getObject(null).MasterUserCreation.BranchID;
+
+	#endregion 
+
+	#region  Constructors 
+
+	#endregion 
+
+	
+
+	#region  Methods 
+
+	#endregion 
+
+
+    }
+}
