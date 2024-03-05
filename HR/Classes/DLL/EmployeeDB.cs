@@ -27,84 +27,57 @@ namespace HRMS
 			    SqlCommand dbCom=new SqlCommand("usp_InsertEmployee", dbConn);
 			    dbCom.CommandType=CommandType.StoredProcedure;
 
+				/*Input Parameters*/
+				dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployee.CandidateID);
+				dbCom.Parameters.AddWithValue("@p_nTitleID",objEmployee.TitleID);
+				dbCom.Parameters.AddWithValue("@p_strEmployeeName",objEmployee.EmployeeName);
+				dbCom.Parameters.AddWithValue("@p_strEmpCNIC",objEmployee.EmpCNIC);
+				dbCom.Parameters.AddWithValue("@p_dtCNICIssueDate",objEmployee.CNICIssueDate);
+				dbCom.Parameters.AddWithValue("@p_dtCNICExpiryDate",objEmployee.CNICExpiryDate);
+				dbCom.Parameters.AddWithValue("@p_nRelatioshipId",objEmployee.RelatioshipId);
+				dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandName",objEmployee.FatherOrHusbandName);
+				dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandCNIC",objEmployee.FatherOrHusbandCNIC);
+				dbCom.Parameters.AddWithValue("@p_nGenderId",objEmployee.GenderId);
+				dbCom.Parameters.AddWithValue("@p_dtDoBirth",objEmployee.DoBirth);
+				dbCom.Parameters.AddWithValue("@p_strPlaceOBirth",objEmployee.PlaceOBirth);
+				dbCom.Parameters.AddWithValue("@p_byMaritalStatus",objEmployee.MaritalStatus);
+				dbCom.Parameters.AddWithValue("@p_nNationalityID",objEmployee.NationalityID);
+				dbCom.Parameters.AddWithValue("@p_bIsDualNational",objEmployee.IsDualNational);
+				dbCom.Parameters.AddWithValue("@p_byDualNationalityID",objEmployee.DualNationalityID);
+				dbCom.Parameters.AddWithValue("@p_byReligionID",objEmployee.ReligionID);
+				dbCom.Parameters.AddWithValue("@p_byBloodID",objEmployee.BloodID);
+				dbCom.Parameters.AddWithValue("@p_byDepartmentID",objEmployee.DepartmentID);
+				dbCom.Parameters.AddWithValue("@p_byLocationID",objEmployee.LocationID);
+				dbCom.Parameters.AddWithValue("@p_nDesignationID",objEmployee.DesignationID);
+				dbCom.Parameters.AddWithValue("@p_byStatusID",objEmployee.StatusID);
+				dbCom.Parameters.AddWithValue("@p_dtStatusdate",objEmployee.Statusdate);
+				dbCom.Parameters.AddWithValue("@p_byEmployementTypeID",objEmployee.EmployementTypeID);
+				dbCom.Parameters.AddWithValue("@p_byGradeID",objEmployee.GradeID);
+				dbCom.Parameters.AddWithValue("@p_nHODID",objEmployee.HODID);
+				dbCom.Parameters.AddWithValue("@p_nManagerID",objEmployee.ManagerID);
+				dbCom.Parameters.AddWithValue("@p_dtDateOfJoining",objEmployee.DateOfJoining);
+				dbCom.Parameters.AddWithValue("@p_byProbationPeriodID",objEmployee.ProbationPeriodID);
+				dbCom.Parameters.AddWithValue("@p_dtDateofConfirmation",objEmployee.DateofConfirmation);
+				dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployee.IsActive);
+				dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployee.CreatedOn);
+				dbCom.Parameters.AddWithValue("@p_nSessionID_Create",objEmployee.SessionID_Create);
+				dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
 
-                /*Input Parameters*/
-				//Personal Information//
+				/*Output Parameters*/
+				SqlParameter pEmployeeID=new SqlParameter();
+				pEmployeeID.ParameterName="@p_nEmployeeID";
+				pEmployeeID.SqlDbType = SqlDbType.Int;
+				pEmployeeID.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pEmployeeID);
 
-                objEmployee.EmployeeID = GetLastRowCount();
-
-                dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployee.CandidateID);
-                dbCom.Parameters.AddWithValue("@p_nEmployeeID", objEmployee.EmployeeID);
-			    dbCom.Parameters.AddWithValue("@p_byTitleID",objEmployee.TitleID);
-			    dbCom.Parameters.AddWithValue("@p_strEmployeeName",objEmployee.EmployeeName);
-			    dbCom.Parameters.AddWithValue("@p_strEmpCNIC",objEmployee.EmpCNIC);
-			    dbCom.Parameters.AddWithValue("@p_dtCNICIssueDate",objEmployee.CNICIssueDate);
-			    dbCom.Parameters.AddWithValue("@p_dtCNICExpiryDate",objEmployee.CNICExpiryDate);
-			    dbCom.Parameters.AddWithValue("@p_byRelatioshipId",objEmployee.RelatioshipId);
-			    dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandName",objEmployee.FatherOrHusbandName);
-			    dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandCNIC",objEmployee.FatherOrHusbandCNIC);
-			    dbCom.Parameters.AddWithValue("@p_byGenderId",objEmployee.GenderId);
-			    dbCom.Parameters.AddWithValue("@p_dtDoBirth",objEmployee.DoBirth);
-			    dbCom.Parameters.AddWithValue("@p_strPlaceOBirth",objEmployee.PlaceOBirth);
-			    dbCom.Parameters.AddWithValue("@p_byMaritalStatus",objEmployee.MaritalStatus);
-			    dbCom.Parameters.AddWithValue("@p_byNationalityID",objEmployee.NationalityID);
-			    dbCom.Parameters.AddWithValue("@p_bIsDualNational",objEmployee.IsDualNational);
-			    dbCom.Parameters.AddWithValue("@p_byDualNationalityID",objEmployee.DualNationalityID);
-			    dbCom.Parameters.AddWithValue("@p_byReligionID",objEmployee.ReligionID);
-			    dbCom.Parameters.AddWithValue("@p_nDomicileCityId",objEmployee.DomicileCityId);
-			    dbCom.Parameters.AddWithValue("@p_byDomicileProvinceId",objEmployee.DomicileProvinceId);
-			    dbCom.Parameters.AddWithValue("@p_strPrimaryContact",objEmployee.PrimaryContact);
-			    dbCom.Parameters.AddWithValue("@p_strSecondaryContact",objEmployee.SecondaryContact);
-			    dbCom.Parameters.AddWithValue("@p_byBloodID",objEmployee.BloodID);
-			    dbCom.Parameters.AddWithValue("@p_strEmergencyContact",objEmployee.EmergencyContact);
-			    dbCom.Parameters.AddWithValue("@p_strEmergencyContactName",objEmployee.EmergencyContactName);
-			    dbCom.Parameters.AddWithValue("@p_strEmergencyContactRelation",objEmployee.EmergencyContactRelation);
-
-                dbCom.Parameters.AddWithValue("@PresentAddress",objEmployee.PresentAddress);
-                dbCom.Parameters.AddWithValue("@PresentCountryID",objEmployee.PresentCountryID);
-                dbCom.Parameters.AddWithValue("@PresentCityID",objEmployee.PresentCityID);
-                dbCom.Parameters.AddWithValue("@presentProvinceID",objEmployee.PresentProvinceID);
-                dbCom.Parameters.AddWithValue("@PermanentAddress",objEmployee.PermanentAddress);
-                dbCom.Parameters.AddWithValue("@PermanentCountryID",objEmployee.PermanentCountryID);
-                dbCom.Parameters.AddWithValue("@PermanentCityID",objEmployee.PermanentCityID);
-                dbCom.Parameters.AddWithValue("@PermanentProvinceID",objEmployee.PermanentProvinceID);
-
-			    //dbCom.Parameters.AddWithValue("@p_byEmployeeImage",objEmployee.EmployeeImage);
-                //Employment Information//
-			    dbCom.Parameters.AddWithValue("@p_byDepartmentID",objEmployee.DepartmentID);
-			    dbCom.Parameters.AddWithValue("@p_byLocationID",objEmployee.LocationID);
-			    dbCom.Parameters.AddWithValue("@p_nDesignationID",objEmployee.DesignationID);
-			    dbCom.Parameters.AddWithValue("@p_byStatusID",objEmployee.StatusID);
-			    dbCom.Parameters.AddWithValue("@p_dtStatusdate",objEmployee.Statusdate);
-			    dbCom.Parameters.AddWithValue("@p_byEmployementTypeID",objEmployee.EmployementTypeID);
-			    dbCom.Parameters.AddWithValue("@p_byGradeID",objEmployee.GradeID);
-			    dbCom.Parameters.AddWithValue("@p_nHODID",objEmployee.HODID);
-			    dbCom.Parameters.AddWithValue("@p_nManagerID",objEmployee.ManagerID);
-			    dbCom.Parameters.AddWithValue("@p_dtDateOfJoining",objEmployee.DateOfJoining);
-			    dbCom.Parameters.AddWithValue("@p_byProbationPeriodID",objEmployee.ProbationPeriodID);
-			    dbCom.Parameters.AddWithValue("@p_dtDateofConfirmation",objEmployee.DateofConfirmation);
-			    dbCom.Parameters.AddWithValue("@p_strEmail",objEmployee.Email);
-			    dbCom.Parameters.AddWithValue("@p_strCreatedBy",objEmployee.CreatedBy);
-			    dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployee.CreatedOn);
-			    dbCom.Parameters.AddWithValue("@p_strTerminal",objEmployee.Terminal);
-			    dbCom.Parameters.AddWithValue("@p_strTerminalIP",objEmployee.TerminalIP);
-                dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployee.IsActive);
-                dbCom.Parameters.AddWithValue("@p_nBranchID",objEmployee.BranchID);
-                dbCom.Parameters.AddWithValue("@p_strBankName",objEmployee.BankName);
-                dbCom.Parameters.AddWithValue("@p_strBranchName",objEmployee.BranchName);
-                dbCom.Parameters.AddWithValue("@p_strBranchCode",objEmployee.BranchCode);
-                dbCom.Parameters.AddWithValue("@p_strAccountTitle",objEmployee.AccountTitle);
-                dbCom.Parameters.AddWithValue("@p_strAccountNumber",objEmployee.AccountNumber);
-                dbCom.Parameters.AddWithValue("@isPG",objEmployee.IsPG);
-
-                dbConn.Open();
+				dbConn.Open();
 				dbCom.ExecuteNonQuery();
 				dbConn.Close();
-				
-                SaveImageinDB(objEmployee.EmployeeID, objEmployee.EmployeeImage);
+			
+				objEmployee.EmployeeID = Int32.Parse(pEmployeeID.Value.ToString());
 
-                scope.Complete();
-                return objEmployee.EmployeeID;
+				return Int32.Parse(pEmployeeID.Value.ToString());
+
             }
             catch (Exception e)
             {
@@ -117,7 +90,7 @@ namespace HRMS
             }
 		}
 
-		public Employee GetEmployee(Int32 EmployeeiD)
+		public Employee GetEmployee(Int32 employeeID)
 		{
             if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
@@ -125,23 +98,28 @@ namespace HRMS
 			SqlCommand dbCom=new SqlCommand("usp_GetHREmployee", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 
+			
+			/*Input Parameters*/
+			dbCom.Parameters.AddWithValue("@p_nEmployeeID",employeeID);
 
-            /*Input Parameters*/
-			dbCom.Parameters.AddWithValue("@p_nEmployeeID",EmployeeiD);
+			/*Output Parameters*/
+			SqlParameter pID=new SqlParameter();
+			pID.ParameterName="@p_nID";
+			pID.SqlDbType = SqlDbType.Int;
+			pID.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pID);
 
-            /*Output Parameters*/
+			SqlParameter pCandidateID=new SqlParameter();
+			pCandidateID.ParameterName="@p_nCandidateID";
+			pCandidateID.SqlDbType = SqlDbType.Int;
+			pCandidateID.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pCandidateID);
 
 			SqlParameter pTitleID=new SqlParameter();
-			pTitleID.ParameterName="@p_byTitleID";
-			pTitleID.SqlDbType = SqlDbType.TinyInt;
+			pTitleID.ParameterName="@p_nTitleID";
+			pTitleID.SqlDbType = SqlDbType.Int;
 			pTitleID.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pTitleID);
-
-            SqlParameter pCandidateID=new SqlParameter();
-            pCandidateID.ParameterName="@p_nCandidateID";
-            pCandidateID.SqlDbType = SqlDbType.Int;
-            pCandidateID.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pCandidateID);
 
 			SqlParameter pEmployeeName=new SqlParameter();
 			pEmployeeName.ParameterName="@p_strEmployeeName";
@@ -170,8 +148,8 @@ namespace HRMS
 			dbCom.Parameters.Add(pCNICExpiryDate);
 
 			SqlParameter pRelatioshipId=new SqlParameter();
-			pRelatioshipId.ParameterName="@p_byRelatioshipId";
-			pRelatioshipId.SqlDbType = SqlDbType.TinyInt;
+			pRelatioshipId.ParameterName="@p_nRelatioshipId";
+			pRelatioshipId.SqlDbType = SqlDbType.Int;
 			pRelatioshipId.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pRelatioshipId);
 
@@ -190,8 +168,8 @@ namespace HRMS
 			dbCom.Parameters.Add(pFatherOrHusbandCNIC);
 
 			SqlParameter pGenderId=new SqlParameter();
-			pGenderId.ParameterName="@p_byGenderId";
-			pGenderId.SqlDbType = SqlDbType.TinyInt;
+			pGenderId.ParameterName="@p_nGenderId";
+			pGenderId.SqlDbType = SqlDbType.Int;
 			pGenderId.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pGenderId);
 
@@ -215,8 +193,8 @@ namespace HRMS
 			dbCom.Parameters.Add(pMaritalStatus);
 
 			SqlParameter pNationalityID=new SqlParameter();
-			pNationalityID.ParameterName="@p_byNationalityID";
-			pNationalityID.SqlDbType = SqlDbType.TinyInt;
+			pNationalityID.ParameterName="@p_nNationalityID";
+			pNationalityID.SqlDbType = SqlDbType.Int;
 			pNationalityID.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pNationalityID);
 
@@ -225,12 +203,6 @@ namespace HRMS
 			pIsDualNational.SqlDbType = SqlDbType.Bit;
 			pIsDualNational.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pIsDualNational);
-
-            SqlParameter pIsPG=new SqlParameter();
-            pIsPG.ParameterName="@isPG";
-            pIsPG.SqlDbType = SqlDbType.Bit;
-            pIsPG.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pIsPG);
 
 			SqlParameter pDualNationalityID=new SqlParameter();
 			pDualNationalityID.ParameterName="@p_byDualNationalityID";
@@ -244,65 +216,11 @@ namespace HRMS
 			pReligionID.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pReligionID);
 
-			SqlParameter pDomicileCityId=new SqlParameter();
-			pDomicileCityId.ParameterName="@p_nDomicileCityId";
-			pDomicileCityId.SqlDbType = SqlDbType.SmallInt;
-			pDomicileCityId.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pDomicileCityId);
-
-			SqlParameter pDomicileProvinceId=new SqlParameter();
-			pDomicileProvinceId.ParameterName="@p_byDomicileProvinceId";
-			pDomicileProvinceId.SqlDbType = SqlDbType.TinyInt;
-			pDomicileProvinceId.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pDomicileProvinceId);
-
-			SqlParameter pPrimaryContact=new SqlParameter();
-			pPrimaryContact.ParameterName="@p_strPrimaryContact";
-			pPrimaryContact.SqlDbType = SqlDbType.VarChar;
-			pPrimaryContact.Size = 50;
-			pPrimaryContact.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pPrimaryContact);
-
-			SqlParameter pSecondaryContact=new SqlParameter();
-			pSecondaryContact.ParameterName="@p_strSecondaryContact";
-			pSecondaryContact.SqlDbType = SqlDbType.VarChar;
-			pSecondaryContact.Size = 15;
-			pSecondaryContact.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pSecondaryContact);
-
 			SqlParameter pBloodID=new SqlParameter();
 			pBloodID.ParameterName="@p_byBloodID";
 			pBloodID.SqlDbType = SqlDbType.TinyInt;
 			pBloodID.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pBloodID);
-
-			SqlParameter pEmergencyContact=new SqlParameter();
-			pEmergencyContact.ParameterName="@p_strEmergencyContact";
-			pEmergencyContact.SqlDbType = SqlDbType.VarChar;
-			pEmergencyContact.Size = 25;
-			pEmergencyContact.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pEmergencyContact);
-
-			SqlParameter pEmergencyContactName=new SqlParameter();
-			pEmergencyContactName.ParameterName="@p_strEmergencyContactName";
-			pEmergencyContactName.SqlDbType = SqlDbType.VarChar;
-			pEmergencyContactName.Size = 50;
-			pEmergencyContactName.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pEmergencyContactName);
-
-			SqlParameter pEmergencyContactRelation=new SqlParameter();
-			pEmergencyContactRelation.ParameterName="@p_strEmergencyContactRelation";
-			pEmergencyContactRelation.SqlDbType = SqlDbType.VarChar;
-			pEmergencyContactRelation.Size = 15;
-			pEmergencyContactRelation.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pEmergencyContactRelation);
-
-			//SqlParameter pEmployeeImage=new SqlParameter();
-			//pEmployeeImage.ParameterName="@p_byEmployeeImage";
-			//pEmployeeImage.SqlDbType = SqlDbType.Image;
-			//pEmployeeImage.Size = 2147483647;
-			//pEmployeeImage.Direction=ParameterDirection.Output;
-			//dbCom.Parameters.Add(pEmployeeImage);
 
 			SqlParameter pDepartmentID=new SqlParameter();
 			pDepartmentID.ParameterName="@p_byDepartmentID";
@@ -376,49 +294,41 @@ namespace HRMS
 			pDateofConfirmation.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pDateofConfirmation);
 
-			SqlParameter pEmail=new SqlParameter();
-			pEmail.ParameterName="@p_strEmail";
-			pEmail.SqlDbType = SqlDbType.VarChar;
-			pEmail.Size = 50;
-			pEmail.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pEmail);
+			SqlParameter pIsActive=new SqlParameter();
+			pIsActive.ParameterName="@p_bIsActive";
+			pIsActive.SqlDbType = SqlDbType.Bit;
+			pIsActive.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pIsActive);
 
-            SqlParameter pBankName=new SqlParameter();
-            pBankName.ParameterName="@p_strBankName";
-            pBankName.SqlDbType = SqlDbType.VarChar;
-            pBankName.Size = 70;
-            pBankName.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pBankName);
+			SqlParameter pCreatedOn=new SqlParameter();
+			pCreatedOn.ParameterName="@p_dtCreatedOn";
+			pCreatedOn.SqlDbType = SqlDbType.DateTime;
+			pCreatedOn.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pCreatedOn);
 
-            SqlParameter pBranchName=new SqlParameter();
-            pBranchName.ParameterName="@p_strBranchName";
-            pBranchName.SqlDbType = SqlDbType.VarChar;
-            pBranchName.Size = 50;
-            pBranchName.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pBranchName);
+			SqlParameter pSessionID_Create=new SqlParameter();
+			pSessionID_Create.ParameterName="@p_nSessionID_Create";
+			pSessionID_Create.SqlDbType = SqlDbType.Int;
+			pSessionID_Create.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pSessionID_Create);
 
-            SqlParameter pBranchCode=new SqlParameter();
-            pBranchCode.ParameterName="@p_strBranchCode";
-            pBranchCode.SqlDbType = SqlDbType.VarChar;
-            pBranchCode.Size = 15;
-            pBranchCode.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pBranchCode);
+			SqlParameter pSessionID_Update=new SqlParameter();
+			pSessionID_Update.ParameterName="@p_nSessionID_Update";
+			pSessionID_Update.SqlDbType = SqlDbType.Int;
+			pSessionID_Update.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pSessionID_Update);
 
-            SqlParameter pAccountTitle=new SqlParameter();
-            pAccountTitle.ParameterName="@p_strAccountTitle";
-            pAccountTitle.SqlDbType = SqlDbType.VarChar;
-            pAccountTitle.Size = 70;
-            pAccountTitle.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pAccountTitle);
+			SqlParameter pUpdatedOn=new SqlParameter();
+			pUpdatedOn.ParameterName="@p_dtUpdatedOn";
+			pUpdatedOn.SqlDbType = SqlDbType.DateTime;
+			pUpdatedOn.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pUpdatedOn);
 
-            SqlParameter pAccountNumber=new SqlParameter();
-            pAccountNumber.ParameterName="@p_strAccountNumber";
-            pAccountNumber.SqlDbType = SqlDbType.VarChar;
-            pAccountNumber.Size = 22;
-            pAccountNumber.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pAccountNumber);
-
-
+			SqlParameter pIsPG=new SqlParameter();
+			pIsPG.ParameterName="@p_bIsPG";
+			pIsPG.SqlDbType = SqlDbType.Bit;
+			pIsPG.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pIsPG);
 
 				dbConn.Open();
 				dbCom.ExecuteNonQuery();
@@ -426,33 +336,25 @@ namespace HRMS
 
 			Employee objEmployee = new Employee();
 
-            objEmployee.CandidateID = Int32.Parse(pCandidateID.Value.ToString());
-			objEmployee.TitleID = Byte.Parse(pTitleID.Value.ToString());
+			
+			objEmployee.CandidateID = Int32.Parse(pCandidateID.Value.ToString());
+			objEmployee.TitleID = Int32.Parse(pTitleID.Value.ToString());
 			objEmployee.EmployeeName = pEmployeeName.Value.ToString();
 			objEmployee.EmpCNIC = pEmpCNIC.Value.ToString();
 			objEmployee.CNICIssueDate = DateTime.Parse(pCNICIssueDate.Value.ToString());
 			objEmployee.CNICExpiryDate = DateTime.Parse(pCNICExpiryDate.Value.ToString());
-			objEmployee.RelatioshipId = Byte.Parse(pRelatioshipId.Value.ToString());
+			objEmployee.RelatioshipId = Int32.Parse(pRelatioshipId.Value.ToString());
 			objEmployee.FatherOrHusbandName = pFatherOrHusbandName.Value.ToString();
 			objEmployee.FatherOrHusbandCNIC = pFatherOrHusbandCNIC.Value.ToString();
-			objEmployee.GenderId = Byte.Parse(pGenderId.Value.ToString());
+			objEmployee.GenderId = Int32.Parse(pGenderId.Value.ToString());
 			objEmployee.DoBirth = DateTime.Parse(pDoBirth.Value.ToString());
 			objEmployee.PlaceOBirth = pPlaceOBirth.Value.ToString();
 			objEmployee.MaritalStatus = Byte.Parse(pMaritalStatus.Value.ToString());
-			objEmployee.NationalityID = Byte.Parse(pNationalityID.Value.ToString());
+			objEmployee.NationalityID = Int32.Parse(pNationalityID.Value.ToString());
 			objEmployee.IsDualNational = Boolean.Parse(pIsDualNational.Value.ToString());
-            objEmployee.IsPG = Boolean.Parse(pIsPG.Value.ToString());
 			objEmployee.DualNationalityID = Byte.Parse(pDualNationalityID.Value.ToString());
 			objEmployee.ReligionID = Byte.Parse(pReligionID.Value.ToString());
-			objEmployee.DomicileCityId = Int16.Parse(pDomicileCityId.Value.ToString());
-			objEmployee.DomicileProvinceId = Byte.Parse(pDomicileProvinceId.Value.ToString());
-			objEmployee.PrimaryContact = pPrimaryContact.Value.ToString();
-			objEmployee.SecondaryContact = pSecondaryContact.Value.ToString();
 			objEmployee.BloodID = Byte.Parse(pBloodID.Value.ToString());
-			objEmployee.EmergencyContact = pEmergencyContact.Value.ToString();
-			objEmployee.EmergencyContactName = pEmergencyContactName.Value.ToString();
-			objEmployee.EmergencyContactRelation = pEmergencyContactRelation.Value.ToString();
-			//	objEmployee.EmployeeImage = Byte [].Parse(pEmployeeImage.Value.ToString());
 			objEmployee.DepartmentID = Byte.Parse(pDepartmentID.Value.ToString());
 			objEmployee.LocationID = Byte.Parse(pLocationID.Value.ToString());
 			objEmployee.DesignationID = Int16.Parse(pDesignationID.Value.ToString());
@@ -465,15 +367,16 @@ namespace HRMS
 			objEmployee.DateOfJoining = DateTime.Parse(pDateOfJoining.Value.ToString());
 			objEmployee.ProbationPeriodID = Byte.Parse(pProbationPeriodID.Value.ToString());
 			objEmployee.DateofConfirmation = DateTime.Parse(pDateofConfirmation.Value.ToString());
-			objEmployee.Email = pEmail.Value.ToString();
-            objEmployee.BankName = pBankName.Value.ToString();
-            objEmployee.BranchName = pBranchName.Value.ToString();
-            objEmployee.BranchCode = pBranchCode.Value.ToString();
-            objEmployee.AccountTitle = pAccountTitle.Value.ToString();
-            objEmployee.AccountNumber = pAccountNumber.Value.ToString();
-			objEmployee.EmployeeID = EmployeeiD;
+			objEmployee.IsActive = Boolean.Parse(pIsActive.Value.ToString());
+			objEmployee.CreatedOn = DateTime.Parse(pCreatedOn.Value.ToString());
+			objEmployee.SessionID_Create = Int32.Parse(pSessionID_Create.Value.ToString());
+			objEmployee.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
+			objEmployee.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
+			objEmployee.IsPG = Boolean.Parse(pIsPG.Value.ToString());
+			objEmployee.EmployeeID = employeeID;
 
 			return objEmployee;
+
 		}
 
 		public DataTable GetAllEmployee(
@@ -482,8 +385,8 @@ namespace HRMS
             object empCNIC = null,
             object genderId = null,
             object religionID = null,
-            object domicileCityId = null,
-            object domicileProvinceId = null,
+            //object domicileCityId = null,
+            //object domicileProvinceId = null,
             object primaryContact = null,
             object bloodID = null,
             object isPG = null,
@@ -526,15 +429,7 @@ namespace HRMS
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nEmployeeID",System.DBNull.Value);
 			}
 			
-			if(empCNIC!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strEmpCNIC",empCNIC);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strEmpCNIC",System.DBNull.Value);
-			}
-			
+		
 			if(genderId!=null)
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_byGenderId",genderId);
@@ -551,30 +446,6 @@ namespace HRMS
 			else
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_byReligionID",System.DBNull.Value);
-			}
-			if(domicileCityId!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nDomicileCityId",domicileCityId);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nDomicileCityId",System.DBNull.Value);
-			}
-			if(domicileProvinceId!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_byDomicileProvinceId",domicileProvinceId);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_byDomicileProvinceId",System.DBNull.Value);
-			}
-			if(primaryContact!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strPrimaryContact",primaryContact);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strPrimaryContact",System.DBNull.Value);
 			}
 			
 			if(bloodID!=null)
@@ -670,41 +541,29 @@ namespace HRMS
 
 
             /*Input Parameters*/
+			
+
+			/*Input Parameters*/
+			
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmployee.EmployeeID);
-            dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployee.CandidateID);
-			dbCom.Parameters.AddWithValue("@p_byTitleID",objEmployee.TitleID);
+			//dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployee.CandidateID);
+			dbCom.Parameters.AddWithValue("@p_nTitleID",objEmployee.TitleID);
 			dbCom.Parameters.AddWithValue("@p_strEmployeeName",objEmployee.EmployeeName);
 			dbCom.Parameters.AddWithValue("@p_strEmpCNIC",objEmployee.EmpCNIC);
 			dbCom.Parameters.AddWithValue("@p_dtCNICIssueDate",objEmployee.CNICIssueDate);
 			dbCom.Parameters.AddWithValue("@p_dtCNICExpiryDate",objEmployee.CNICExpiryDate);
-			dbCom.Parameters.AddWithValue("@p_byRelatioshipId",objEmployee.RelatioshipId);
+			dbCom.Parameters.AddWithValue("@p_nRelatioshipId",objEmployee.RelatioshipId);
 			dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandName",objEmployee.FatherOrHusbandName);
 			dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandCNIC",objEmployee.FatherOrHusbandCNIC);
-			dbCom.Parameters.AddWithValue("@p_byGenderId",objEmployee.GenderId);
+			dbCom.Parameters.AddWithValue("@p_nGenderId",objEmployee.GenderId);
 			dbCom.Parameters.AddWithValue("@p_dtDoBirth",objEmployee.DoBirth);
 			dbCom.Parameters.AddWithValue("@p_strPlaceOBirth",objEmployee.PlaceOBirth);
 			dbCom.Parameters.AddWithValue("@p_byMaritalStatus",objEmployee.MaritalStatus);
-			dbCom.Parameters.AddWithValue("@p_byNationalityID",objEmployee.NationalityID);
+			dbCom.Parameters.AddWithValue("@p_nNationalityID",objEmployee.NationalityID);
 			dbCom.Parameters.AddWithValue("@p_bIsDualNational",objEmployee.IsDualNational);
 			dbCom.Parameters.AddWithValue("@p_byDualNationalityID",objEmployee.DualNationalityID);
 			dbCom.Parameters.AddWithValue("@p_byReligionID",objEmployee.ReligionID);
-			dbCom.Parameters.AddWithValue("@p_nDomicileCityId",objEmployee.DomicileCityId);
-			dbCom.Parameters.AddWithValue("@p_byDomicileProvinceId",objEmployee.DomicileProvinceId);
-			dbCom.Parameters.AddWithValue("@p_strPrimaryContact",objEmployee.PrimaryContact);
-			dbCom.Parameters.AddWithValue("@p_strSecondaryContact",objEmployee.SecondaryContact);
 			dbCom.Parameters.AddWithValue("@p_byBloodID",objEmployee.BloodID);
-			dbCom.Parameters.AddWithValue("@p_strEmergencyContact",objEmployee.EmergencyContact);
-			dbCom.Parameters.AddWithValue("@p_strEmergencyContactName",objEmployee.EmergencyContactName);
-			dbCom.Parameters.AddWithValue("@p_strEmergencyContactRelation",objEmployee.EmergencyContactRelation);
-            dbCom.Parameters.AddWithValue("@PresentAddress",objEmployee.PresentAddress);
-            dbCom.Parameters.AddWithValue("@PresentCountryID",objEmployee.PresentCountryID);
-            dbCom.Parameters.AddWithValue("@PresentCityID",objEmployee.PresentCityID);
-            dbCom.Parameters.AddWithValue("@presentProvinceID",objEmployee.PresentProvinceID);
-            dbCom.Parameters.AddWithValue("@PermanentAddress",objEmployee.PermanentAddress);
-            dbCom.Parameters.AddWithValue("@PermanentCountryID",objEmployee.PermanentCountryID);
-            dbCom.Parameters.AddWithValue("@PermanentCityID",objEmployee.PermanentCityID);
-            dbCom.Parameters.AddWithValue("@PermanentProvinceID",objEmployee.PermanentProvinceID);
-			//dbCom.Parameters.AddWithValue("@p_byEmployeeImage",objEmployee.EmployeeImage);
 			dbCom.Parameters.AddWithValue("@p_byDepartmentID",objEmployee.DepartmentID);
 			dbCom.Parameters.AddWithValue("@p_byLocationID",objEmployee.LocationID);
 			dbCom.Parameters.AddWithValue("@p_nDesignationID",objEmployee.DesignationID);
@@ -717,16 +576,13 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_dtDateOfJoining",objEmployee.DateOfJoining);
 			dbCom.Parameters.AddWithValue("@p_byProbationPeriodID",objEmployee.ProbationPeriodID);
 			dbCom.Parameters.AddWithValue("@p_dtDateofConfirmation",objEmployee.DateofConfirmation);
-			dbCom.Parameters.AddWithValue("@p_strEmail",objEmployee.Email);
-			dbCom.Parameters.AddWithValue("@p_strUpdatedBy",objEmployee.UpdatedBy);
+			dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployee.IsActive);
+			//dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployee.CreatedOn);
+			//dbCom.Parameters.AddWithValue("@p_nSessionID_Create",objEmployee.SessionID_Create);
+			dbCom.Parameters.AddWithValue("@p_nSessionID_Update",objEmployee.SessionID_Update);
 			dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployee.UpdatedOn);
-			dbCom.Parameters.AddWithValue("@p_strUpdatedTerminal",objEmployee.UpdatedTerminal);
-			dbCom.Parameters.AddWithValue("@p_strUpdatedTerminalIP",objEmployee.UpdatedTerminalIP);
-            dbCom.Parameters.AddWithValue("@p_strBankName",objEmployee.BankName);
-            dbCom.Parameters.AddWithValue("@p_strBranchName",objEmployee.BranchName);
-            dbCom.Parameters.AddWithValue("@p_strBranchCode",objEmployee.BranchCode);
-            dbCom.Parameters.AddWithValue("@p_strAccountTitle",objEmployee.AccountTitle);
-            dbCom.Parameters.AddWithValue("@p_strAccountNumber",objEmployee.AccountNumber);
+			dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
+
 
 			dbConn.Open();
 			dbCom.ExecuteNonQuery();

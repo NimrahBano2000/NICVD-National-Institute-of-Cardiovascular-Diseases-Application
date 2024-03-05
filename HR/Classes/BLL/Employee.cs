@@ -11,18 +11,18 @@ namespace HRMS
     {
         #region  Attributes 
 
-		public int ID {get;set;}= 0;
+		
 		public int EmployeeID {get;set;}= 0;
 		public int TitleID {get;set;}= 0;
 		public string EmployeeName {get;set;}= string.Empty;
 		public string EmpCNIC {get;set;}= string.Empty;
-		public string CNICIssueDate {get;set;}= string.Empty;
-		public string CNICExpiryDate {get;set;}= string.Empty;
+		public DateTime CNICIssueDate {get;set;}
+		public DateTime CNICExpiryDate {get;set;}
 		public int RelatioshipId {get;set;}= 0;
 		public string FatherOrHusbandName {get;set;}= string.Empty;
 		public string FatherOrHusbandCNIC {get;set;}= string.Empty;
 		public int GenderId {get;set;}= 0;
-		public string DoBirth {get;set;}= string.Empty;
+		public DateTime DoBirth {get;set;}
 		public string PlaceOBirth {get;set;}= string.Empty;
 		public int MaritalStatus {get;set;}= 0;
 		public int NationalityID {get;set;}= 0;
@@ -34,12 +34,12 @@ namespace HRMS
 		public int LocationID {get;set;}= 0;
 		public int DesignationID {get;set;}= 0;
 		public int StatusID {get;set;}= 0;
-		public string Statusdate {get;set;}= string.Empty;
+		public DateTime Statusdate {get;set;}
 		public int EmployementTypeID {get;set;}= 0;
 		public int GradeID {get;set;}= 0;
 		public int HODID {get;set;}= 0;
 		public int ManagerID {get;set;} = 0;
-		public string DateOfJoining {get;set;} = string.Empty;
+		public DateTime DateOfJoining {get;set;}
 		public int ProbationPeriodID {get;set;} = 0;
 		public DateTime DateofConfirmation {get;set; }  = Helper.GetDefaultDateTime();
 		
