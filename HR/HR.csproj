@@ -96,7 +96,9 @@
     <Compile Include="Classes\BLL\Candidate.cs" />
     <Compile Include="Classes\BLL\CandidateEvaluation.cs" />
     <Compile Include="Classes\BLL\Employee.cs" />
+    <Compile Include="Classes\BLL\EmployeeBankInfo.cs" />
     <Compile Include="Classes\BLL\EmployeeBeneficiaries.cs" />
+    <Compile Include="Classes\BLL\EmployeeContactInfo.cs" />
     <Compile Include="Classes\BLL\EmployeeDependants.cs" />
     <Compile Include="Classes\BLL\EmploymentHistoryDetail.cs" />
     <Compile Include="Classes\BLL\Leaves.cs" />
@@ -112,6 +114,7 @@
     <Compile Include="Classes\DLL\AdvertisementDetailDB.cs" />
     <Compile Include="Classes\DLL\CandidateEvaluationDB.cs" />
     <Compile Include="Classes\DLL\EmployeeBeneficiariesDB.cs" />
+    <Compile Include="Classes\DLL\EmployeeContactInfoDB.cs" />
     <Compile Include="Classes\DLL\EmployeeDB.cs" />
     <Compile Include="Classes\DLL\EmployeeDependentsDB.cs" />
     <Compile Include="Classes\DLL\EmploymentHistoryDetailDB.cs" />

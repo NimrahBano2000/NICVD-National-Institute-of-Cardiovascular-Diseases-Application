@@ -169,7 +169,7 @@ namespace HRMS
             this.cmbDepartment = new Telerik.WinControls.UI.RadDropDownList();
             this.radSeparator5 = new Telerik.WinControls.UI.RadSeparator();
             this.label12 = new System.Windows.Forms.Label();
-            this.radPageViewPage3 = new Telerik.WinControls.UI.RadPageViewPage();
+            this.radQualifications = new Telerik.WinControls.UI.RadPageViewPage();
             this.btnClearQualification = new Telerik.WinControls.UI.RadButton();
             this.btnAddQualification = new Telerik.WinControls.UI.RadButton();
             this.txtPassingYear = new Telerik.WinControls.UI.RadTextBox();
@@ -289,7 +289,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.cmbLocation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDepartment)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator5)).BeginInit();
-            this.radPageViewPage3.SuspendLayout();
+            this.radQualifications.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnClearQualification)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnAddQualification)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPassingYear)).BeginInit();
@@ -354,7 +354,7 @@ namespace HRMS
             // 
             this.PageEmpProfile.Controls.Add(this.pgPersonal);
             this.PageEmpProfile.Controls.Add(this.pgEmploymentStatus);
-            this.PageEmpProfile.Controls.Add(this.radPageViewPage3);
+            this.PageEmpProfile.Controls.Add(this.radQualifications);
             this.PageEmpProfile.Controls.Add(this.pgEmployeeHistory);
             this.PageEmpProfile.Controls.Add(this.pgBeneficiary);
             this.PageEmpProfile.Controls.Add(this.pgDependant);
@@ -1589,27 +1589,28 @@ namespace HRMS
             this.label12.TabIndex = 6;
             this.label12.Text = "EMPLOYMENT STATUS";
             // 
-            // radPageViewPage3
+            // radQualifications
             // 
-            this.radPageViewPage3.Controls.Add(this.btnClearQualification);
-            this.radPageViewPage3.Controls.Add(this.btnAddQualification);
-            this.radPageViewPage3.Controls.Add(this.txtPassingYear);
-            this.radPageViewPage3.Controls.Add(this.txtGrade);
-            this.radPageViewPage3.Controls.Add(this.txtStudyField);
-            this.radPageViewPage3.Controls.Add(this.cmbUniversityID);
-            this.radPageViewPage3.Controls.Add(this.label42);
-            this.radPageViewPage3.Controls.Add(this.cmbQualification);
-            this.radPageViewPage3.Controls.Add(this.label41);
-            this.radPageViewPage3.Controls.Add(this.radSeparator7);
-            this.radPageViewPage3.Controls.Add(this.label40);
-            this.radPageViewPage3.Controls.Add(this.dgvQualification);
-            this.radPageViewPage3.Image = global::HRMS.Properties.Resources.certificate;
-            this.radPageViewPage3.ImageAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            this.radPageViewPage3.ItemSize = new System.Drawing.SizeF(209F, 36F);
-            this.radPageViewPage3.Location = new System.Drawing.Point(10, 45);
-            this.radPageViewPage3.Name = "radPageViewPage3";
-            this.radPageViewPage3.Size = new System.Drawing.Size(1250, 547);
-            this.radPageViewPage3.Text = " Qualifications";
+            this.radQualifications.Controls.Add(this.btnClearQualification);
+            this.radQualifications.Controls.Add(this.btnAddQualification);
+            this.radQualifications.Controls.Add(this.txtPassingYear);
+            this.radQualifications.Controls.Add(this.txtGrade);
+            this.radQualifications.Controls.Add(this.txtStudyField);
+            this.radQualifications.Controls.Add(this.cmbUniversityID);
+            this.radQualifications.Controls.Add(this.label42);
+            this.radQualifications.Controls.Add(this.cmbQualification);
+            this.radQualifications.Controls.Add(this.label41);
+            this.radQualifications.Controls.Add(this.radSeparator7);
+            this.radQualifications.Controls.Add(this.label40);
+            this.radQualifications.Controls.Add(this.dgvQualification);
+            this.radQualifications.Enabled = false;
+            this.radQualifications.Image = global::HRMS.Properties.Resources.certificate;
+            this.radQualifications.ImageAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            this.radQualifications.ItemSize = new System.Drawing.SizeF(209F, 36F);
+            this.radQualifications.Location = new System.Drawing.Point(10, 45);
+            this.radQualifications.Name = "radQualifications";
+            this.radQualifications.Size = new System.Drawing.Size(1250, 547);
+            this.radQualifications.Text = " Qualifications";
             // 
             // btnClearQualification
             // 
@@ -1808,6 +1809,7 @@ namespace HRMS
             this.pgEmployeeHistory.Controls.Add(this.radSeparator8);
             this.pgEmployeeHistory.Controls.Add(this.label43);
             this.pgEmployeeHistory.Controls.Add(this.dgvEmploymentHistory);
+            this.pgEmployeeHistory.Enabled = false;
             this.pgEmployeeHistory.Image = global::HRMS.Properties.Resources.employee;
             this.pgEmployeeHistory.ImageAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             this.pgEmployeeHistory.ItemSize = new System.Drawing.SizeF(209F, 36F);
@@ -2001,6 +2003,7 @@ namespace HRMS
             this.pgBeneficiary.Controls.Add(this.radSeparator9);
             this.pgBeneficiary.Controls.Add(this.label44);
             this.pgBeneficiary.Controls.Add(this.dgvBenificiary);
+            this.pgBeneficiary.Enabled = false;
             this.pgBeneficiary.Image = global::HRMS.Properties.Resources.family;
             this.pgBeneficiary.ImageAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             this.pgBeneficiary.ItemSize = new System.Drawing.SizeF(209F, 36F);
@@ -2197,6 +2200,7 @@ namespace HRMS
             this.pgDependant.Controls.Add(this.radSeparator10);
             this.pgDependant.Controls.Add(this.label45);
             this.pgDependant.Controls.Add(this.dgvDependant);
+            this.pgDependant.Enabled = false;
             this.pgDependant.Image = global::HRMS.Properties.Resources.dependant;
             this.pgDependant.ImageAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             this.pgDependant.ItemSize = new System.Drawing.SizeF(209F, 36F);
@@ -2526,8 +2530,8 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.cmbLocation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDepartment)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator5)).EndInit();
-            this.radPageViewPage3.ResumeLayout(false);
-            this.radPageViewPage3.PerformLayout();
+            this.radQualifications.ResumeLayout(false);
+            this.radQualifications.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnClearQualification)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnAddQualification)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPassingYear)).EndInit();
@@ -2592,7 +2596,7 @@ namespace HRMS
         private Telerik.WinControls.UI.RadPageView PageEmpProfile;
         private Telerik.WinControls.UI.RadPageViewPage pgPersonal;
         private Telerik.WinControls.UI.RadPageViewPage pgEmploymentStatus;
-        private Telerik.WinControls.UI.RadPageViewPage radPageViewPage3;
+        private Telerik.WinControls.UI.RadPageViewPage radQualifications;
         private Telerik.WinControls.UI.RadPageViewPage pgEmployeeHistory;
         private Telerik.WinControls.UI.RadPageViewPage pgBeneficiary;
         private Telerik.WinControls.UI.RadPageViewPage pgDependant;

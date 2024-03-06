@@ -60,6 +60,7 @@ namespace HRMS
 				dbCom.Parameters.AddWithValue("@p_dtDateofConfirmation",objEmployee.DateofConfirmation);
 				dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployee.IsActive);
 				dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployee.CreatedOn);
+				dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployee.UpdatedOn);
 				dbCom.Parameters.AddWithValue("@p_nSessionID_Create",objEmployee.SessionID_Create);
 				dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
 
@@ -103,11 +104,7 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",employeeID);
 
 			/*Output Parameters*/
-			SqlParameter pID=new SqlParameter();
-			pID.ParameterName="@p_nID";
-			pID.SqlDbType = SqlDbType.Int;
-			pID.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pID);
+			
 
 			SqlParameter pCandidateID=new SqlParameter();
 			pCandidateID.ParameterName="@p_nCandidateID";
@@ -589,7 +586,7 @@ namespace HRMS
 			dbConn.Close();
 		}
 
-        private void SaveImageinDB(int empID, byte[] image)
+        public void SaveImageinDB(int empID, byte[] image)
         {
           
             try

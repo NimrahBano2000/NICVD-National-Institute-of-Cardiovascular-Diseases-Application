@@ -24,6 +24,8 @@ namespace HRMS
         Candidate candidate = new Candidate();
         CandidateDB candidateDB = new CandidateDB();
         Employee employee;// = new Employee();
+        EmployeeContactInfo empContact;
+        EmployeeBankInfo empBank;
         EmployeeDB employeeDB = new EmployeeDB();
         QualificationsDetailDB qualificationsDB = new QualificationsDetailDB();
         EmploymentHistoryDetailDB employmentHistoryDB = new EmploymentHistoryDetailDB();
@@ -139,29 +141,29 @@ namespace HRMS
                 employee.NationalityID = Convert.ToInt16(cmbNationality.SelectedValue );
                 employee.ReligionID = Convert.ToInt16(cmbReligion.SelectedValue );
                 employee.IsDualNational = chkIsDualNational.Checked ;
+
                 if (employee.IsDualNational)
                 {
                     employee.DualNationalityID = Convert.ToInt16(cmbDualNational.SelectedValue) ;
                 }
 
                 
-                employee.DomicileProvinceId = Convert.ToInt16(cmbDomicileProvince.SelectedValue );
-                employee.DomicileCityId = Convert.ToInt16(cmbDomicileCity.SelectedValue) ;
-                
-                employee.SecondaryContact = txtSecondaryContact.Text ;
+                empContact.DomicileProvinceId = Convert.ToInt32(cmbDomicileProvince.SelectedValue );
+                empContact.DomicileCityId = Convert.ToInt16(cmbDomicileCity.SelectedValue) ; 
+                empContact.SecondaryContact = txtSecondaryContact.Text ;
                 employee.BloodID = Convert.ToInt16(cmbBloodGroup.SelectedValue) ;
-                employee.PresentAddress = txtPresentAddress.Text ;
-                employee.PresentProvinceID=  Convert.ToInt32(cmbPresentProvince.SelectedValue );
-                employee.PresentCityID =  Convert.ToInt32(cmbPresentCity.SelectedValue) ;
-                employee.PresentCountryID = Convert.ToInt32(cmbPresentCountry.SelectedValue) ;
-                employee.PermanentAddress = txtPermanentAddress.Text ;
-                employee.PermanentProvinceID= Convert.ToInt32(cmbPermanentProvince.SelectedValue) ;
-                employee.PermanentCityID = Convert.ToInt32(cmbPermanentCity.SelectedValue);
-                employee.PermanentCountryID = Convert.ToInt32(cmbPermanentCountry.SelectedValue) ;
+                empContact.PresentAddress = txtPresentAddress.Text ;
+                empContact.PresentProvinceID=  Convert.ToInt32(cmbPresentProvince.SelectedValue );
+                empContact.PresentCityID =  Convert.ToInt32(cmbPresentCity.SelectedValue) ;
+                empContact.PresentCountryID = Convert.ToInt32(cmbPresentCountry.SelectedValue) ;
+                empContact.PermanentAddress = txtPermanentAddress.Text ;
+                empContact.PermanentProvinceID= Convert.ToInt32(cmbPermanentProvince.SelectedValue) ;
+                empContact.PermanentCityID = Convert.ToInt32(cmbPermanentCity.SelectedValue);
+                empContact.PermanentCountryID = Convert.ToInt32(cmbPermanentCountry.SelectedValue) ;
 
-                employee.EmergencyContact = txtEmergencyContact.Text ;
-                employee.EmergencyContactName= txtEmergencyContactName .Text ;
-                employee.EmergencyContactRelation= txtEmergencyContactRelation.Text ;
+                empContact.EmergencyContact = txtEmergencyContact.Text ;
+                empContact.EmergencyContactName= txtEmergencyContactName .Text ;
+                empContact.EmergencyContactRelation= txtEmergencyContactRelation.Text ;
 
                 //Mapping Employment Information
                 employee.DepartmentID =Convert.ToInt32(cmbDepartment.SelectedValue) ;
@@ -178,16 +180,16 @@ namespace HRMS
                 employee.ProbationPeriodID =Convert.ToInt32(cmbProbationPeriod.SelectedValue) ;
                 employee.DateofConfirmation =Convert.ToDateTime(dtConfirmationDate.Value );
                 
-                employee.Email =txtEmail.Text ;
+                empContact.Email =txtEmail.Text ;
                 employee.StatusID =Convert.ToInt32(cmbEmpStatus.SelectedValue );
                 employee.Statusdate =Convert.ToDateTime(dtEmpStatusTime.Value) ;
 
                 //MappingType Banking Information
-                employee.BankName =txtBankName.Text ;
-                employee.BranchName=txtBranchName.Text ;
-                employee.BranchCode=txtBranchCode.Text ;
-                employee.AccountTitle =txtBankAccountTitle.Text ;
-                employee.AccountNumber =txtAccountNumber.Text ;
+                empBank.BankName =txtBankName.Text ;
+                empBank.BranchName=txtBranchName.Text ;
+                empBank.BranchCode=txtBranchCode.Text ;
+                empBank.AccountTitle =txtBankAccountTitle.Text ;
+                empBank.AccountNumber =txtAccountNumber.Text ;
                 
                 return true;
             }
@@ -422,7 +424,7 @@ namespace HRMS
                     if (ofd.ShowDialog() == DialogResult.OK)
                     {
                         picEmployee.Image = new Bitmap(ofd.FileName);
-                        employee.EmployeeImage = savePhoto(picEmployee);
+                        empContact.EmployeeImage = savePhoto(picEmployee);
                     }
                 }
             }
@@ -456,8 +458,16 @@ namespace HRMS
                 //panelextrasection.Visible = true;
                 if (objRecordSearch.ReturnColumn != string.Empty)
                 {
+                    radQualifications.Enabled= false;
+                    pgEmployeeHistory.Enabled= false;
+                    pgBeneficiary.Enabled= false;
+                    pgDependant.Enabled= false;
+
                     pnlHide.Visible = false;
                     employee = new Employee();
+                    empContact = new EmployeeContactInfo();
+                    empBank = new EmployeeBankInfo();
+
                     txtCandidateID.Text = objRecordSearch.ReturnColumn;
                     candidate = candidateDB.GetCandidate(Convert.ToInt32(objRecordSearch.ReturnColumn));
                     employee.CandidateID = candidate.CandidateID;
@@ -467,8 +477,8 @@ namespace HRMS
                     txtEmployeeName.Text = employee.EmployeeName = candidate.Name;
                     txtGuardianName.Text = employee.FatherOrHusbandName =candidate.FatherName;
                     txtCNIC.Text = employee.EmpCNIC = candidate.CNIC;
-                    txtPrimaryContact.Text = employee.PrimaryContact = candidate.ContactNo;
-                    cmbDomicileCity.SelectedValue = employee.DomicileCityId =candidate.DomicileLocationID;
+                    txtPrimaryContact.Text = empContact.PrimaryContact = candidate.ContactNo;
+                    cmbDomicileCity.SelectedValue = empContact.DomicileCityId =candidate.DomicileLocationID;
                     
                     DataTable qualificationTable  = qualificationsDB.GetAllQualificationsDetail(candidateID: candidate.CandidateID);
                     dgvQualification.DataSource = qualificationTable;
@@ -606,6 +616,27 @@ namespace HRMS
                 if (objRecordSearch.ReturnColumn != string.Empty)
                 {
                     
+                    radQualifications.Enabled= true;
+                    pgEmployeeHistory.Enabled= true;
+                    pgBeneficiary.Enabled= true;
+                    pgDependant.Enabled= true;
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                     //txtCandidateID.Text = objRecordSearch.ReturnColumn1;
                     if (objRecordSearch.ReturnColumn1 != string.Empty)
                     {  
@@ -621,9 +652,9 @@ namespace HRMS
                     ucToolBar2.btnSave.Enabled = true;
                     ucToolBar2.btnSavenClose.Enabled = false;
 
-                    if (employee.EmployeeImage!=null)
+                    if (empContact.EmployeeImage!=null)
                     {
-                        picEmployee.Image = displayImage( employee.EmployeeImage);
+                        picEmployee.Image = displayImage( empContact.EmployeeImage);
                     }
                     
                     DataTable qualificationTable  = qualificationsDB.GetAllQualificationsDetail(candidateID: employee.CandidateID);
@@ -631,9 +662,9 @@ namespace HRMS
                     DataTable employeeHistory = employmentHistoryDB.GetAllEmploymentHistoryDetail(
                         candidateID: employee.CandidateID);
                     dgvEmploymentHistory.DataSource = employeeHistory;
-                    DataTable beneficaiaryTable = beneficiariesDB.GetAllEmployeeBeneficiaries(candidateID: employee.CandidateID);
+                    DataTable beneficaiaryTable = beneficiariesDB.GetAllEmployeeBeneficiaries(employeeId: employee.EmployeeID);
                     dgvBenificiary.DataSource = beneficaiaryTable;
-                    DataTable dependanTable =  dependentsDb.GetAllEmployeeDependents(candidateID: employee.CandidateID);
+                    DataTable dependanTable =  dependentsDb.GetAllEmployeeDependents(employeeID: employee.EmployeeID);
                     dgvDependant.DataSource = dependanTable;
 
                 }
@@ -669,23 +700,23 @@ namespace HRMS
                     cmbDualNational.SelectedValue = employee.DualNationalityID;
                 }
 
-                txtPrimaryContact.Text = employee.PrimaryContact;
-                cmbDomicileCity.SelectedValue = employee.DomicileCityId;
-                cmbDomicileProvince.SelectedValue =  employee.DomicileProvinceId;
+                txtPrimaryContact.Text = empContact.PrimaryContact;
+                cmbDomicileCity.SelectedValue = empContact.DomicileCityId;
+                cmbDomicileProvince.SelectedValue =  empContact.DomicileProvinceId;
 
-                txtSecondaryContact.Text = employee.SecondaryContact;
+                txtSecondaryContact.Text = empContact.SecondaryContact;
                 cmbBloodGroup.SelectedValue = employee.BloodID;
-                txtPresentAddress.Text = employee.PresentAddress;
-                cmbPresentProvince.SelectedValue = employee.PresentProvinceID;
-                cmbPresentCity.SelectedValue = employee.PresentCityID;
-                cmbPresentCountry.SelectedValue = employee.PresentCountryID ;
-                txtPermanentAddress.Text = employee.PermanentAddress;
-                cmbPermanentProvince.SelectedValue = employee.PermanentProvinceID;
-                cmbPermanentCity.SelectedValue = employee.PermanentCityID;
-                cmbPermanentCountry.SelectedValue = employee.PermanentCountryID;
-                txtEmergencyContact.Text = employee.EmergencyContact;
-                txtEmergencyContactName.Text = employee.EmergencyContactName;
-                txtEmergencyContactRelation.Text = employee.EmergencyContactRelation;
+                txtPresentAddress.Text = empContact.PresentAddress;
+                cmbPresentProvince.SelectedValue = empContact.PresentProvinceID;
+                cmbPresentCity.SelectedValue = empContact.PresentCityID;
+                cmbPresentCountry.SelectedValue = empContact.PresentCountryID ;
+                txtPermanentAddress.Text = empContact.PermanentAddress;
+                cmbPermanentProvince.SelectedValue = empContact.PermanentProvinceID;
+                cmbPermanentCity.SelectedValue = empContact.PermanentCityID;
+                cmbPermanentCountry.SelectedValue = empContact.PermanentCountryID;
+                txtEmergencyContact.Text = empContact.EmergencyContact;
+                txtEmergencyContactName.Text = empContact.EmergencyContactName;
+                txtEmergencyContactRelation.Text = empContact.EmergencyContactRelation;
 
                 //Mapping Employment Information
                 cmbDepartment.SelectedValue = employee.DepartmentID;
@@ -702,17 +733,17 @@ namespace HRMS
                 dtDateofJoin.Value = employee.DateOfJoining;
                 cmbProbationPeriod.SelectedValue = employee.ProbationPeriodID;
                 dtConfirmationDate.Value = employee.DateofConfirmation ;
-                txtEmail.Text = employee.Email;
+                txtEmail.Text = empContact.Email;
                 cmbEmpStatus.SelectedValue = employee.StatusID;
                 dtEmpStatusTime.Value = employee.Statusdate ;
 
 
                 //MappingType Banking Information
-                txtBankName.Text = employee.BankName;
-                txtBranchName.Text = employee.BranchName ;
-                txtBranchCode.Text = employee.BranchCode ;
-                txtBankAccountTitle.Text = employee.AccountTitle ;
-                txtAccountNumber.Text = employee.AccountNumber ;
+                txtBankName.Text = empBank.BankName;
+                txtBranchName.Text = empBank.BranchName ;
+                txtBranchCode.Text = empBank.BranchCode ;
+                txtBankAccountTitle.Text = empBank.AccountTitle ;
+                txtAccountNumber.Text = empBank.AccountNumber ;
 
             }
             catch (Exception e)
@@ -945,7 +976,6 @@ namespace HRMS
             try
             {
                 EmployeeBeneficiaries beneficiaries = new EmployeeBeneficiaries();
-                beneficiaries.CandidateID = employee.CandidateID == 0 ? candidate.CandidateID : employee.CandidateID;
                 beneficiaries.EmployeeId = employee.EmployeeID == 0 ? 0 : employee.EmployeeID;
                 beneficiaries.Name = txtNomineeName.Text; 
                 beneficiaries.CNIC = txtCNICNominee.Text; 
@@ -957,11 +987,11 @@ namespace HRMS
 
                 if (employee.CandidateID == 0)
                 {
-                    dgvBenificiary.DataSource = beneficiariesDB.GetAllEmployeeBeneficiaries(candidateID:candidate.CandidateID);
+                    dgvBenificiary.DataSource = beneficiariesDB.GetAllEmployeeBeneficiaries(employeeId:employee.EmployeeID);
                 }
                 else
                 {
-                    dgvBenificiary.DataSource = beneficiariesDB.GetAllEmployeeBeneficiaries(candidateID:employee.CandidateID);
+                    dgvBenificiary.DataSource = beneficiariesDB.GetAllEmployeeBeneficiaries(employeeId:employee.EmployeeID);
                 }
 
                 btnClearBeneficiary_Click(null, null);
@@ -997,11 +1027,11 @@ namespace HRMS
 
                 if (employee.CandidateID == 0)
                 {
-                    dgvDependant.DataSource = dependentsDb.GetAllEmployeeDependents(candidateID:candidate.CandidateID);
+                    dgvDependant.DataSource = dependentsDb.GetAllEmployeeDependents(employeeID:employee.EmployeeID);
                 }
                 else
                 {
-                    dgvDependant.DataSource = dependentsDb.GetAllEmployeeDependents(candidateID:employee.CandidateID);
+                    dgvDependant.DataSource = dependentsDb.GetAllEmployeeDependents(employeeID:employee.EmployeeID);
                 }
 
                 btnClearDependant_Click(null,null);

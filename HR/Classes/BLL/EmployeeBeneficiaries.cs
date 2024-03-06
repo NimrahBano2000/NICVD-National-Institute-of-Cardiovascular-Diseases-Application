@@ -17,7 +17,7 @@ namespace HRMS
 
 		private String m_strCNIC = String.Empty;
 
-		private Int16 m_shAge = 0;
+		private int m_shAge = 0;
 
 		private String m_strRelationship = String.Empty;
 
@@ -25,18 +25,15 @@ namespace HRMS
 
 		private String m_strAddress = String.Empty;
 
-		private Int32 m_nCandidateID = 0;
+		public DateTime BeneficiaryDOB { get;set;} = Helper.GetDefaultDateTime();
 
         private Int32 m_nEmployeeId = 0;
         public bool IsActive { get; set; } = true;
-        public int CreatedBy { get; set; }  = Security.Session.getObject(null).MasterUserCreation.UserID;
+       	public int SessionID_Create { get; set; }  = Security.Session.getObject(null).MasterUserCreation.SesssionId;
+		public int SessionID_Update { get; set; } = Security.Session.getObject(null).MasterUserCreation.SesssionId;
         public DateTime CreatedOn { get; set; } =DateTime.Today;
-        public String Terminal { get; set; }  =  Helper.Terminal;
-        public String TerminalIP { get; set; }  =  Helper.TerminalIP;
-        public int UpdatedBy { get; set; }  = Security.Session.getObject(null).MasterUserCreation.UserID;
-        public DateTime UpdatedOn { get; set; } = DateTime.Today;
-        public String UpdatedTerminal { get; set; }  =  Helper.Terminal;
-        public String UpdatedTerminalIP { get; set; }  =  Helper.TerminalIP;
+        public DateTime UpdatedOn { get; set; } = Helper.GetDefaultDateTime();
+ 
         public int BranchId { get; set; }  = Security.Session.getObject(null).MasterUserCreation.BranchID;
 
 	#endregion 
@@ -89,7 +86,7 @@ namespace HRMS
 			}
 		}
 
-		public Int16 Age
+		public int Age
 		{
 			get
 			{
@@ -145,19 +142,7 @@ namespace HRMS
 			}
 		}
 
-		public Int32 CandidateID
-		{
-			get
-			{
-				return m_nCandidateID;
-
-			}
-			set
-			{
-				m_nCandidateID = value;
-
-			}
-		}
+		
 
 		public Int32 EmployeeId
 		{
