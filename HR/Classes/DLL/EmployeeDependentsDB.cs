@@ -28,11 +28,11 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_dtDofBirth",objEmployeeDependents.DofBirth);
 			dbCom.Parameters.AddWithValue("@p_strCNICorBForm",objEmployeeDependents.CNICorBForm);
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmployeeDependents.EmployeeID);
-			dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployeeDependents.CandidateID);
-			dbCom.Parameters.AddWithValue("@p_strTerminal",objEmployeeDependents.Terminal);
-			dbCom.Parameters.AddWithValue("@p_strTerminalIP",objEmployeeDependents.TerminalIP);
-			dbCom.Parameters.AddWithValue("@p_strCreatedBy",objEmployeeDependents.CreatedBy);
-			dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployeeDependents.CreatedOn);
+			//dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployeeDependents.CandidateID);
+			dbCom.Parameters.AddWithValue("@SessionIDCreate",objEmployeeDependents.SessionID_Create);
+			dbCom.Parameters.AddWithValue("@SessionIDUpdate",0);
+			dbCom.Parameters.AddWithValue("@UpdatedOn",objEmployeeDependents.UpdatedOn);
+			//dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployeeDependents.CreatedOn);
 			
 			dbCom.Parameters.AddWithValue("@p_nBranchId",objEmployeeDependents.BranchId);
 			dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployeeDependents.IsActive);
@@ -114,7 +114,7 @@ namespace HRMS
 			return objEmployeeDependents;
 		}
 
-		public DataTable GetAllEmployeeDependents(object dependentId=null, object employeeID=null,  object isActive = null)
+		public DataTable GetAllEmployeeDependents(object employeeID=null,  object isActive = null)
 		{
             if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
@@ -122,14 +122,6 @@ namespace HRMS
 			SqlDataAdapter dbAdapter=new SqlDataAdapter("usp_GetAllEmployeeDependents", dbConn);
 			dbAdapter.SelectCommand.CommandType=CommandType.StoredProcedure;
 
-			if(dependentId!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nDependentId",dependentId);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nDependentId",System.DBNull.Value);
-			}
 			
 			if(employeeID!=null)
 			{
@@ -187,11 +179,7 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_dtDofBirth",objEmployeeDependents.DofBirth);
 			dbCom.Parameters.AddWithValue("@p_strCNICorBForm",objEmployeeDependents.CNICorBForm);
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmployeeDependents.EmployeeID);
-			dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployeeDependents.CandidateID);
-			dbCom.Parameters.AddWithValue("@p_strUpdatedTerminal",objEmployeeDependents.UpdatedTerminal);
-			dbCom.Parameters.AddWithValue("@p_strUpdatedTerminalIP",objEmployeeDependents.UpdatedTerminalIP);
-			dbCom.Parameters.AddWithValue("@p_strUpdatedBy",objEmployeeDependents.UpdatedBy);
-			dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployeeDependents.UpdatedOn);
+			dbCom.Parameters.AddWithValue("@SessionIDUpdate",objEmployeeDependents.SessionID_Update);
 			//dbCom.Parameters.AddWithValue("@p_nBranchId",objEmployeeDependents.BranchId);
 			//dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployeeDependents.IsActive);
 

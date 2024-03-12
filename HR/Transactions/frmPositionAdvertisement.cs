@@ -105,6 +105,7 @@ namespace HRMS
             cmbNewspaper.SelectedIndex = -1;
             cmbNewspaper.CheckedItems.Clear();
             dgvPO.Rows.Clear();
+            txtAdvetisementNo.Text = string.Empty;
             dgvPO.DataSource = null;
             PositionInAdvertisement.Clear();
             bUpdateMode = false;

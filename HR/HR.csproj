@@ -113,6 +113,7 @@
     <Compile Include="Classes\DLL\AdvertisementDB.cs" />
     <Compile Include="Classes\DLL\AdvertisementDetailDB.cs" />
     <Compile Include="Classes\DLL\CandidateEvaluationDB.cs" />
+    <Compile Include="Classes\DLL\EmployeeBankInfoDB.cs" />
     <Compile Include="Classes\DLL\EmployeeBeneficiariesDB.cs" />
     <Compile Include="Classes\DLL\EmployeeContactInfoDB.cs" />
     <Compile Include="Classes\DLL\EmployeeDB.cs" />

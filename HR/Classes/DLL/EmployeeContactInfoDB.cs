@@ -73,7 +73,7 @@ namespace HRMS
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
             SqlConnection dbConn = Connection.HMSConnection;
-			SqlCommand dbCom=new SqlCommand("usp_GetEmployeeContactInfo", dbConn);
+			SqlCommand dbCom=new SqlCommand("usp_GetEmpContactInformation", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 
 
@@ -134,12 +134,12 @@ namespace HRMS
 			pDomicileProvinceId.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pDomicileProvinceId);
 
-			SqlParameter pEmployeeImage=new SqlParameter();
-			pEmployeeImage.ParameterName="@p_byEmployeeImage";
-			pEmployeeImage.SqlDbType = SqlDbType.Image;
-			pEmployeeImage.Size = 2147483647;
-			pEmployeeImage.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pEmployeeImage);
+			//SqlParameter pEmployeeImage=new SqlParameter();
+			//pEmployeeImage.ParameterName="@p_byEmployeeImage";
+			//pEmployeeImage.SqlDbType = SqlDbType.Image;
+			//pEmployeeImage.Size = 2147483647;
+			//pEmployeeImage.Direction=ParameterDirection.Output;
+			//dbCom.Parameters.Add(pEmployeeImage);
 
 			SqlParameter pEmail=new SqlParameter();
 			pEmail.ParameterName="@p_strEmail";
@@ -255,8 +255,8 @@ namespace HRMS
 			objEmployeeContactInfo.IsActive = Boolean.Parse(pIsActive.Value.ToString());
 			objEmployeeContactInfo.CreatedOn = DateTime.Parse(pCreatedOn.Value.ToString());
 			objEmployeeContactInfo.SessionID_Create = Int32.Parse(pSessionID_Create.Value.ToString());
-			objEmployeeContactInfo.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
-			objEmployeeContactInfo.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
+			//objEmployeeContactInfo.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
+			//objEmployeeContactInfo.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
 			objEmployeeContactInfo.EmployeeID = employeeID;
 
 			return objEmployeeContactInfo;

@@ -113,13 +113,10 @@ namespace HRMS
             this.txtEmployeeName = new Telerik.WinControls.UI.RadTextBox();
             this.cmbReligion = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbPermanentCity = new Telerik.WinControls.UI.RadDropDownList();
-            this.cmbPermanentProvince = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbPresentCity = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbPermanentCountry = new Telerik.WinControls.UI.RadDropDownList();
-            this.cmbPresentProvince = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbPresentCountry = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbDomicileCity = new Telerik.WinControls.UI.RadDropDownList();
-            this.cmbDomicileProvince = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbDualNational = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbBloodGroup = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbNationality = new Telerik.WinControls.UI.RadDropDownList();
@@ -226,6 +223,9 @@ namespace HRMS
             this.txtCandidateID = new Telerik.WinControls.UI.RadTextBox();
             this.txtEmployeeID = new Telerik.WinControls.UI.RadTextBox();
             this.lblIsPGCandidate = new Telerik.WinControls.UI.RadLabel();
+            this.cmbDomicileProvince = new System.Windows.Forms.ComboBox();
+            this.cmbPresentProvince = new System.Windows.Forms.ComboBox();
+            this.cmbPermanentProvince = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.PageEmpProfile)).BeginInit();
             this.PageEmpProfile.SuspendLayout();
             this.pgPersonal.SuspendLayout();
@@ -248,13 +248,10 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtEmployeeName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbReligion)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentCity)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentProvince)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPresentCity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentCountry)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbPresentProvince)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPresentCountry)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDomicileCity)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbDomicileProvince)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDualNational)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbBloodGroup)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbNationality)).BeginInit();
@@ -362,7 +359,7 @@ namespace HRMS
             this.PageEmpProfile.ItemSizeMode = Telerik.WinControls.UI.PageViewItemSizeMode.EqualWidth;
             this.PageEmpProfile.Location = new System.Drawing.Point(0, 65);
             this.PageEmpProfile.Name = "PageEmpProfile";
-            this.PageEmpProfile.SelectedPage = this.pgPersonal;
+            this.PageEmpProfile.SelectedPage = this.pgBeneficiary;
             this.PageEmpProfile.Size = new System.Drawing.Size(1271, 603);
             this.PageEmpProfile.TabIndex = 1;
             this.PageEmpProfile.ThemeName = "ControlDefault";
@@ -372,6 +369,9 @@ namespace HRMS
             // 
             // pgPersonal
             // 
+            this.pgPersonal.Controls.Add(this.cmbPermanentProvince);
+            this.pgPersonal.Controls.Add(this.cmbPresentProvince);
+            this.pgPersonal.Controls.Add(this.cmbDomicileProvince);
             this.pgPersonal.Controls.Add(this.pnlHide);
             this.pgPersonal.Controls.Add(this.picEmployee);
             this.pgPersonal.Controls.Add(this.btnUploadPic);
@@ -422,13 +422,10 @@ namespace HRMS
             this.pgPersonal.Controls.Add(this.txtEmployeeName);
             this.pgPersonal.Controls.Add(this.cmbReligion);
             this.pgPersonal.Controls.Add(this.cmbPermanentCity);
-            this.pgPersonal.Controls.Add(this.cmbPermanentProvince);
             this.pgPersonal.Controls.Add(this.cmbPresentCity);
             this.pgPersonal.Controls.Add(this.cmbPermanentCountry);
-            this.pgPersonal.Controls.Add(this.cmbPresentProvince);
             this.pgPersonal.Controls.Add(this.cmbPresentCountry);
             this.pgPersonal.Controls.Add(this.cmbDomicileCity);
-            this.pgPersonal.Controls.Add(this.cmbDomicileProvince);
             this.pgPersonal.Controls.Add(this.cmbDualNational);
             this.pgPersonal.Controls.Add(this.cmbBloodGroup);
             this.pgPersonal.Controls.Add(this.cmbNationality);
@@ -446,8 +443,8 @@ namespace HRMS
             // 
             // pnlHide
             // 
-            this.pnlHide.BackColor = System.Drawing.Color.AliceBlue;
-            this.pnlHide.Location = new System.Drawing.Point(813, 469);
+            this.pnlHide.BackColor = System.Drawing.Color.SteelBlue;
+            this.pnlHide.Location = new System.Drawing.Point(794, 420);
             this.pnlHide.Name = "pnlHide";
             this.pnlHide.Size = new System.Drawing.Size(1260, 590);
             this.pnlHide.TabIndex = 32;
@@ -609,7 +606,7 @@ namespace HRMS
             // label17
             // 
             this.label17.AutoSize = true;
-            this.label17.Location = new System.Drawing.Point(524, 289);
+            this.label17.Location = new System.Drawing.Point(537, 288);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(60, 26);
             this.label17.TabIndex = 3;
@@ -627,7 +624,7 @@ namespace HRMS
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(353, 289);
+            this.label16.Location = new System.Drawing.Point(353, 288);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(47, 26);
             this.label16.TabIndex = 3;
@@ -645,7 +642,7 @@ namespace HRMS
             // label23
             // 
             this.label23.AutoSize = true;
-            this.label23.Location = new System.Drawing.Point(712, 380);
+            this.label23.Location = new System.Drawing.Point(735, 379);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(50, 13);
             this.label23.TabIndex = 3;
@@ -655,7 +652,7 @@ namespace HRMS
             // label20
             // 
             this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(712, 339);
+            this.label20.Location = new System.Drawing.Point(735, 338);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(50, 13);
             this.label20.TabIndex = 3;
@@ -665,7 +662,7 @@ namespace HRMS
             // label22
             // 
             this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(905, 380);
+            this.label22.Location = new System.Drawing.Point(962, 379);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(26, 13);
             this.label22.TabIndex = 3;
@@ -675,7 +672,7 @@ namespace HRMS
             // label19
             // 
             this.label19.AutoSize = true;
-            this.label19.Location = new System.Drawing.Point(905, 339);
+            this.label19.Location = new System.Drawing.Point(962, 338);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(26, 13);
             this.label19.TabIndex = 3;
@@ -685,7 +682,7 @@ namespace HRMS
             // label21
             // 
             this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(521, 380);
+            this.label21.Location = new System.Drawing.Point(534, 380);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(48, 13);
             this.label21.TabIndex = 3;
@@ -695,7 +692,7 @@ namespace HRMS
             // label18
             // 
             this.label18.AutoSize = true;
-            this.label18.Location = new System.Drawing.Point(521, 339);
+            this.label18.Location = new System.Drawing.Point(534, 339);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(48, 13);
             this.label18.TabIndex = 3;
@@ -726,7 +723,7 @@ namespace HRMS
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(708, 296);
+            this.label13.Location = new System.Drawing.Point(731, 295);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(73, 13);
             this.label13.TabIndex = 3;
@@ -812,7 +809,7 @@ namespace HRMS
             // 
             // txtSecondaryContact
             // 
-            this.txtSecondaryContact.Location = new System.Drawing.Point(596, 292);
+            this.txtSecondaryContact.Location = new System.Drawing.Point(609, 291);
             this.txtSecondaryContact.Mask = "0000-0000000";
             this.txtSecondaryContact.Name = "txtSecondaryContact";
             this.txtSecondaryContact.Size = new System.Drawing.Size(100, 20);
@@ -830,7 +827,7 @@ namespace HRMS
             // 
             // txtPrimaryContact
             // 
-            this.txtPrimaryContact.Location = new System.Drawing.Point(412, 292);
+            this.txtPrimaryContact.Location = new System.Drawing.Point(412, 291);
             this.txtPrimaryContact.Mask = "0000-0000000";
             this.txtPrimaryContact.Name = "txtPrimaryContact";
             this.txtPrimaryContact.Size = new System.Drawing.Size(100, 20);
@@ -937,30 +934,19 @@ namespace HRMS
             // 
             this.cmbPermanentCity.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.cmbPermanentCity.DropDownAnimationEnabled = true;
-            this.cmbPermanentCity.Location = new System.Drawing.Point(940, 374);
+            this.cmbPermanentCity.Location = new System.Drawing.Point(997, 375);
             this.cmbPermanentCity.Name = "cmbPermanentCity";
-            this.cmbPermanentCity.Size = new System.Drawing.Size(125, 20);
+            this.cmbPermanentCity.Size = new System.Drawing.Size(176, 20);
             this.cmbPermanentCity.TabIndex = 28;
             this.cmbPermanentCity.ThemeName = "ControlDefault";
-            // 
-            // cmbPermanentProvince
-            // 
-            this.cmbPermanentProvince.DropDownAnimationEnabled = true;
-            this.cmbPermanentProvince.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbPermanentProvince.Location = new System.Drawing.Point(771, 374);
-            this.cmbPermanentProvince.Name = "cmbPermanentProvince";
-            this.cmbPermanentProvince.Size = new System.Drawing.Size(125, 20);
-            this.cmbPermanentProvince.TabIndex = 27;
-            this.cmbPermanentProvince.ThemeName = "ControlDefault";
-            this.cmbPermanentProvince.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.cmbPermanentProvince_SelectedIndexChanged);
             // 
             // cmbPresentCity
             // 
             this.cmbPresentCity.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.cmbPresentCity.DropDownAnimationEnabled = true;
-            this.cmbPresentCity.Location = new System.Drawing.Point(940, 333);
+            this.cmbPresentCity.Location = new System.Drawing.Point(997, 334);
             this.cmbPresentCity.Name = "cmbPresentCity";
-            this.cmbPresentCity.Size = new System.Drawing.Size(125, 20);
+            this.cmbPresentCity.Size = new System.Drawing.Size(176, 20);
             this.cmbPresentCity.TabIndex = 24;
             this.cmbPresentCity.ThemeName = "ControlDefault";
             // 
@@ -968,29 +954,18 @@ namespace HRMS
             // 
             this.cmbPermanentCountry.DropDownAnimationEnabled = true;
             this.cmbPermanentCountry.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbPermanentCountry.Location = new System.Drawing.Point(578, 374);
+            this.cmbPermanentCountry.Location = new System.Drawing.Point(591, 374);
             this.cmbPermanentCountry.Name = "cmbPermanentCountry";
             this.cmbPermanentCountry.Size = new System.Drawing.Size(125, 20);
             this.cmbPermanentCountry.TabIndex = 26;
             this.cmbPermanentCountry.ThemeName = "ControlDefault";
             this.cmbPermanentCountry.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.cmbPermanentCountry_SelectedIndexChanged);
             // 
-            // cmbPresentProvince
-            // 
-            this.cmbPresentProvince.DropDownAnimationEnabled = true;
-            this.cmbPresentProvince.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbPresentProvince.Location = new System.Drawing.Point(771, 333);
-            this.cmbPresentProvince.Name = "cmbPresentProvince";
-            this.cmbPresentProvince.Size = new System.Drawing.Size(125, 20);
-            this.cmbPresentProvince.TabIndex = 23;
-            this.cmbPresentProvince.ThemeName = "ControlDefault";
-            this.cmbPresentProvince.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.cmbPresentProvince_SelectedIndexChanged);
-            // 
             // cmbPresentCountry
             // 
             this.cmbPresentCountry.DropDownAnimationEnabled = true;
             this.cmbPresentCountry.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbPresentCountry.Location = new System.Drawing.Point(578, 333);
+            this.cmbPresentCountry.Location = new System.Drawing.Point(591, 333);
             this.cmbPresentCountry.Name = "cmbPresentCountry";
             this.cmbPresentCountry.Size = new System.Drawing.Size(125, 20);
             this.cmbPresentCountry.TabIndex = 22;
@@ -1001,22 +976,11 @@ namespace HRMS
             // 
             this.cmbDomicileCity.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.cmbDomicileCity.DropDownAnimationEnabled = true;
-            this.cmbDomicileCity.Location = new System.Drawing.Point(216, 290);
+            this.cmbDomicileCity.Location = new System.Drawing.Point(216, 291);
             this.cmbDomicileCity.Name = "cmbDomicileCity";
             this.cmbDomicileCity.Size = new System.Drawing.Size(125, 20);
             this.cmbDomicileCity.TabIndex = 17;
             this.cmbDomicileCity.ThemeName = "ControlDefault";
-            // 
-            // cmbDomicileProvince
-            // 
-            this.cmbDomicileProvince.DropDownAnimationEnabled = true;
-            this.cmbDomicileProvince.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbDomicileProvince.Location = new System.Drawing.Point(79, 290);
-            this.cmbDomicileProvince.Name = "cmbDomicileProvince";
-            this.cmbDomicileProvince.Size = new System.Drawing.Size(125, 20);
-            this.cmbDomicileProvince.TabIndex = 16;
-            this.cmbDomicileProvince.ThemeName = "ControlDefault";
-            this.cmbDomicileProvince.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.cmbDomicileProvince_SelectedIndexChanged);
             // 
             // cmbDualNational
             // 
@@ -1033,9 +997,9 @@ namespace HRMS
             // 
             this.cmbBloodGroup.DropDownAnimationEnabled = true;
             this.cmbBloodGroup.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbBloodGroup.Location = new System.Drawing.Point(793, 290);
+            this.cmbBloodGroup.Location = new System.Drawing.Point(816, 291);
             this.cmbBloodGroup.Name = "cmbBloodGroup";
-            this.cmbBloodGroup.Size = new System.Drawing.Size(103, 20);
+            this.cmbBloodGroup.Size = new System.Drawing.Size(126, 20);
             this.cmbBloodGroup.TabIndex = 20;
             this.cmbBloodGroup.ThemeName = "ControlDefault";
             // 
@@ -2436,6 +2400,33 @@ namespace HRMS
             this.lblIsPGCandidate.ThemeName = "ControlDefault";
             this.lblIsPGCandidate.Visible = false;
             // 
+            // cmbDomicileProvince
+            // 
+            this.cmbDomicileProvince.FormattingEnabled = true;
+            this.cmbDomicileProvince.Location = new System.Drawing.Point(74, 291);
+            this.cmbDomicileProvince.Name = "cmbDomicileProvince";
+            this.cmbDomicileProvince.Size = new System.Drawing.Size(135, 21);
+            this.cmbDomicileProvince.TabIndex = 33;
+            this.cmbDomicileProvince.SelectedIndexChanged += new System.EventHandler(this.cmbDomicileProvince_SelectedIndexChanged);
+            // 
+            // cmbPresentProvince
+            // 
+            this.cmbPresentProvince.FormattingEnabled = true;
+            this.cmbPresentProvince.Location = new System.Drawing.Point(794, 332);
+            this.cmbPresentProvince.Name = "cmbPresentProvince";
+            this.cmbPresentProvince.Size = new System.Drawing.Size(148, 21);
+            this.cmbPresentProvince.TabIndex = 33;
+            this.cmbPresentProvince.SelectedIndexChanged += new System.EventHandler(this.cmbDomicileProvince_SelectedIndexChanged);
+            // 
+            // cmbPermanentProvince
+            // 
+            this.cmbPermanentProvince.FormattingEnabled = true;
+            this.cmbPermanentProvince.Location = new System.Drawing.Point(794, 373);
+            this.cmbPermanentProvince.Name = "cmbPermanentProvince";
+            this.cmbPermanentProvince.Size = new System.Drawing.Size(148, 21);
+            this.cmbPermanentProvince.TabIndex = 33;
+            this.cmbPermanentProvince.SelectedIndexChanged += new System.EventHandler(this.cmbPermanentProvince1_SelectedIndexChanged);
+            // 
             // frmEmployeeProfile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2487,13 +2478,10 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtEmployeeName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbReligion)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentCity)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentProvince)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPresentCity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentCountry)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbPresentProvince)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPresentCountry)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDomicileCity)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbDomicileProvince)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDualNational)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbBloodGroup)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbNationality)).EndInit();
@@ -2648,13 +2636,10 @@ namespace HRMS
         private Telerik.WinControls.UI.RadTextBox txtPermanentAddress;
         private Telerik.WinControls.UI.RadTextBox txtPresentAddress;
         private Telerik.WinControls.UI.RadDropDownList cmbPermanentCity;
-        private Telerik.WinControls.UI.RadDropDownList cmbPermanentProvince;
         private Telerik.WinControls.UI.RadDropDownList cmbPresentCity;
         private Telerik.WinControls.UI.RadDropDownList cmbPermanentCountry;
-        private Telerik.WinControls.UI.RadDropDownList cmbPresentProvince;
         private Telerik.WinControls.UI.RadDropDownList cmbPresentCountry;
         private Telerik.WinControls.UI.RadDropDownList cmbDomicileCity;
-        private Telerik.WinControls.UI.RadDropDownList cmbDomicileProvince;
         private Telerik.WinControls.UI.RadSeparator radSeparator3;
         private Telerik.WinControls.UI.RadSeparator radSeparator2;
         private Telerik.WinControls.UI.RadSeparator radSeparator1;
@@ -2758,5 +2743,8 @@ namespace HRMS
         private Telerik.WinControls.UI.RadLabel label36;
         private System.Windows.Forms.Label lblManagerID;
         private Telerik.WinControls.UI.RadLabel lblIsPGCandidate;
+        private System.Windows.Forms.ComboBox cmbDomicileProvince;
+        private System.Windows.Forms.ComboBox cmbPresentProvince;
+        private System.Windows.Forms.ComboBox cmbPermanentProvince;
     }
 }

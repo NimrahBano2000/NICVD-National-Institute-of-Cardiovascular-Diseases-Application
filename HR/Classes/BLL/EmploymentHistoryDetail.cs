@@ -17,10 +17,10 @@ namespace HRMS
         public int CandidateID { get; set; }= 0;
         public int EmployeeID { get; set; } = 0;
         public bool IsActive { get; set; } = true;
-        public int CreatedBy { get; set; }  = Security.Session.getObject(null).MasterUserCreation.UserID;
+        public int SessionID_Create { get; set; }  = Security.Session.getObject(null).MasterUserCreation.SesssionId;
+		public int SessionID_Update { get; set; } = Security.Session.getObject(null).MasterUserCreation.SesssionId;
         public DateTime CreatedOn { get; set; } =DateTime.Today;
-        public String InsertedTerminal { get; set; }  =  Helper.Terminal;
-        public String InsertedTerminalIP { get; set; }  =  Helper.TerminalIP;
+        public DateTime UpdatedOn { get; set; } =Helper.DEFAULT_DATE;
         public int BranchID { get; set; }  = Security.Session.getObject(null).MasterUserCreation.BranchID;
     }
 }

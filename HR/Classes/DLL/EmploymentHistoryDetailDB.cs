@@ -27,12 +27,11 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_dtServiceStart",objEmploymentHistoryDetail.ServiceStart);
 			dbCom.Parameters.AddWithValue("@p_dtServiceEnd",objEmploymentHistoryDetail.ServiceEnd);
 			dbCom.Parameters.AddWithValue("@p_strDesignation",objEmploymentHistoryDetail.Designation);
-			dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmploymentHistoryDetail.CandidateID);
-			//dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmploymentHistoryDetail.EmployeeID);
-			dbCom.Parameters.AddWithValue("@p_nCreatedBy",objEmploymentHistoryDetail.CreatedBy);
-			dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmploymentHistoryDetail.CreatedOn);
-			dbCom.Parameters.AddWithValue("@p_strInsertedTerminal",objEmploymentHistoryDetail.InsertedTerminal);
-			dbCom.Parameters.AddWithValue("@p_strInsertedTerminalIP",objEmploymentHistoryDetail.InsertedTerminalIP);
+			//dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmploymentHistoryDetail.CandidateID);
+			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmploymentHistoryDetail.EmployeeID);
+			dbCom.Parameters.AddWithValue("@SessionIDCreate",objEmploymentHistoryDetail.SessionID_Create);
+			dbCom.Parameters.AddWithValue("@SessionIDUpdate",0);
+			dbCom.Parameters.AddWithValue("@UpdatedOn",objEmploymentHistoryDetail.UpdatedOn);
 			dbCom.Parameters.AddWithValue("@p_bIsActive",objEmploymentHistoryDetail.IsActive);
 			dbCom.Parameters.AddWithValue("@p_nBranchID",objEmploymentHistoryDetail.BranchID);
 			

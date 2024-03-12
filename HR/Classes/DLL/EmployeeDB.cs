@@ -14,7 +14,7 @@ namespace HRMS
     {
         #region  Methods 
 
-		public int InsertEmployee(Employee objEmployee)
+		public int InsertEmployee(Employee objEmployee, EmployeeContactInfo employeeContact, EmployeeBankInfo employeeBank)
 		{  
             var option = new TransactionOptions();
             var scope = new TransactionScope(TransactionScopeOption.Required, option);
@@ -75,10 +75,13 @@ namespace HRMS
 				dbCom.ExecuteNonQuery();
 				dbConn.Close();
 			
-				objEmployee.EmployeeID = Int32.Parse(pEmployeeID.Value.ToString());
+				objEmployee.EmployeeID = employeeContact.EmployeeID = employeeBank.EmployeeID = Int32.Parse(pEmployeeID.Value.ToString());
+				new EmployeeContactInfoDB().InsertEmployeeContactInfo(employeeContact);
+				new EmployeeBankInfoDB().InsertEmpBankAccountInformation(employeeBank);
 
+				scope.Complete();
 				return Int32.Parse(pEmployeeID.Value.ToString());
-
+				
             }
             catch (Exception e)
             {
@@ -273,6 +276,7 @@ namespace HRMS
 			pManagerID.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pManagerID);
 
+
 			SqlParameter pDateOfJoining=new SqlParameter();
 			pDateOfJoining.ParameterName="@p_dtDateOfJoining";
 			pDateOfJoining.SqlDbType = SqlDbType.DateTime;
@@ -367,7 +371,7 @@ namespace HRMS
 			objEmployee.IsActive = Boolean.Parse(pIsActive.Value.ToString());
 			objEmployee.CreatedOn = DateTime.Parse(pCreatedOn.Value.ToString());
 			objEmployee.SessionID_Create = Int32.Parse(pSessionID_Create.Value.ToString());
-			objEmployee.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
+			//objEmployee.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
 			objEmployee.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
 			objEmployee.IsPG = Boolean.Parse(pIsPG.Value.ToString());
 			objEmployee.EmployeeID = employeeID;

@@ -30,10 +30,9 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_nPassingYear",objQualificationsDetail.PassingYear);
 			dbCom.Parameters.AddWithValue("@p_nCandidateID",objQualificationsDetail.CandidateID);
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objQualificationsDetail.EmployeeID);
-			dbCom.Parameters.AddWithValue("@p_nCreatedBy",objQualificationsDetail.CreatedBy);
-			dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objQualificationsDetail.CreatedOn);
-			dbCom.Parameters.AddWithValue("@p_strInsertedTerminal",objQualificationsDetail.InsertedTerminal);
-			dbCom.Parameters.AddWithValue("@p_strInsertedTerminalIP",objQualificationsDetail.InsertedTerminalIP);
+			dbCom.Parameters.AddWithValue("@SessionIDCreate",objQualificationsDetail.SessionID_Create);
+			dbCom.Parameters.AddWithValue("@SessionIDUpdate",0);
+			dbCom.Parameters.AddWithValue("@UpdatedOn",objQualificationsDetail.UpdatedOn);
 			dbCom.Parameters.AddWithValue("@p_bIsActive",objQualificationsDetail.IsActive);
 			dbCom.Parameters.AddWithValue("@p_nBranchID",objQualificationsDetail.BranchID);
 

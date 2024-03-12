@@ -26,12 +26,11 @@ namespace HRMS
 		private Int32 m_nCandidateID = 0;
 
         public bool IsActive { get; set; } = true;
-        public int CreatedBy { get; set; }  = Security.Session.getObject(null).MasterUserCreation.UserID;
+        
         public DateTime CreatedOn { get; set; } =DateTime.Today;
-        public String Terminal { get; set; }  =  Helper.Terminal;
-        public String TerminalIP { get; set; }  =  Helper.TerminalIP;
-        public int UpdatedBy { get; set; }  = Security.Session.getObject(null).MasterUserCreation.UserID;
-        public DateTime UpdatedOn { get; set; } = DateTime.Today;
+        public int SessionID_Create { get; set; }  = Security.Session.getObject(null).MasterUserCreation.SesssionId;
+		public int SessionID_Update { get; set; } = Security.Session.getObject(null).MasterUserCreation.SesssionId;
+        public DateTime UpdatedOn { get; set; } = Helper.DEFAULT_DATE;
         public String UpdatedTerminal { get; set; }  =  Helper.Terminal;
         public String UpdatedTerminalIP { get; set; }  =  Helper.TerminalIP;
         public int BranchId { get; set; }  = Security.Session.getObject(null).MasterUserCreation.BranchID;

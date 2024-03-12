@@ -31,12 +31,11 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_nShare",objEmployeeBeneficiaries.Share);
 			dbCom.Parameters.AddWithValue("@p_strAddress",objEmployeeBeneficiaries.Address);
 			dbCom.Parameters.AddWithValue("@p_nEmployeeId",objEmployeeBeneficiaries.EmployeeId);
-			//dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployeeBeneficiaries.CreatedOn);
 			dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployeeBeneficiaries.UpdatedOn);
 			dbCom.Parameters.AddWithValue("@p_nBranchId",objEmployeeBeneficiaries.BranchId);
 			dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployeeBeneficiaries.IsActive);
 			dbCom.Parameters.AddWithValue("@p_nSessionID_Create",objEmployeeBeneficiaries.SessionID_Create);
-			//dbCom.Parameters.AddWithValue("@p_nSessionID_Update",objEmployeeBeneficiaries.SessionID_Update);
+			dbCom.Parameters.AddWithValue("@p_nSessionID_Update",0);
 			
 
 

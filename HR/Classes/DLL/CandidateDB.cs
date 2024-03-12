@@ -73,10 +73,10 @@ namespace HRMS
                 
                 #region Code for saving qualification and emp history
                 
-                EmploymentHistoryDetailDB historyDB = new EmploymentHistoryDetailDB();
-                QualificationsDetailDB qualificationsDB = new QualificationsDetailDB();
-                historyDB.InsertEmploymentHistoryDetail(history);
-                qualificationsDB.InsertQualificationsDetail(qualifications);
+                //EmploymentHistoryDetailDB historyDB = new EmploymentHistoryDetailDB();
+                //QualificationsDetailDB qualificationsDB = new QualificationsDetailDB();
+                //historyDB.InsertEmploymentHistoryDetail(history);
+                //qualificationsDB.InsertQualificationsDetail(qualifications);
                 
                 #endregion
                 

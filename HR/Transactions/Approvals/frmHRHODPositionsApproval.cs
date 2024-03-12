@@ -209,7 +209,8 @@ namespace HRMS
                         if (Convert.ToBoolean(dgve.Cells["IsHRApproved"].Value) || Convert.ToBoolean(dgve.Cells["IsHRRejected"].Value))
                         {
                             if (Convert.ToBoolean(dgve.Cells["IsHRApproved"].Value) &&
-                                dgve.Cells["ApprovedPositions"].Value.ToString() == string.Empty)
+                                //dgve.Cells["ApprovedPositions"].Value.ToString() == string.Empty)
+                                 dgve.Cells["ApprovedPositions"].Value == null)
                             {
                                 dgve.Cells["ApprovedPositions"].Value = dgve.Cells["NoOfPositions"].Value;
                             }else if (Convert.ToBoolean(dgve.Cells["IsHRRejected"].Value))

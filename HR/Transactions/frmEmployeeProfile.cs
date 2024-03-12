@@ -25,7 +25,9 @@ namespace HRMS
         CandidateDB candidateDB = new CandidateDB();
         Employee employee;// = new Employee();
         EmployeeContactInfo empContact;
+        EmployeeContactInfoDB empContactDB = new EmployeeContactInfoDB();
         EmployeeBankInfo empBank;
+        EmployeeBankInfoDB empBankDB = new EmployeeBankInfoDB();
         EmployeeDB employeeDB = new EmployeeDB();
         QualificationsDetailDB qualificationsDB = new QualificationsDetailDB();
         EmploymentHistoryDetailDB employmentHistoryDB = new EmploymentHistoryDetailDB();
@@ -101,8 +103,13 @@ namespace HRMS
 
         public override void ClearControls()
         {
+            txtCandidateID.Text = string.Empty;
             ClearPersonalInformation();
             ClearEmploymentStatus();
+            radQualifications.Enabled= false;
+            pgEmployeeHistory.Enabled= false;
+            pgBeneficiary.Enabled= false;
+            pgDependant.Enabled= false;
 
             dgvEmploymentHistory.DataSource = null;
             dgvQualification.DataSource = null;
@@ -253,7 +260,7 @@ namespace HRMS
             //Insert statement
             try
             {
-                employee.EmployeeID = employeeDB.InsertEmployee(employee);
+                employee.EmployeeID = employeeDB.InsertEmployee(employee, empContact,empBank);
                 Helper.SaveMessage("Employee");
                 bUpdateMode = true;
             }
@@ -292,7 +299,7 @@ namespace HRMS
             Helper.TelerikFillCombo(1, cmbNationality, 135, m_objUser.BranchID, null, 1);
             
             Helper.TelerikFillCombo(1, cmbReligion, 136, m_objUser.BranchID, null, 1);
-            Helper.TelerikFillCombo(1, cmbDomicileProvince, 137, m_objUser.BranchID, "131", 1);
+            Helper.FillCombo(1, cmbDomicileProvince, 137, m_objUser.BranchID, "131", 1);
             cmbDomicileProvince.SelectedValue = 4;
             //Helper.TelerikFillCombo(1, cmbPresentProvince, 137, m_objUser.BranchID, null, 1);
             //Helper.TelerikFillCombo(1, cmbPermanentCity, 138, m_objUser.BranchID, null, 1);
@@ -319,7 +326,7 @@ namespace HRMS
         {
             IsLoaded = true;
             BindCombos();
-
+            cmbDomicileCity.SelectedValue = 4;
         }
 
         private void chkIsDualNational_ToggleStateChanged(object sender, StateChangedEventArgs args)
@@ -373,7 +380,7 @@ namespace HRMS
             {
                 if (cmbPresentCountry.SelectedValue.Equals(131))
                 {
-                    Helper.TelerikFillCombo(1, cmbPresentProvince, 137, m_objUser.BranchID, cmbPresentCountry.SelectedValue.ToString());
+                    Helper.FillCombo(1, cmbPresentProvince, 137, m_objUser.BranchID, cmbPresentCountry.SelectedValue.ToString());
                     cmbPresentProvince.SelectedValue = 4;
                     
                 }
@@ -387,7 +394,7 @@ namespace HRMS
             {
                 if (cmbPermanentCountry.SelectedValue.Equals(131))
                 {
-                    Helper.TelerikFillCombo(1, cmbPermanentProvince, 137, m_objUser.BranchID, cmbPermanentCountry.SelectedValue.ToString());
+                    Helper.FillCombo(1, cmbPermanentProvince, 137, m_objUser.BranchID, cmbPermanentCountry.SelectedValue.ToString());
                     cmbPermanentProvince.SelectedValue = 4;
                     
                 }
@@ -478,13 +485,15 @@ namespace HRMS
                     txtGuardianName.Text = employee.FatherOrHusbandName =candidate.FatherName;
                     txtCNIC.Text = employee.EmpCNIC = candidate.CNIC;
                     txtPrimaryContact.Text = empContact.PrimaryContact = candidate.ContactNo;
+                    cmbDomicileProvince.SelectedValue = 4;
+                    cmbDomicileProvince_SelectedIndexChanged(null,null);
                     cmbDomicileCity.SelectedValue = empContact.DomicileCityId =candidate.DomicileLocationID;
                     
-                    DataTable qualificationTable  = qualificationsDB.GetAllQualificationsDetail(candidateID: candidate.CandidateID);
-                    dgvQualification.DataSource = qualificationTable;
-                    DataTable employeeHistory = employmentHistoryDB.GetAllEmploymentHistoryDetail(
-                            candidateID: candidate.CandidateID);
-                    dgvEmploymentHistory.DataSource = employeeHistory;
+                    //DataTable qualificationTable  = qualificationsDB.GetAllQualificationsDetail(candidateID: candidate.CandidateID);
+                    //dgvQualification.DataSource = qualificationTable;
+                    //DataTable employeeHistory = employmentHistoryDB.GetAllEmploymentHistoryDetail(
+                    //        candidateID: candidate.CandidateID);
+                    //dgvEmploymentHistory.DataSource = employeeHistory;
                 }
             }
             catch (Exception ex)
@@ -615,7 +624,8 @@ namespace HRMS
                 
                 if (objRecordSearch.ReturnColumn != string.Empty)
                 {
-                    
+                    int employeeID = Convert.ToInt32(objRecordSearch.ReturnColumn);
+
                     radQualifications.Enabled= true;
                     pgEmployeeHistory.Enabled= true;
                     pgBeneficiary.Enabled= true;
@@ -631,19 +641,16 @@ namespace HRMS
 
 
 
-
-
-
-
-
-
                     //txtCandidateID.Text = objRecordSearch.ReturnColumn1;
-                    if (objRecordSearch.ReturnColumn1 != string.Empty)
-                    {  
-                        candidate = candidateDB.GetCandidate(Convert.ToInt32(objRecordSearch.ReturnColumn1));
-                    }
+                    //if (objRecordSearch.ReturnColumn1 != string.Empty)
+                    //{  
+                    //    candidate = candidateDB.GetCandidate(Convert.ToInt32(objRecordSearch.ReturnColumn1));
+                    //}
 
-                    employee = employeeDB.GetEmployee(Convert.ToInt32(objRecordSearch.ReturnColumn));
+                    employee = employeeDB.GetEmployee(employeeID);
+                    empBank = empBankDB.GetEmpBankAccountInformation(employeeID);
+                    empContact = empContactDB.GetEmployeeContactInfo(employeeID);
+
 
                     FillEmployeeValuetoForm();
                     
@@ -657,7 +664,7 @@ namespace HRMS
                         picEmployee.Image = displayImage( empContact.EmployeeImage);
                     }
                     
-                    DataTable qualificationTable  = qualificationsDB.GetAllQualificationsDetail(candidateID: employee.CandidateID);
+                    DataTable qualificationTable  = qualificationsDB.GetAllQualificationsDetail(employeeID: employee.EmployeeID);
                     dgvQualification.DataSource = qualificationTable;
                     DataTable employeeHistory = employmentHistoryDB.GetAllEmploymentHistoryDetail(
                         candidateID: employee.CandidateID);
@@ -681,8 +688,9 @@ namespace HRMS
             {
                 //Mapping Personal Information
                 cmbTitle.SelectedValue = employee.TitleID;
+                
                 txtEmployeeName.Text = employee.EmployeeName;
-                txtGuardianName.Text = candidate.FatherName;
+                txtGuardianName.Text = employee.FatherOrHusbandName;
                 txtGuardianCNIC.Text = employee.FatherOrHusbandCNIC;
                 txtCNIC.Text = employee.EmpCNIC;
                 dtIssue.Value = employee.CNICIssueDate;
@@ -815,7 +823,7 @@ namespace HRMS
             cmbReligion.SelectedValue = 0;
             chkIsDualNational.Checked = false;
             cmbDualNational.SelectedValue = 0;
-            cmbDomicileProvince.SelectedIndex = 0;
+            cmbDomicileProvince.SelectedValue = 4;
             cmbDomicileCity.SelectedIndex = 0;
             txtPrimaryContact.Text = String.Empty;
             txtSecondaryContact.Text = String.Empty;
@@ -827,6 +835,7 @@ namespace HRMS
             txtEmergencyContact.Text = String.Empty;
             txtEmergencyContactName .Text = String.Empty;
             txtEmergencyContactRelation.Text = String.Empty;
+            txtPermanentAddress .Text = String.Empty;
 
         }
 
@@ -1048,7 +1057,7 @@ namespace HRMS
             try
             {
                 frmRecordSearch objRecordSearch = new frmRecordSearch(93);
-                objSecManagerDB.UpdateLov(93," where isManager=1");
+                objSecManagerDB.UpdateLov(93,$" where DepartmentID={cmbDepartment.SelectedValue}");
                 objRecordSearch.ShowDialog();
                
                 if (objRecordSearch.ReturnColumn != string.Empty)
@@ -1064,6 +1073,33 @@ namespace HRMS
                 Helper.ErrorMessage(ex);
             }
         
+        }
+
+        private void cmbDomicileProvince_SelectedIndexChanged(object sender, EventArgs e)
+        {
+             try
+            {
+                
+                if (cmbPresentProvince.SelectedValue != null)
+                {
+                    Helper.TelerikFillCombo(1, cmbPresentCity, 138, m_objUser.BranchID, cmbPresentProvince.SelectedValue.ToString());
+                 
+                }
+            }
+            catch (Exception exception)
+            {
+
+                Helper.ErrorMessage(exception);
+            }
+        }
+
+        private void cmbPermanentProvince1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+             if ( cmbPermanentProvince.SelectedValue != null)
+            {
+                Helper.TelerikFillCombo(1, cmbPermanentCity, 138, m_objUser.BranchID,  cmbPermanentProvince.SelectedValue.ToString());
+            }
+
         }
     }
 }
