@@ -21,6 +21,10 @@ namespace HRMS
         public SecurityManagerDB objSecManagerDB = new SecurityManagerDB();
         public UserDB objUserDB = new UserDB();
         public static bool IsLoaded = false;
+        bool qualificationUpdate = false;
+        bool employementUpdate = false;
+        bool beneficiaryUpdate = false;
+        bool dependantUpdate = false;
         Candidate candidate = new Candidate();
         CandidateDB candidateDB = new CandidateDB();
         Employee employee;// = new Employee();
@@ -33,6 +37,7 @@ namespace HRMS
         EmploymentHistoryDetailDB employmentHistoryDB = new EmploymentHistoryDetailDB();
         EmployeeBeneficiariesDB beneficiariesDB = new EmployeeBeneficiariesDB();
         EmployeeDependentsDB  dependentsDb = new EmployeeDependentsDB();
+        int qualificationID , empHistoryID, beneficiaryID, dependantID = 0;
 
         public frmEmployeeProfile()
         { 
@@ -110,7 +115,7 @@ namespace HRMS
             pgEmployeeHistory.Enabled= false;
             pgBeneficiary.Enabled= false;
             pgDependant.Enabled= false;
-
+            qualificationID =  empHistoryID= beneficiaryID = dependantID = 0;
             dgvEmploymentHistory.DataSource = null;
             dgvQualification.DataSource = null;
             dgvBenificiary.DataSource = null;
@@ -277,6 +282,9 @@ namespace HRMS
             try
             {
                 employeeDB.UpdateEmployee(employee);
+                new EmployeeContactInfoDB().UpdateEmployeeContactInfo(empContact);
+				new EmployeeBankInfoDB().UpdateEmpBankAccountInformation(empBank);
+
                 Helper.UpdateMessage("Employee");
 
             }
@@ -293,9 +301,9 @@ namespace HRMS
         public override void BindCombos()
         {
             Helper.TelerikFillCombo(1, cmbTitle, 131, m_objUser.BranchID, null, 1);
-            Helper.TelerikFillCombo(1, cmbRelation, 132, m_objUser.BranchID, null, 1);
-            Helper.TelerikFillCombo(1, cmbGender, 133, m_objUser.BranchID, null, 1);
-            Helper.TelerikFillCombo(1, cmbMaritalStatus, 134, m_objUser.BranchID, null, 1);
+            Helper.FillCombo(1, cmbRelation, 132, m_objUser.BranchID, null, 1);
+            Helper.TelerikFillCombo(1, cmbGender, 133, m_objUser.BranchID, null,1);
+            Helper.FillCombo(1, cmbMaritalStatus, 134, m_objUser.BranchID, null, 1);
             Helper.TelerikFillCombo(1, cmbNationality, 135, m_objUser.BranchID, null, 1);
             
             Helper.TelerikFillCombo(1, cmbReligion, 136, m_objUser.BranchID, null, 1);
@@ -319,7 +327,7 @@ namespace HRMS
             //Qualification
             Helper.TelerikFillCombo(1, cmbQualification, 129, m_objUser.BranchID, null, 1);
             //Employment
-            Helper.TelerikFillCombo(1, cmbCompany, 128, m_objUser.BranchID, null, 1);
+            Helper.FillCombo(1, cmbCompany, 128, m_objUser.BranchID, null, 1);
         }
 
         private void frmBinCard_Load(object sender, EventArgs e)
@@ -619,6 +627,7 @@ namespace HRMS
             try
             {
                 frmRecordSearch objRecordSearch = new frmRecordSearch(93);
+                objSecManagerDB.UpdateLov(93,$" where isactive=1");
                 objRecordSearch.ShowDialog();
                 ClearControls();
                 
@@ -709,8 +718,10 @@ namespace HRMS
                 }
 
                 txtPrimaryContact.Text = empContact.PrimaryContact;
-                cmbDomicileCity.SelectedValue = empContact.DomicileCityId;
                 cmbDomicileProvince.SelectedValue =  empContact.DomicileProvinceId;
+                cmbDomicileProvince_SelectedIndexChanged(null,null);
+                cmbDomicileCity.SelectedValue = empContact.DomicileCityId;
+                
 
                 txtSecondaryContact.Text = empContact.SecondaryContact;
                 cmbBloodGroup.SelectedValue = employee.BloodID;
@@ -808,6 +819,8 @@ namespace HRMS
         private void ClearPersonalInformation()
         {
             cmbTitle.SelectedValue = 0;
+            cmbRelation.SelectedValue = 0;
+
             txtEmployeeName.Text = String.Empty;
             txtCNIC.Text = String.Empty;
             dtIssue.Value = DateTime.Now;
@@ -893,6 +906,7 @@ namespace HRMS
             try
             {
                 QualificationsDetail qualifications = new QualificationsDetail();
+                qualifications.QualificationID = qualificationID;
                 qualifications.CandidateID = employee.CandidateID == 0 ? candidate.CandidateID : employee.CandidateID;
                 qualifications.EmployeeID = employee.EmployeeID == 0 ? 0 : employee.EmployeeID;
                 qualifications.UniversityID = Convert.ToInt32(cmbUniversityID.SelectedValue);
@@ -900,7 +914,17 @@ namespace HRMS
                 qualifications.GradeCGPA = txtGrade.Text;
                 qualifications.PassingYear = Convert.ToInt32(txtPassingYear.Text);
                 qualifications.StudyField = txtStudyField.Text;
-                qualificationsDB.InsertQualificationsDetail(qualifications);
+                
+
+                if (qualificationUpdate)
+                {
+                    qualificationsDB.UpdateQualificationsDetail(qualifications);
+                }
+                else
+                {
+                    qualificationsDB.InsertQualificationsDetail(qualifications);   
+                }
+
                 if (employee.CandidateID == 0)
                 {
                     dgvQualification.DataSource = qualificationsDB.GetAllQualificationsDetail(candidateID:candidate.CandidateID);
@@ -922,6 +946,8 @@ namespace HRMS
 
         private void btnClearQualification_Click(object sender, EventArgs e)
         {
+            btnAddQualification.Text = "Add Qualification";
+            qualificationID = 0;
             cmbUniversityID.SelectedIndex = 0;
             cmbQualification.SelectedIndex = 0;
             txtGrade.Text = String.Empty;
@@ -932,6 +958,8 @@ namespace HRMS
         private void btnClearHistory_Click(object sender, EventArgs e)
         {
             cmbCompany.SelectedIndex = 0;
+            empHistoryID = 0;
+            btnAddEmployeeHistory.Text = "Add Employment \nHistory";
             dtServiceStart.Value = DateTime.Today;
             dtServiceEnd.Value = DateTime.Today;
             txtDesignationHistory.Text= String.Empty;
@@ -943,13 +971,24 @@ namespace HRMS
             try
             {
                 EmploymentHistoryDetail employmentHistory = new EmploymentHistoryDetail();
+                employmentHistory.EmpHistID = empHistoryID;
                 employmentHistory.CandidateID = employee.CandidateID == 0 ? candidate.CandidateID : employee.CandidateID;
                 employmentHistory.EmployeeID = employee.EmployeeID == 0 ? 0 : employee.EmployeeID;
                 employmentHistory.CompanyID = Convert.ToInt32(cmbCompany.SelectedValue); 
                 employmentHistory.ServiceStart = dtServiceStart.Value; 
                 employmentHistory.ServiceEnd = dtServiceEnd.Value;
                 employmentHistory.Designation = txtDesignationHistory.Text;
-                employmentHistoryDB.InsertEmploymentHistoryDetail(employmentHistory);
+
+                if (employementUpdate)
+                {
+                    employmentHistoryDB.UpdateEmploymentHistoryDetail(employmentHistory);
+                }
+                else
+                {
+                    employmentHistoryDB.InsertEmploymentHistoryDetail(employmentHistory);
+                }
+                
+                
 
                 if (employee.CandidateID == 0)
                 {
@@ -971,6 +1010,8 @@ namespace HRMS
 
         private void btnClearBeneficiary_Click(object sender, EventArgs e)
         {
+            btnAddBeneficiary.Text ="Add Beneficiary";
+            beneficiaryID = 0;
             txtNomineeName.Text = String.Empty;
             txtAddressNominee.Text = String.Empty;
             txtCNICNominee.Text = String.Empty;
@@ -985,6 +1026,7 @@ namespace HRMS
             try
             {
                 EmployeeBeneficiaries beneficiaries = new EmployeeBeneficiaries();
+                beneficiaries.BeneficiaryId = beneficiaryID;
                 beneficiaries.EmployeeId = employee.EmployeeID == 0 ? 0 : employee.EmployeeID;
                 beneficiaries.Name = txtNomineeName.Text; 
                 beneficiaries.CNIC = txtCNICNominee.Text; 
@@ -992,7 +1034,16 @@ namespace HRMS
                 beneficiaries.Address = txtAddressNominee.Text;
                 beneficiaries.Age =  Convert.ToInt16(txtAgeNominee.Text);
                 beneficiaries.Relationship = txtRelationNominee.Text;
-                beneficiariesDB.InsertEmployeeBeneficiaries(beneficiaries);
+                
+
+                if (beneficiaryUpdate)
+                {
+                    beneficiariesDB.UpdateEmployeeBeneficiaries(beneficiaries);
+                }
+                else
+                {
+                    beneficiariesDB.InsertEmployeeBeneficiaries(beneficiaries);
+                }
 
                 if (employee.CandidateID == 0)
                 {
@@ -1014,6 +1065,8 @@ namespace HRMS
 
         private void btnClearDependant_Click(object sender, EventArgs e)
         {
+            dependantID = 0;
+            btnAddDependant.Text = "Add Dependant";
             txtDependantName.Text = String.Empty;
             txtRelationDependant.Text = String.Empty;
             txtCNICDependant.Text = String.Empty;
@@ -1025,6 +1078,7 @@ namespace HRMS
             try
             {
                 EmployeeDependents dependants = new EmployeeDependents();
+                dependants.DependentId = dependantID;
                 dependants.CandidateID = employee.CandidateID == 0 ? candidate.CandidateID : employee.CandidateID;
                 dependants.EmployeeID = employee.EmployeeID == 0 ? 0 : employee.EmployeeID;
                 dependants.Name = txtDependantName.Text;
@@ -1032,7 +1086,15 @@ namespace HRMS
                 dependants.CNICorBForm = txtCNICDependant.Text;
                 dependants.DofBirth = dtDateofBirthDependant.Value;
 
-                dependentsDb.InsertEmployeeDependents(dependants);
+                if (dependantUpdate)
+                {
+                    dependentsDb.UpdateEmployeeDependents(dependants);
+                }
+                else
+                {
+                    dependentsDb.InsertEmployeeDependents(dependants);
+                }
+                
 
                 if (employee.CandidateID == 0)
                 {
@@ -1080,9 +1142,9 @@ namespace HRMS
              try
             {
                 
-                if (cmbPresentProvince.SelectedValue != null)
+                if (cmbDomicileProvince.SelectedValue != null)
                 {
-                    Helper.TelerikFillCombo(1, cmbPresentCity, 138, m_objUser.BranchID, cmbPresentProvince.SelectedValue.ToString());
+                    Helper.TelerikFillCombo(1, cmbDomicileCity, 138, m_objUser.BranchID, cmbDomicileProvince.SelectedValue.ToString());
                  
                 }
             }
@@ -1100,6 +1162,115 @@ namespace HRMS
                 Helper.TelerikFillCombo(1, cmbPermanentCity, 138, m_objUser.BranchID,  cmbPermanentProvince.SelectedValue.ToString());
             }
 
+        }
+
+        private void dgvDependant_CellClick(object sender, GridViewCellEventArgs e)
+        {
+             if (e.RowIndex != -1)
+            {
+                    
+                dependantID = Convert.ToInt32(dgvDependant.Rows[e.RowIndex].Cells["DependentId"].Value);
+                DataTable DependantTable = new EmployeeDependentsDB().GetAllEmployeeDependents(dependantID:dependantID);
+                DataRow row = DependantTable.Rows[0];
+                if (row != null)
+                {
+                    dependantUpdate = true;
+                    btnAddDependant.Text = "Update Dependants";
+                    txtDependantName.Text =row["Name"].ToString(); 
+                    txtCNICDependant.Text = row["CNICorBForm"].ToString(); ;
+                    txtRelationDependant.Text = row["Relationship"].ToString(); 
+                    dtDateofBirthDependant.Value=Convert.ToDateTime(row["DofBirth"]); 
+                } 
+             }
+        }
+
+        private void cmbPresentProvince_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+             try
+            {
+                
+                if (cmbDomicileProvince.SelectedValue != null)
+                {
+                    Helper.TelerikFillCombo(1, cmbPresentCity, 138, m_objUser.BranchID, cmbPresentProvince.SelectedValue.ToString());
+                 
+                }
+            }
+            catch (Exception exception)
+            {
+
+                Helper.ErrorMessage(exception);
+            }
+        }
+
+        private void dgvQualification_CellClick(object sender, GridViewCellEventArgs e)
+        {
+            if (e.RowIndex != -1)
+            {
+                    
+                qualificationID = Convert.ToInt32(dgvQualification.Rows[e.RowIndex].Cells["QualificationID"].Value);
+                DataTable QualificationTable = new QualificationsDetailDB().GetAllQualificationsDetail(qualificationID:qualificationID);
+                DataRow row = QualificationTable.Rows[0];
+                if (row != null)
+                {
+                    qualificationUpdate = true;
+                    btnAddQualification.Text = "Update Qualification";
+                    
+                    cmbUniversityID.SelectedValue = row["UniversityID"];
+                    cmbQualification.SelectedValue = row["DegreeID"];
+                    txtStudyField.Text = row["StudyField"].ToString();
+                    txtPassingYear.Text = row["PassingYear"].ToString() ;
+                    txtGrade.Text = row["GradeCGPA"].ToString(); 
+                }
+                   
+            }
+        }
+
+        private void dgvEmploymentHistory_CellClick(object sender, GridViewCellEventArgs e)
+        {
+            if (e.RowIndex != -1)
+            {
+                    
+                empHistoryID = Convert.ToInt32(dgvEmploymentHistory.Rows[e.RowIndex].Cells["EmpHistID"].Value);
+                DataTable empHistoryTable = new EmploymentHistoryDetailDB().GetAllEmploymentHistoryDetail(empHistID:empHistoryID);
+                DataRow row = empHistoryTable.Rows[0];
+                if (row != null)
+                {
+                    employementUpdate = true;
+                    btnAddEmployeeHistory.Text = "Update Employment History";
+                    cmbCompany.SelectedValue = row["CompanyID"];
+                    dtServiceStart.Value =Convert.ToDateTime(row["ServiceStart"]);
+                    dtServiceEnd.Value = Convert.ToDateTime(row["ServiceEnd"]);
+                    txtDesignationHistory.Text =row["Designation"].ToString();
+                    
+                }
+                   
+            }
+        }
+
+        private void dgvBenificiary_CellClick(object sender, GridViewCellEventArgs e)
+        {
+            if (e.RowIndex != -1)
+            {
+                    
+                beneficiaryID = Convert.ToInt32(dgvBenificiary.Rows[e.RowIndex].Cells["BeneficiaryId"].Value);
+                DataTable beneficiaryTable = new EmployeeBeneficiariesDB().GetAllEmployeeBeneficiaries(beneficiaryId: beneficiaryID);
+                DataRow row = beneficiaryTable.Rows[0];
+                if (row != null)
+                {
+                    beneficiaryUpdate = true;
+                    btnAddBeneficiary.Text = "Update Beneficiary";
+                    txtNomineeName.Text =row["Name"].ToString();
+                    txtCNICNominee.Text =row["Cnic"].ToString();
+                    txtShareNominee.Text =row["Share"].ToString();
+                    txtAddressNominee.Text =row["Address"].ToString();
+                    txtAgeNominee.Text =row["Age"].ToString();
+                    txtRelationNominee.Text =row["Relationship"].ToString();
+
+                    
+                }
+                   
+            }
         }
     }
 }

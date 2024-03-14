@@ -114,7 +114,7 @@ namespace HRMS
 			return objEmployeeDependents;
 		}
 
-		public DataTable GetAllEmployeeDependents(object employeeID=null,  object isActive = null)
+		public DataTable GetAllEmployeeDependents(object employeeID=null,  object dependantID=null,object isActive = null)
 		{
             if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
@@ -130,6 +130,15 @@ namespace HRMS
 			else
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nEmployeeID",System.DBNull.Value);
+			}
+
+			if(dependantID!=null)
+			{
+				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nDependentId",dependantID);
+			}
+			else
+			{
+				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nDependentId",System.DBNull.Value);
 			}
 			
 			if(isActive!=null)

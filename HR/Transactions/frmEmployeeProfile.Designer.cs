@@ -63,6 +63,11 @@ namespace HRMS
             this.pnlUCToolBar = new System.Windows.Forms.Panel();
             this.PageEmpProfile = new Telerik.WinControls.UI.RadPageView();
             this.pgPersonal = new Telerik.WinControls.UI.RadPageViewPage();
+            this.cmbMaritalStatus = new System.Windows.Forms.ComboBox();
+            this.cmbRelation = new System.Windows.Forms.ComboBox();
+            this.cmbPermanentProvince = new System.Windows.Forms.ComboBox();
+            this.cmbPresentProvince = new System.Windows.Forms.ComboBox();
+            this.cmbDomicileProvince = new System.Windows.Forms.ComboBox();
             this.pnlHide = new Telerik.WinControls.UI.RadPanel();
             this.picEmployee = new System.Windows.Forms.PictureBox();
             this.btnUploadPic = new Telerik.WinControls.UI.RadButton();
@@ -120,9 +125,7 @@ namespace HRMS
             this.cmbDualNational = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbBloodGroup = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbNationality = new Telerik.WinControls.UI.RadDropDownList();
-            this.cmbMaritalStatus = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbGender = new Telerik.WinControls.UI.RadDropDownList();
-            this.cmbRelation = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbTitle = new Telerik.WinControls.UI.RadDropDownList();
             this.pgEmploymentStatus = new Telerik.WinControls.UI.RadPageViewPage();
             this.lblManagerID = new System.Windows.Forms.Label();
@@ -180,6 +183,7 @@ namespace HRMS
             this.label40 = new System.Windows.Forms.Label();
             this.dgvQualification = new Telerik.WinControls.UI.RadGridView();
             this.pgEmployeeHistory = new Telerik.WinControls.UI.RadPageViewPage();
+            this.cmbCompany = new System.Windows.Forms.ComboBox();
             this.btnClearHistory = new Telerik.WinControls.UI.RadButton();
             this.btnAddEmployeeHistory = new Telerik.WinControls.UI.RadButton();
             this.txtDesignationHistory = new Telerik.WinControls.UI.RadTextBox();
@@ -187,7 +191,6 @@ namespace HRMS
             this.label47 = new System.Windows.Forms.Label();
             this.dtServiceEnd = new Telerik.WinControls.UI.RadDateTimePicker();
             this.dtServiceStart = new Telerik.WinControls.UI.RadDateTimePicker();
-            this.cmbCompany = new Telerik.WinControls.UI.RadDropDownList();
             this.label46 = new System.Windows.Forms.Label();
             this.radSeparator8 = new Telerik.WinControls.UI.RadSeparator();
             this.label43 = new System.Windows.Forms.Label();
@@ -223,9 +226,6 @@ namespace HRMS
             this.txtCandidateID = new Telerik.WinControls.UI.RadTextBox();
             this.txtEmployeeID = new Telerik.WinControls.UI.RadTextBox();
             this.lblIsPGCandidate = new Telerik.WinControls.UI.RadLabel();
-            this.cmbDomicileProvince = new System.Windows.Forms.ComboBox();
-            this.cmbPresentProvince = new System.Windows.Forms.ComboBox();
-            this.cmbPermanentProvince = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.PageEmpProfile)).BeginInit();
             this.PageEmpProfile.SuspendLayout();
             this.pgPersonal.SuspendLayout();
@@ -255,9 +255,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.cmbDualNational)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbBloodGroup)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbNationality)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbMaritalStatus)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbGender)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbRelation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbTitle)).BeginInit();
             this.pgEmploymentStatus.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.label36)).BeginInit();
@@ -303,7 +301,6 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtDesignationHistory)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServiceEnd)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServiceStart)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbCompany)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEmploymentHistory)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEmploymentHistory.MasterTemplate)).BeginInit();
@@ -359,7 +356,7 @@ namespace HRMS
             this.PageEmpProfile.ItemSizeMode = Telerik.WinControls.UI.PageViewItemSizeMode.EqualWidth;
             this.PageEmpProfile.Location = new System.Drawing.Point(0, 65);
             this.PageEmpProfile.Name = "PageEmpProfile";
-            this.PageEmpProfile.SelectedPage = this.pgBeneficiary;
+            this.PageEmpProfile.SelectedPage = this.pgPersonal;
             this.PageEmpProfile.Size = new System.Drawing.Size(1271, 603);
             this.PageEmpProfile.TabIndex = 1;
             this.PageEmpProfile.ThemeName = "ControlDefault";
@@ -369,6 +366,8 @@ namespace HRMS
             // 
             // pgPersonal
             // 
+            this.pgPersonal.Controls.Add(this.cmbMaritalStatus);
+            this.pgPersonal.Controls.Add(this.cmbRelation);
             this.pgPersonal.Controls.Add(this.cmbPermanentProvince);
             this.pgPersonal.Controls.Add(this.cmbPresentProvince);
             this.pgPersonal.Controls.Add(this.cmbDomicileProvince);
@@ -429,9 +428,7 @@ namespace HRMS
             this.pgPersonal.Controls.Add(this.cmbDualNational);
             this.pgPersonal.Controls.Add(this.cmbBloodGroup);
             this.pgPersonal.Controls.Add(this.cmbNationality);
-            this.pgPersonal.Controls.Add(this.cmbMaritalStatus);
             this.pgPersonal.Controls.Add(this.cmbGender);
-            this.pgPersonal.Controls.Add(this.cmbRelation);
             this.pgPersonal.Controls.Add(this.cmbTitle);
             this.pgPersonal.Image = global::HRMS.Properties.Resources.man;
             this.pgPersonal.ImageAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -440,6 +437,52 @@ namespace HRMS
             this.pgPersonal.Name = "pgPersonal";
             this.pgPersonal.Size = new System.Drawing.Size(1250, 547);
             this.pgPersonal.Text = " Personal Information";
+            // 
+            // cmbMaritalStatus
+            // 
+            this.cmbMaritalStatus.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.cmbMaritalStatus.FormattingEnabled = true;
+            this.cmbMaritalStatus.Location = new System.Drawing.Point(852, 155);
+            this.cmbMaritalStatus.Name = "cmbMaritalStatus";
+            this.cmbMaritalStatus.Size = new System.Drawing.Size(125, 21);
+            this.cmbMaritalStatus.TabIndex = 11;
+            // 
+            // cmbRelation
+            // 
+            this.cmbRelation.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.cmbRelation.FormattingEnabled = true;
+            this.cmbRelation.Location = new System.Drawing.Point(107, 113);
+            this.cmbRelation.Name = "cmbRelation";
+            this.cmbRelation.Size = new System.Drawing.Size(149, 21);
+            this.cmbRelation.TabIndex = 4;
+            // 
+            // cmbPermanentProvince
+            // 
+            this.cmbPermanentProvince.FormattingEnabled = true;
+            this.cmbPermanentProvince.Location = new System.Drawing.Point(794, 373);
+            this.cmbPermanentProvince.Name = "cmbPermanentProvince";
+            this.cmbPermanentProvince.Size = new System.Drawing.Size(148, 21);
+            this.cmbPermanentProvince.TabIndex = 33;
+            this.cmbPermanentProvince.SelectedIndexChanged += new System.EventHandler(this.cmbPermanentProvince1_SelectedIndexChanged);
+            // 
+            // cmbPresentProvince
+            // 
+            this.cmbPresentProvince.FormattingEnabled = true;
+            this.cmbPresentProvince.Location = new System.Drawing.Point(794, 332);
+            this.cmbPresentProvince.Name = "cmbPresentProvince";
+            this.cmbPresentProvince.Size = new System.Drawing.Size(148, 21);
+            this.cmbPresentProvince.TabIndex = 33;
+            this.cmbPresentProvince.SelectedIndexChanged += new System.EventHandler(this.cmbPresentProvince_SelectedIndexChanged);
+            // 
+            // cmbDomicileProvince
+            // 
+            this.cmbDomicileProvince.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.cmbDomicileProvince.FormattingEnabled = true;
+            this.cmbDomicileProvince.Location = new System.Drawing.Point(74, 291);
+            this.cmbDomicileProvince.Name = "cmbDomicileProvince";
+            this.cmbDomicileProvince.Size = new System.Drawing.Size(135, 21);
+            this.cmbDomicileProvince.TabIndex = 33;
+            this.cmbDomicileProvince.SelectedIndexChanged += new System.EventHandler(this.cmbDomicileProvince_SelectedIndexChanged);
             // 
             // pnlHide
             // 
@@ -1013,16 +1056,6 @@ namespace HRMS
             this.cmbNationality.TabIndex = 12;
             this.cmbNationality.ThemeName = "ControlDefault";
             // 
-            // cmbMaritalStatus
-            // 
-            this.cmbMaritalStatus.DropDownAnimationEnabled = true;
-            this.cmbMaritalStatus.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbMaritalStatus.Location = new System.Drawing.Point(852, 154);
-            this.cmbMaritalStatus.Name = "cmbMaritalStatus";
-            this.cmbMaritalStatus.Size = new System.Drawing.Size(125, 20);
-            this.cmbMaritalStatus.TabIndex = 11;
-            this.cmbMaritalStatus.ThemeName = "ControlDefault";
-            // 
             // cmbGender
             // 
             this.cmbGender.DropDownAnimationEnabled = true;
@@ -1032,16 +1065,6 @@ namespace HRMS
             this.cmbGender.Size = new System.Drawing.Size(148, 20);
             this.cmbGender.TabIndex = 8;
             this.cmbGender.ThemeName = "ControlDefault";
-            // 
-            // cmbRelation
-            // 
-            this.cmbRelation.DropDownAnimationEnabled = true;
-            this.cmbRelation.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbRelation.Location = new System.Drawing.Point(108, 112);
-            this.cmbRelation.Name = "cmbRelation";
-            this.cmbRelation.Size = new System.Drawing.Size(149, 20);
-            this.cmbRelation.TabIndex = 4;
-            this.cmbRelation.ThemeName = "ControlDefault";
             // 
             // cmbTitle
             // 
@@ -1758,9 +1781,11 @@ namespace HRMS
             this.dgvQualification.Size = new System.Drawing.Size(749, 431);
             this.dgvQualification.TabIndex = 0;
             this.dgvQualification.ThemeName = "ControlDefault";
+            this.dgvQualification.CellClick += new Telerik.WinControls.UI.GridViewCellEventHandler(this.dgvQualification_CellClick);
             // 
             // pgEmployeeHistory
             // 
+            this.pgEmployeeHistory.Controls.Add(this.cmbCompany);
             this.pgEmployeeHistory.Controls.Add(this.btnClearHistory);
             this.pgEmployeeHistory.Controls.Add(this.btnAddEmployeeHistory);
             this.pgEmployeeHistory.Controls.Add(this.txtDesignationHistory);
@@ -1768,7 +1793,6 @@ namespace HRMS
             this.pgEmployeeHistory.Controls.Add(this.label47);
             this.pgEmployeeHistory.Controls.Add(this.dtServiceEnd);
             this.pgEmployeeHistory.Controls.Add(this.dtServiceStart);
-            this.pgEmployeeHistory.Controls.Add(this.cmbCompany);
             this.pgEmployeeHistory.Controls.Add(this.label46);
             this.pgEmployeeHistory.Controls.Add(this.radSeparator8);
             this.pgEmployeeHistory.Controls.Add(this.label43);
@@ -1781,6 +1805,15 @@ namespace HRMS
             this.pgEmployeeHistory.Name = "pgEmployeeHistory";
             this.pgEmployeeHistory.Size = new System.Drawing.Size(1250, 547);
             this.pgEmployeeHistory.Text = " Employement History";
+            // 
+            // cmbCompany
+            // 
+            this.cmbCompany.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.cmbCompany.FormattingEnabled = true;
+            this.cmbCompany.Location = new System.Drawing.Point(175, 142);
+            this.cmbCompany.Name = "cmbCompany";
+            this.cmbCompany.Size = new System.Drawing.Size(268, 21);
+            this.cmbCompany.TabIndex = 0;
             // 
             // btnClearHistory
             // 
@@ -1862,17 +1895,6 @@ namespace HRMS
             this.dtServiceStart.ThemeName = "ControlDefault";
             this.dtServiceStart.Value = new System.DateTime(2023, 3, 22, 15, 8, 40, 13);
             // 
-            // cmbCompany
-            // 
-            this.cmbCompany.DropDownAnimationEnabled = true;
-            this.cmbCompany.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbCompany.Font = new System.Drawing.Font("Segoe UI", 10.25F);
-            this.cmbCompany.Location = new System.Drawing.Point(179, 140);
-            this.cmbCompany.Name = "cmbCompany";
-            this.cmbCompany.Size = new System.Drawing.Size(267, 24);
-            this.cmbCompany.TabIndex = 0;
-            this.cmbCompany.ThemeName = "ControlDefault";
-            // 
             // label46
             // 
             this.label46.AutoSize = true;
@@ -1953,6 +1975,7 @@ namespace HRMS
             this.dgvEmploymentHistory.Size = new System.Drawing.Size(749, 431);
             this.dgvEmploymentHistory.TabIndex = 1;
             this.dgvEmploymentHistory.ThemeName = "ControlDefault";
+            this.dgvEmploymentHistory.CellClick += new Telerik.WinControls.UI.GridViewCellEventHandler(this.dgvEmploymentHistory_CellClick);
             // 
             // pgBeneficiary
             // 
@@ -2151,6 +2174,7 @@ namespace HRMS
             this.dgvBenificiary.Size = new System.Drawing.Size(749, 431);
             this.dgvBenificiary.TabIndex = 1;
             this.dgvBenificiary.ThemeName = "ControlDefault";
+            this.dgvBenificiary.CellClick += new Telerik.WinControls.UI.GridViewCellEventHandler(this.dgvBenificiary_CellClick);
             // 
             // pgDependant
             // 
@@ -2198,10 +2222,10 @@ namespace HRMS
             // txtCNICDependant
             // 
             this.txtCNICDependant.Font = new System.Drawing.Font("Segoe UI", 10.25F);
-            this.txtCNICDependant.Location = new System.Drawing.Point(315, 186);
+            this.txtCNICDependant.Location = new System.Drawing.Point(279, 186);
             this.txtCNICDependant.Mask = "00000-0000000-0";
             this.txtCNICDependant.Name = "txtCNICDependant";
-            this.txtCNICDependant.Size = new System.Drawing.Size(118, 26);
+            this.txtCNICDependant.Size = new System.Drawing.Size(154, 26);
             this.txtCNICDependant.TabIndex = 2;
             this.txtCNICDependant.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -2234,7 +2258,7 @@ namespace HRMS
             this.txtRelationDependant.Name = "txtRelationDependant";
             this.txtRelationDependant.NullText = "Relationship";
             this.txtRelationDependant.ShowNullText = true;
-            this.txtRelationDependant.Size = new System.Drawing.Size(229, 24);
+            this.txtRelationDependant.Size = new System.Drawing.Size(192, 24);
             this.txtRelationDependant.TabIndex = 1;
             this.txtRelationDependant.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtRelationDependant.ThemeName = "ControlDefault";
@@ -2316,6 +2340,7 @@ namespace HRMS
             this.dgvDependant.Size = new System.Drawing.Size(749, 431);
             this.dgvDependant.TabIndex = 1;
             this.dgvDependant.ThemeName = "ControlDefault";
+            this.dgvDependant.CellClick += new Telerik.WinControls.UI.GridViewCellEventHandler(this.dgvDependant_CellClick);
             // 
             // radSeparator4
             // 
@@ -2400,33 +2425,6 @@ namespace HRMS
             this.lblIsPGCandidate.ThemeName = "ControlDefault";
             this.lblIsPGCandidate.Visible = false;
             // 
-            // cmbDomicileProvince
-            // 
-            this.cmbDomicileProvince.FormattingEnabled = true;
-            this.cmbDomicileProvince.Location = new System.Drawing.Point(74, 291);
-            this.cmbDomicileProvince.Name = "cmbDomicileProvince";
-            this.cmbDomicileProvince.Size = new System.Drawing.Size(135, 21);
-            this.cmbDomicileProvince.TabIndex = 33;
-            this.cmbDomicileProvince.SelectedIndexChanged += new System.EventHandler(this.cmbDomicileProvince_SelectedIndexChanged);
-            // 
-            // cmbPresentProvince
-            // 
-            this.cmbPresentProvince.FormattingEnabled = true;
-            this.cmbPresentProvince.Location = new System.Drawing.Point(794, 332);
-            this.cmbPresentProvince.Name = "cmbPresentProvince";
-            this.cmbPresentProvince.Size = new System.Drawing.Size(148, 21);
-            this.cmbPresentProvince.TabIndex = 33;
-            this.cmbPresentProvince.SelectedIndexChanged += new System.EventHandler(this.cmbDomicileProvince_SelectedIndexChanged);
-            // 
-            // cmbPermanentProvince
-            // 
-            this.cmbPermanentProvince.FormattingEnabled = true;
-            this.cmbPermanentProvince.Location = new System.Drawing.Point(794, 373);
-            this.cmbPermanentProvince.Name = "cmbPermanentProvince";
-            this.cmbPermanentProvince.Size = new System.Drawing.Size(148, 21);
-            this.cmbPermanentProvince.TabIndex = 33;
-            this.cmbPermanentProvince.SelectedIndexChanged += new System.EventHandler(this.cmbPermanentProvince1_SelectedIndexChanged);
-            // 
             // frmEmployeeProfile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2485,9 +2483,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.cmbDualNational)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbBloodGroup)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbNationality)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbMaritalStatus)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbGender)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbRelation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbTitle)).EndInit();
             this.pgEmploymentStatus.ResumeLayout(false);
             this.pgEmploymentStatus.PerformLayout();
@@ -2537,7 +2533,6 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtDesignationHistory)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServiceEnd)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServiceStart)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmbCompany)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEmploymentHistory.MasterTemplate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEmploymentHistory)).EndInit();
@@ -2598,9 +2593,7 @@ namespace HRMS
         private System.Windows.Forms.MaskedTextBox txtCNIC;
         private Telerik.WinControls.UI.RadTextBox txtEmployeeName;
         private Telerik.WinControls.UI.RadDropDownList cmbReligion;
-        private Telerik.WinControls.UI.RadDropDownList cmbMaritalStatus;
         private Telerik.WinControls.UI.RadDropDownList cmbGender;
-        private Telerik.WinControls.UI.RadDropDownList cmbRelation;
         private Telerik.WinControls.UI.RadDropDownList cmbTitle;
         private System.Windows.Forms.PictureBox picEmployee;
         private Telerik.WinControls.UI.RadDateTimePicker dtDateofBirth;
@@ -2713,7 +2706,6 @@ namespace HRMS
         private System.Windows.Forms.Label label44;
         private Telerik.WinControls.UI.RadSeparator radSeparator10;
         private System.Windows.Forms.Label label45;
-        private Telerik.WinControls.UI.RadDropDownList cmbCompany;
         private System.Windows.Forms.Label label46;
         private Telerik.WinControls.UI.RadDateTimePicker dtServiceEnd;
         private Telerik.WinControls.UI.RadDateTimePicker dtServiceStart;
@@ -2746,5 +2738,8 @@ namespace HRMS
         private System.Windows.Forms.ComboBox cmbDomicileProvince;
         private System.Windows.Forms.ComboBox cmbPresentProvince;
         private System.Windows.Forms.ComboBox cmbPermanentProvince;
+        private System.Windows.Forms.ComboBox cmbMaritalStatus;
+        private System.Windows.Forms.ComboBox cmbRelation;
+        private System.Windows.Forms.ComboBox cmbCompany;
     }
 }

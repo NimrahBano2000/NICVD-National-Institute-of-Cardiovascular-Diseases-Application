@@ -133,6 +133,34 @@ namespace HRMS
 				dbConn.Close();
 		}
 
+		public void UpdateQualificationsDetail(QualificationsDetail objQualificationsDetail)
+		{
+
+			if (Connection.HMSConnection.State == ConnectionState.Open)
+                Connection.HMSConnection.Close();
+            SqlConnection dbConn = Connection.HMSConnection;
+			SqlCommand dbCom=new SqlCommand("usp_UpdateQualificationsDetail", dbConn);
+			dbCom.CommandType=CommandType.StoredProcedure;
+
+
+			/*Input Parameters*/
+			dbCom.Parameters.Add("@p_nQualificationID",objQualificationsDetail.QualificationID);
+			dbCom.Parameters.Add("@p_nUniversityID",objQualificationsDetail.UniversityID);
+			dbCom.Parameters.Add("@p_nDegreeID",objQualificationsDetail.DegreeID);
+			dbCom.Parameters.Add("@p_strStudyField",objQualificationsDetail.StudyField);
+			dbCom.Parameters.Add("@p_strGradeCGPA",objQualificationsDetail.GradeCGPA);
+			dbCom.Parameters.Add("@p_nPassingYear",objQualificationsDetail.PassingYear);
+			
+			dbCom.Parameters.Add("@p_nSessionID_Update",objQualificationsDetail.SessionID_Update);
+			
+
+			dbConn.Open();
+			dbCom.ExecuteNonQuery();
+			dbConn.Close();
+		}
+
+
+
 		public void UpdateEmpIDForQualificationsDetail(QualificationsDetail objQualificationsDetail)
 		{
             if (Connection.HMSConnection.State == ConnectionState.Open)

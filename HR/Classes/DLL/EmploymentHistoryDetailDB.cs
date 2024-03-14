@@ -124,6 +124,30 @@ namespace HRMS
 				dbConn.Close();
 		}
 
+		public void UpdateEmploymentHistoryDetail(EmploymentHistoryDetail objEmploymentHistoryDetail)
+		{
+			if (Connection.HMSConnection.State == ConnectionState.Open)
+                Connection.HMSConnection.Close();
+            SqlConnection dbConn = Connection.HMSConnection;
+			SqlCommand dbCom=new SqlCommand("usp_UpdateEmploymentHistoryDetail", dbConn);
+			dbCom.CommandType=CommandType.StoredProcedure;
+
+
+			/*Input Parameters*/
+			dbCom.Parameters.Add("@p_nEmpHistID",objEmploymentHistoryDetail.EmpHistID);
+			dbCom.Parameters.Add("@p_nCompanyID",objEmploymentHistoryDetail.CompanyID);
+			dbCom.Parameters.Add("@p_dtServiceStart",objEmploymentHistoryDetail.ServiceStart);
+			dbCom.Parameters.Add("@p_dtServiceEnd",objEmploymentHistoryDetail.ServiceEnd);
+			dbCom.Parameters.Add("@p_strDesignation",objEmploymentHistoryDetail.Designation);
+			dbCom.Parameters.Add("@p_nSessionID_Update",objEmploymentHistoryDetail.SessionID_Update);
+			
+
+			dbConn.Open();
+			dbCom.ExecuteNonQuery();
+			dbConn.Close();
+		}
+
+
         public void UpdateEmpIDforEmploymentHistory(EmploymentHistoryDetail objEmploymentHistoryDetail)
         {
             if (Connection.HMSConnection.State == ConnectionState.Open)

@@ -548,19 +548,19 @@ namespace HRMS
 			
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmployee.EmployeeID);
 			//dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployee.CandidateID);
-			dbCom.Parameters.AddWithValue("@p_nTitleID",objEmployee.TitleID);
+			dbCom.Parameters.AddWithValue("@p_byTitleID",objEmployee.TitleID);
 			dbCom.Parameters.AddWithValue("@p_strEmployeeName",objEmployee.EmployeeName);
 			dbCom.Parameters.AddWithValue("@p_strEmpCNIC",objEmployee.EmpCNIC);
 			dbCom.Parameters.AddWithValue("@p_dtCNICIssueDate",objEmployee.CNICIssueDate);
 			dbCom.Parameters.AddWithValue("@p_dtCNICExpiryDate",objEmployee.CNICExpiryDate);
-			dbCom.Parameters.AddWithValue("@p_nRelatioshipId",objEmployee.RelatioshipId);
+			dbCom.Parameters.AddWithValue("@p_byRelatioshipId",objEmployee.RelatioshipId);
 			dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandName",objEmployee.FatherOrHusbandName);
 			dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandCNIC",objEmployee.FatherOrHusbandCNIC);
-			dbCom.Parameters.AddWithValue("@p_nGenderId",objEmployee.GenderId);
+			dbCom.Parameters.AddWithValue("@p_byGenderId",objEmployee.GenderId);
 			dbCom.Parameters.AddWithValue("@p_dtDoBirth",objEmployee.DoBirth);
 			dbCom.Parameters.AddWithValue("@p_strPlaceOBirth",objEmployee.PlaceOBirth);
 			dbCom.Parameters.AddWithValue("@p_byMaritalStatus",objEmployee.MaritalStatus);
-			dbCom.Parameters.AddWithValue("@p_nNationalityID",objEmployee.NationalityID);
+			dbCom.Parameters.AddWithValue("@p_byNationalityID",objEmployee.NationalityID);
 			dbCom.Parameters.AddWithValue("@p_bIsDualNational",objEmployee.IsDualNational);
 			dbCom.Parameters.AddWithValue("@p_byDualNationalityID",objEmployee.DualNationalityID);
 			dbCom.Parameters.AddWithValue("@p_byReligionID",objEmployee.ReligionID);
@@ -577,12 +577,12 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_dtDateOfJoining",objEmployee.DateOfJoining);
 			dbCom.Parameters.AddWithValue("@p_byProbationPeriodID",objEmployee.ProbationPeriodID);
 			dbCom.Parameters.AddWithValue("@p_dtDateofConfirmation",objEmployee.DateofConfirmation);
-			dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployee.IsActive);
+			//dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployee.IsActive);
 			//dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployee.CreatedOn);
 			//dbCom.Parameters.AddWithValue("@p_nSessionID_Create",objEmployee.SessionID_Create);
 			dbCom.Parameters.AddWithValue("@p_nSessionID_Update",objEmployee.SessionID_Update);
-			dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployee.UpdatedOn);
-			dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
+			//dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployee.UpdatedOn);
+			//dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
 
 
 			dbConn.Open();

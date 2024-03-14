@@ -747,8 +747,9 @@ namespace Utilities
                 {
                     DataRow dr;
                     dr = dt.NewRow();
-                    dr["Value"] = "-1";
-                    dr["Key"] = "SELECT";
+                    dr["Value"] = "0";
+                    //dr["Key"] = "SELECT";
+                    dr["Key"] = "Please Select an Option";
                     dt.Rows.InsertAt(dr, 0);
                 }
 

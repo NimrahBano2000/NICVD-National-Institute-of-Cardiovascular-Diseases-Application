@@ -252,9 +252,6 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_strAddress",objEmployeeBeneficiaries.Address);
 			
 			
-			dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployeeBeneficiaries.UpdatedOn);
-			dbCom.Parameters.AddWithValue("@p_nBranchId",objEmployeeBeneficiaries.BranchId);
-			dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployeeBeneficiaries.IsActive);
 			dbCom.Parameters.AddWithValue("@p_nSessionID_Update",objEmployeeBeneficiaries.SessionID_Update);
 			dbCom.Parameters.AddWithValue("@p_dtBeneficiaryDOB",objEmployeeBeneficiaries.BeneficiaryDOB);
 			//dbCom.Parameters.AddWithValue("@p_nAge",objEmployeeBeneficiaries.Age);

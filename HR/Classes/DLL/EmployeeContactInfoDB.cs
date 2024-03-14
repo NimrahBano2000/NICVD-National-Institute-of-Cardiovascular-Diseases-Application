@@ -45,7 +45,7 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_strEmergencyContactRelation",objEmployeeContactInfo.EmergencyContactRelation);
 			dbCom.Parameters.AddWithValue("@p_nDomicileCityId",objEmployeeContactInfo.DomicileCityId);
 			dbCom.Parameters.AddWithValue("@p_byDomicileProvinceId",objEmployeeContactInfo.DomicileProvinceId);
-			dbCom.Parameters.AddWithValue("@p_byEmployeeImage",objEmployeeContactInfo.EmployeeImage);
+			//dbCom.Parameters.AddWithValue("@p_byEmployeeImage",objEmployeeContactInfo.EmployeeImage);
 			dbCom.Parameters.AddWithValue("@p_strEmail",objEmployeeContactInfo.Email);
 			dbCom.Parameters.AddWithValue("@p_strPresentAddress",objEmployeeContactInfo.PresentAddress);
 			dbCom.Parameters.AddWithValue("@p_byPresentCountryID",objEmployeeContactInfo.PresentCountryID);
@@ -320,7 +320,7 @@ namespace HRMS
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
             SqlConnection dbConn = Connection.HMSConnection;
-			SqlCommand dbCom=new SqlCommand("usp_UpdateEmployeeContactInfo", dbConn);
+			SqlCommand dbCom=new SqlCommand("usp_UpdateEmpContactInformation", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 
 
@@ -334,7 +334,7 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_strEmergencyContactRelation",objEmployeeContactInfo.EmergencyContactRelation);
 			dbCom.Parameters.AddWithValue("@p_nDomicileCityId",objEmployeeContactInfo.DomicileCityId);
 			dbCom.Parameters.AddWithValue("@p_byDomicileProvinceId",objEmployeeContactInfo.DomicileProvinceId);
-			dbCom.Parameters.AddWithValue("@p_byEmployeeImage",objEmployeeContactInfo.EmployeeImage);
+			//dbCom.Parameters.AddWithValue("@p_byEmployeeImage",objEmployeeContactInfo.EmployeeImage);
 			dbCom.Parameters.AddWithValue("@p_strEmail",objEmployeeContactInfo.Email);
 			dbCom.Parameters.AddWithValue("@p_strPresentAddress",objEmployeeContactInfo.PresentAddress);
 			dbCom.Parameters.AddWithValue("@p_byPresentCountryID",objEmployeeContactInfo.PresentCountryID);
