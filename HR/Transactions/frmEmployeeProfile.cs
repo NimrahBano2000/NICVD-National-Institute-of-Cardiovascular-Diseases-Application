@@ -27,10 +27,10 @@ namespace HRMS
         bool dependantUpdate = false;
         Candidate candidate = new Candidate();
         CandidateDB candidateDB = new CandidateDB();
-        Employee employee;// = new Employee();
-        EmployeeContactInfo empContact;
+        Employee employee = new Employee();
+        EmployeeContactInfo empContact = new EmployeeContactInfo();
         EmployeeContactInfoDB empContactDB = new EmployeeContactInfoDB();
-        EmployeeBankInfo empBank;
+        EmployeeBankInfo empBank = new EmployeeBankInfo();
         EmployeeBankInfoDB empBankDB = new EmployeeBankInfoDB();
         EmployeeDB employeeDB = new EmployeeDB();
         QualificationsDetailDB qualificationsDB = new QualificationsDetailDB();
@@ -139,6 +139,19 @@ namespace HRMS
             try
             {
                 //Mapping Personal Information
+               
+                   
+                employee.EmployeeName  = txtEmployeeName.Text;
+                employee.FatherOrHusbandName =txtGuardianName.Text;
+                employee.EmpCNIC = txtCNIC.Text;
+                if (m_objUser.CostCenterID == 126)
+                {
+                    employee.IsPG = true;
+                }else employee.IsPG = false;
+
+                empContact.PrimaryContact = txtPrimaryContact.Text ;
+                empContact.DomicileCityId =(int)cmbDomicileCity.SelectedValue ;
+
 
                 employee.TitleID = Convert.ToInt16(cmbTitle.SelectedValue);
                 employee.CNICIssueDate = dtIssue.Value ;
@@ -213,49 +226,67 @@ namespace HRMS
 
         }
 
+        private bool NullFieldsTested()
+        {
+            if ( txtEmployeeName.Text == string.Empty ||
+                 txtGuardianName.Text == string.Empty ||
+                 txtCNIC.Text == string.Empty ||
+                 txtPrimaryContact.Text == string.Empty ||
+                 cmbDomicileProvince.SelectedIndex <= 0)
+            { 
+                return false; 
+            }
+
+            return true;       
+        }
+
         public bool Save()
         {
-            if (MappDataWithObject())
+            if (NullFieldsTested())
             {
+                if (MappDataWithObject())
+                {
                
-                if (bUpdateMode)
-                {
-                    if (objSecManagerDB.CanUpdate(m_objUser.EmployeeId, SystemInformation.ComputerName, _menuID,
-                            m_objUser.BranchID))
+                    if (bUpdateMode)
                     {
-                        Update();
+                        if (objSecManagerDB.CanUpdate(m_objUser.EmployeeId, SystemInformation.ComputerName, _menuID,
+                                m_objUser.BranchID))
+                        {
+                            Update();
 
-                        bUpdateMode = false;
-                        ClearControl();
+                            bUpdateMode = false;
+                            ClearControl();
+                        }
+                        else
+                        {
+                            return false;
+                        }
                     }
                     else
                     {
-                        return false;
-                    }
-                }
-                else
-                {
-                    if (objSecManagerDB.CanInsert(m_objUser.EmployeeId, SystemInformation.ComputerName, _menuID,
-                            m_objUser.BranchID))
-                    {  
-                        SaveData();
-                        //Helper.CustomMessage("Item with same name exists!", "Alert", RadMessageIcon.Exclamation);
+                        if (objSecManagerDB.CanInsert(m_objUser.EmployeeId, SystemInformation.ComputerName, _menuID,
+                                m_objUser.BranchID))
+                        {  
+                            SaveData();
+                            //Helper.CustomMessage("Item with same name exists!", "Alert", RadMessageIcon.Exclamation);
                        
+                        }
+                        else
+                        {
+                            return false;
+                        }
                     }
-                    else
-                    {
-                        return false;
-                    }
+
+
+                    ClearControls();
+                    return true;
                 }
-
-
-                ClearControls();
-                return true;
+                else 
+                { 
+                    Helper.CustomMessage("Required fields are Missing, Please Check", "Warning", RadMessageIcon.Error); 
+                }
             }
-            else 
-            { 
-                Helper.CustomMessage("Required fields are Missing, Please Check", "Warning", RadMessageIcon.Error); 
-            }
+            
 
             return true;
         }
@@ -323,6 +354,7 @@ namespace HRMS
             Helper.TelerikFillCombo(1, cmbLocation, 19, m_objUser.BranchID);
             Helper.TelerikFillCombo(1, cmbEmpStatus, 144, m_objUser.BranchID);
             Helper.TelerikFillCombo(1, cmbProbationPeriod, 145, m_objUser.BranchID);
+            Helper.TelerikFillCombo(1, cmbOrganization, 18, m_objUser.BranchID);
     
             //Qualification
             Helper.TelerikFillCombo(1, cmbQualification, 129, m_objUser.BranchID, null, 1);

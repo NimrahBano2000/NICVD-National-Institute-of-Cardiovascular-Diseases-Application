@@ -21,6 +21,7 @@ namespace HRMS
 		public int RelatioshipId {get;set;}= 0;
 		public string FatherOrHusbandName {get;set;}= string.Empty;
 		public string FatherOrHusbandCNIC {get;set;}= string.Empty;
+		public int OrganizationID { get; set; } = 0;
 		public int GenderId {get;set;}= 0;
 		public DateTime DoBirth {get;set;}
 		public string PlaceOBirth {get;set;}= string.Empty;

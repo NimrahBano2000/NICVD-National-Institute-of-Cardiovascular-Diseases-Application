@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLeaves));
             this.panel2 = new System.Windows.Forms.Panel();
             this.cbLeaveType = new Telerik.WinControls.UI.RadDropDownList();
@@ -73,8 +74,6 @@
             this.label19 = new System.Windows.Forms.Label();
             this.lblPLTaken = new System.Windows.Forms.Label();
             this.lblPLBalance = new System.Windows.Forms.Label();
-            this.lblPGYearEnd = new System.Windows.Forms.Label();
-            this.lblLastLeave = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
             this.lblYEAR = new System.Windows.Forms.Label();
             this.pnlMaternity = new Telerik.WinControls.UI.RadPanel();
@@ -83,8 +82,9 @@
             this.btnClose = new Telerik.WinControls.UI.RadButton();
             this.btnSave = new Telerik.WinControls.UI.RadButton();
             this.txtRemark = new Telerik.WinControls.UI.RadTextBox();
-            this.picInformation = new System.Windows.Forms.PictureBox();
+            this.dgvPreviousLeaves = new Telerik.WinControls.UI.RadGridView();
             this.searchEmployee = new System.Windows.Forms.PictureBox();
+            this.picInformation = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cbLeaveType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtLeaveTo)).BeginInit();
@@ -109,8 +109,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnClose)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnSave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRemark)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picInformation)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPreviousLeaves)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPreviousLeaves.MasterTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.searchEmployee)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picInformation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
             // 
@@ -122,25 +124,21 @@
             this.panel2.Controls.Add(this.dtLeaveTo);
             this.panel2.Controls.Add(this.cbYear);
             this.panel2.Controls.Add(this.dtLeaveFrom);
-            this.panel2.Controls.Add(this.searchEmployee);
-            this.panel2.Controls.Add(this.txtEmpID);
-            this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.lblLeaveDays);
             this.panel2.Controls.Add(this.label11);
             this.panel2.Controls.Add(this.label10);
-            this.panel2.Location = new System.Drawing.Point(22, 21);
+            this.panel2.Location = new System.Drawing.Point(14, 335);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(277, 299);
+            this.panel2.Size = new System.Drawing.Size(277, 204);
             this.panel2.TabIndex = 1;
             // 
             // cbLeaveType
             // 
             this.cbLeaveType.DropDownAnimationEnabled = true;
             this.cbLeaveType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cbLeaveType.Location = new System.Drawing.Point(115, 123);
+            this.cbLeaveType.Location = new System.Drawing.Point(110, 55);
             this.cbLeaveType.Name = "cbLeaveType";
             this.cbLeaveType.Size = new System.Drawing.Size(146, 20);
             this.cbLeaveType.TabIndex = 20;
@@ -149,7 +147,7 @@
             // dtLeaveTo
             // 
             this.dtLeaveTo.CalendarSize = new System.Drawing.Size(290, 320);
-            this.dtLeaveTo.Location = new System.Drawing.Point(115, 241);
+            this.dtLeaveTo.Location = new System.Drawing.Point(110, 127);
             this.dtLeaveTo.Name = "dtLeaveTo";
             this.dtLeaveTo.Size = new System.Drawing.Size(146, 20);
             this.dtLeaveTo.TabIndex = 16;
@@ -162,7 +160,7 @@
             // 
             this.cbYear.DropDownAnimationEnabled = true;
             this.cbYear.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cbYear.Location = new System.Drawing.Point(115, 85);
+            this.cbYear.Location = new System.Drawing.Point(110, 17);
             this.cbYear.Name = "cbYear";
             this.cbYear.Size = new System.Drawing.Size(89, 20);
             this.cbYear.TabIndex = 20;
@@ -170,7 +168,7 @@
             // 
             // dtLeaveFrom
             // 
-            this.dtLeaveFrom.Location = new System.Drawing.Point(115, 213);
+            this.dtLeaveFrom.Location = new System.Drawing.Point(110, 91);
             this.dtLeaveFrom.Name = "dtLeaveFrom";
             this.dtLeaveFrom.Size = new System.Drawing.Size(146, 20);
             this.dtLeaveFrom.TabIndex = 16;
@@ -184,7 +182,7 @@
             this.txtEmpID.BackColor = System.Drawing.Color.Azure;
             this.txtEmpID.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEmpID.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.txtEmpID.Location = new System.Drawing.Point(115, 43);
+            this.txtEmpID.Location = new System.Drawing.Point(114, 15);
             this.txtEmpID.MaxLength = 4;
             this.txtEmpID.Name = "txtEmpID";
             this.txtEmpID.Size = new System.Drawing.Size(89, 26);
@@ -199,7 +197,7 @@
             this.label5.BackColor = System.Drawing.Color.Transparent;
             this.label5.Font = new System.Drawing.Font("Trebuchet MS", 13F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))));
             this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label5.Location = new System.Drawing.Point(11, 10);
+            this.label5.Location = new System.Drawing.Point(101, 12);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(169, 23);
             this.label5.TabIndex = 3;
@@ -210,7 +208,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label3.Location = new System.Drawing.Point(21, 86);
+            this.label3.Location = new System.Drawing.Point(16, 18);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(84, 19);
             this.label3.TabIndex = 0;
@@ -221,7 +219,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label2.Location = new System.Drawing.Point(11, 47);
+            this.label2.Location = new System.Drawing.Point(10, 19);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(94, 19);
             this.label2.TabIndex = 0;
@@ -233,7 +231,7 @@
             this.label4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label4.Location = new System.Drawing.Point(21, 124);
+            this.label4.Location = new System.Drawing.Point(16, 56);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(84, 19);
             this.label4.TabIndex = 0;
@@ -246,7 +244,7 @@
             this.lblLeaveDays.BackColor = System.Drawing.Color.DodgerBlue;
             this.lblLeaveDays.Font = new System.Drawing.Font("Trebuchet MS", 10F, System.Drawing.FontStyle.Bold);
             this.lblLeaveDays.ForeColor = System.Drawing.Color.Black;
-            this.lblLeaveDays.Location = new System.Drawing.Point(26, 268);
+            this.lblLeaveDays.Location = new System.Drawing.Point(21, 165);
             this.lblLeaveDays.Name = "lblLeaveDays";
             this.lblLeaveDays.Size = new System.Drawing.Size(79, 18);
             this.lblLeaveDays.TabIndex = 0;
@@ -259,29 +257,29 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label11.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label11.Location = new System.Drawing.Point(49, 240);
+            this.label11.Location = new System.Drawing.Point(36, 128);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(60, 19);
+            this.label11.Size = new System.Drawing.Size(64, 19);
             this.label11.TabIndex = 0;
-            this.label11.Text = "To Date:";
+            this.label11.Text = "To Date :";
             // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label10.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label10.Location = new System.Drawing.Point(32, 212);
+            this.label10.Location = new System.Drawing.Point(19, 92);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(77, 19);
+            this.label10.Size = new System.Drawing.Size(81, 19);
             this.label10.TabIndex = 0;
-            this.label10.Text = "From Date:";
+            this.label10.Text = "From Date :";
             // 
             // pnlSpouseDeath
             // 
             this.pnlSpouseDeath.BackColor = System.Drawing.Color.LightBlue;
             this.pnlSpouseDeath.Controls.Add(this.rbKhula);
             this.pnlSpouseDeath.Controls.Add(this.rbDeathSpouce);
-            this.pnlSpouseDeath.Location = new System.Drawing.Point(266, 620);
+            this.pnlSpouseDeath.Location = new System.Drawing.Point(720, 440);
             this.pnlSpouseDeath.Name = "pnlSpouseDeath";
             this.pnlSpouseDeath.Size = new System.Drawing.Size(278, 41);
             this.pnlSpouseDeath.TabIndex = 0;
@@ -318,6 +316,7 @@
             this.panel1.Controls.Add(this.txtDesignation);
             this.panel1.Controls.Add(this.txtEmpStatus);
             this.panel1.Controls.Add(this.label18);
+            this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.txtEmpName);
             this.panel1.Controls.Add(this.label25);
             this.panel1.Controls.Add(this.label9);
@@ -339,20 +338,20 @@
             this.panel1.Controls.Add(this.label19);
             this.panel1.Controls.Add(this.lblPLTaken);
             this.panel1.Controls.Add(this.lblPLBalance);
-            this.panel1.Location = new System.Drawing.Point(315, 21);
+            this.panel1.Location = new System.Drawing.Point(297, 335);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(363, 392);
+            this.panel1.Size = new System.Drawing.Size(363, 403);
             this.panel1.TabIndex = 15;
             // 
             // txtLocation
             // 
             this.txtLocation.Cursor = System.Windows.Forms.Cursors.No;
-            this.txtLocation.Font = new System.Drawing.Font("Lucida Bright", 10F, System.Drawing.FontStyle.Bold);
+            this.txtLocation.Font = new System.Drawing.Font("Maiandra GD", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtLocation.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtLocation.Location = new System.Drawing.Point(139, 181);
+            this.txtLocation.Location = new System.Drawing.Point(138, 216);
             this.txtLocation.Name = "txtLocation";
             this.txtLocation.ReadOnly = true;
-            this.txtLocation.Size = new System.Drawing.Size(195, 21);
+            this.txtLocation.Size = new System.Drawing.Size(195, 19);
             this.txtLocation.TabIndex = 16;
             this.txtLocation.TabStop = false;
             this.txtLocation.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -361,12 +360,12 @@
             // txtJoiningDate
             // 
             this.txtJoiningDate.Cursor = System.Windows.Forms.Cursors.No;
-            this.txtJoiningDate.Font = new System.Drawing.Font("Lucida Bright", 10F, System.Drawing.FontStyle.Bold);
+            this.txtJoiningDate.Font = new System.Drawing.Font("Maiandra GD", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtJoiningDate.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtJoiningDate.Location = new System.Drawing.Point(139, 148);
+            this.txtJoiningDate.Location = new System.Drawing.Point(138, 183);
             this.txtJoiningDate.Name = "txtJoiningDate";
             this.txtJoiningDate.ReadOnly = true;
-            this.txtJoiningDate.Size = new System.Drawing.Size(195, 21);
+            this.txtJoiningDate.Size = new System.Drawing.Size(195, 19);
             this.txtJoiningDate.TabIndex = 16;
             this.txtJoiningDate.TabStop = false;
             this.txtJoiningDate.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -375,12 +374,12 @@
             // txtDeptName
             // 
             this.txtDeptName.Cursor = System.Windows.Forms.Cursors.No;
-            this.txtDeptName.Font = new System.Drawing.Font("Lucida Bright", 10F, System.Drawing.FontStyle.Bold);
+            this.txtDeptName.Font = new System.Drawing.Font("Maiandra GD", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDeptName.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtDeptName.Location = new System.Drawing.Point(139, 115);
+            this.txtDeptName.Location = new System.Drawing.Point(138, 150);
             this.txtDeptName.Name = "txtDeptName";
             this.txtDeptName.ReadOnly = true;
-            this.txtDeptName.Size = new System.Drawing.Size(195, 21);
+            this.txtDeptName.Size = new System.Drawing.Size(195, 19);
             this.txtDeptName.TabIndex = 16;
             this.txtDeptName.TabStop = false;
             this.txtDeptName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -389,12 +388,12 @@
             // txtDesignation
             // 
             this.txtDesignation.Cursor = System.Windows.Forms.Cursors.No;
-            this.txtDesignation.Font = new System.Drawing.Font("Lucida Bright", 10F, System.Drawing.FontStyle.Bold);
+            this.txtDesignation.Font = new System.Drawing.Font("Maiandra GD", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDesignation.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtDesignation.Location = new System.Drawing.Point(139, 82);
+            this.txtDesignation.Location = new System.Drawing.Point(138, 117);
             this.txtDesignation.Name = "txtDesignation";
             this.txtDesignation.ReadOnly = true;
-            this.txtDesignation.Size = new System.Drawing.Size(195, 21);
+            this.txtDesignation.Size = new System.Drawing.Size(195, 19);
             this.txtDesignation.TabIndex = 16;
             this.txtDesignation.TabStop = false;
             this.txtDesignation.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -403,12 +402,12 @@
             // txtEmpStatus
             // 
             this.txtEmpStatus.Cursor = System.Windows.Forms.Cursors.No;
-            this.txtEmpStatus.Font = new System.Drawing.Font("Lucida Bright", 10F, System.Drawing.FontStyle.Bold);
+            this.txtEmpStatus.Font = new System.Drawing.Font("Maiandra GD", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEmpStatus.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtEmpStatus.Location = new System.Drawing.Point(139, 49);
+            this.txtEmpStatus.Location = new System.Drawing.Point(138, 84);
             this.txtEmpStatus.Name = "txtEmpStatus";
             this.txtEmpStatus.ReadOnly = true;
-            this.txtEmpStatus.Size = new System.Drawing.Size(195, 21);
+            this.txtEmpStatus.Size = new System.Drawing.Size(195, 19);
             this.txtEmpStatus.TabIndex = 16;
             this.txtEmpStatus.TabStop = false;
             this.txtEmpStatus.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -419,7 +418,7 @@
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Trebuchet MS", 11F, System.Drawing.FontStyle.Bold);
             this.label18.ForeColor = System.Drawing.Color.DimGray;
-            this.label18.Location = new System.Drawing.Point(308, 290);
+            this.label18.Location = new System.Drawing.Point(307, 325);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(18, 20);
             this.label18.TabIndex = 0;
@@ -428,12 +427,12 @@
             // txtEmpName
             // 
             this.txtEmpName.Cursor = System.Windows.Forms.Cursors.No;
-            this.txtEmpName.Font = new System.Drawing.Font("Lucida Bright", 10F, System.Drawing.FontStyle.Bold);
+            this.txtEmpName.Font = new System.Drawing.Font("Maiandra GD", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEmpName.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtEmpName.Location = new System.Drawing.Point(139, 16);
+            this.txtEmpName.Location = new System.Drawing.Point(138, 51);
             this.txtEmpName.Name = "txtEmpName";
             this.txtEmpName.ReadOnly = true;
-            this.txtEmpName.Size = new System.Drawing.Size(195, 21);
+            this.txtEmpName.Size = new System.Drawing.Size(195, 19);
             this.txtEmpName.TabIndex = 16;
             this.txtEmpName.TabStop = false;
             this.txtEmpName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -444,7 +443,7 @@
             this.label25.AutoSize = true;
             this.label25.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label25.ForeColor = System.Drawing.Color.DimGray;
-            this.label25.Location = new System.Drawing.Point(21, 238);
+            this.label25.Location = new System.Drawing.Point(20, 273);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(119, 19);
             this.label25.TabIndex = 0;
@@ -455,7 +454,7 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label9.ForeColor = System.Drawing.Color.DimGray;
-            this.label9.Location = new System.Drawing.Point(213, 242);
+            this.label9.Location = new System.Drawing.Point(212, 277);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(94, 19);
             this.label9.TabIndex = 0;
@@ -463,7 +462,7 @@
             // 
             // radSeparator1
             // 
-            this.radSeparator1.Location = new System.Drawing.Point(4, 212);
+            this.radSeparator1.Location = new System.Drawing.Point(3, 247);
             this.radSeparator1.Name = "radSeparator1";
             this.radSeparator1.Size = new System.Drawing.Size(526, 10);
             this.radSeparator1.TabIndex = 15;
@@ -473,7 +472,7 @@
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label14.ForeColor = System.Drawing.Color.DimGray;
-            this.label14.Location = new System.Drawing.Point(165, 331);
+            this.label14.Location = new System.Drawing.Point(164, 366);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(142, 19);
             this.label14.TabIndex = 0;
@@ -484,7 +483,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label1.Location = new System.Drawing.Point(33, 148);
+            this.label1.Location = new System.Drawing.Point(32, 183);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(95, 19);
             this.label1.TabIndex = 0;
@@ -497,7 +496,7 @@
             this.lbBalance.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lbBalance.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbBalance.ForeColor = System.Drawing.Color.LavenderBlush;
-            this.lbBalance.Location = new System.Drawing.Point(326, 327);
+            this.lbBalance.Location = new System.Drawing.Point(325, 362);
             this.lbBalance.Name = "lbBalance";
             this.lbBalance.Size = new System.Drawing.Size(2, 27);
             this.lbBalance.TabIndex = 13;
@@ -510,7 +509,7 @@
             this.lblLeaveAllowed.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblLeaveAllowed.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLeaveAllowed.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lblLeaveAllowed.Location = new System.Drawing.Point(326, 238);
+            this.lblLeaveAllowed.Location = new System.Drawing.Point(325, 273);
             this.lblLeaveAllowed.Name = "lblLeaveAllowed";
             this.lblLeaveAllowed.Size = new System.Drawing.Size(2, 27);
             this.lblLeaveAllowed.TabIndex = 14;
@@ -521,7 +520,7 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.DimGray;
-            this.label8.Location = new System.Drawing.Point(187, 290);
+            this.label8.Location = new System.Drawing.Point(186, 325);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(81, 19);
             this.label8.TabIndex = 0;
@@ -532,7 +531,7 @@
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label15.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label15.Location = new System.Drawing.Point(38, 115);
+            this.label15.Location = new System.Drawing.Point(37, 150);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(90, 19);
             this.label15.TabIndex = 0;
@@ -543,7 +542,7 @@
             this.lblLeaveYear.AutoSize = true;
             this.lblLeaveYear.Font = new System.Drawing.Font("Trebuchet MS", 11F, System.Drawing.FontStyle.Bold);
             this.lblLeaveYear.ForeColor = System.Drawing.Color.DimGray;
-            this.lblLeaveYear.Location = new System.Drawing.Point(278, 290);
+            this.lblLeaveYear.Location = new System.Drawing.Point(277, 325);
             this.lblLeaveYear.Name = "lblLeaveYear";
             this.lblLeaveYear.Size = new System.Drawing.Size(0, 20);
             this.lblLeaveYear.TabIndex = 0;
@@ -555,7 +554,7 @@
             this.lblPLEarned.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblPLEarned.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPLEarned.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lblPLEarned.Location = new System.Drawing.Point(146, 234);
+            this.lblPLEarned.Location = new System.Drawing.Point(145, 269);
             this.lblPLEarned.Name = "lblPLEarned";
             this.lblPLEarned.Size = new System.Drawing.Size(2, 27);
             this.lblPLEarned.TabIndex = 14;
@@ -566,7 +565,7 @@
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label16.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label16.Location = new System.Drawing.Point(37, 82);
+            this.label16.Location = new System.Drawing.Point(36, 117);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(91, 19);
             this.label16.TabIndex = 0;
@@ -579,7 +578,7 @@
             this.lbEarnLeave.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lbEarnLeave.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbEarnLeave.ForeColor = System.Drawing.Color.LavenderBlush;
-            this.lbEarnLeave.Location = new System.Drawing.Point(326, 285);
+            this.lbEarnLeave.Location = new System.Drawing.Point(325, 320);
             this.lbEarnLeave.Name = "lbEarnLeave";
             this.lbEarnLeave.Size = new System.Drawing.Size(2, 27);
             this.lbEarnLeave.TabIndex = 13;
@@ -590,7 +589,7 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label6.Location = new System.Drawing.Point(11, 16);
+            this.label6.Location = new System.Drawing.Point(10, 51);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(117, 19);
             this.label6.TabIndex = 0;
@@ -601,7 +600,7 @@
             this.label23.AutoSize = true;
             this.label23.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label23.ForeColor = System.Drawing.Color.DimGray;
-            this.label23.Location = new System.Drawing.Point(50, 327);
+            this.label23.Location = new System.Drawing.Point(49, 362);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(90, 19);
             this.label23.TabIndex = 0;
@@ -612,7 +611,7 @@
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label17.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label17.Location = new System.Drawing.Point(58, 181);
+            this.label17.Location = new System.Drawing.Point(57, 216);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(70, 19);
             this.label17.TabIndex = 0;
@@ -623,7 +622,7 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.DarkCyan;
-            this.label7.Location = new System.Drawing.Point(47, 49);
+            this.label7.Location = new System.Drawing.Point(46, 84);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(81, 19);
             this.label7.TabIndex = 0;
@@ -634,7 +633,7 @@
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.label19.ForeColor = System.Drawing.Color.DimGray;
-            this.label19.Location = new System.Drawing.Point(27, 283);
+            this.label19.Location = new System.Drawing.Point(26, 318);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(113, 19);
             this.label19.TabIndex = 0;
@@ -647,7 +646,7 @@
             this.lblPLTaken.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblPLTaken.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPLTaken.ForeColor = System.Drawing.Color.LavenderBlush;
-            this.lblPLTaken.Location = new System.Drawing.Point(146, 279);
+            this.lblPLTaken.Location = new System.Drawing.Point(145, 314);
             this.lblPLTaken.Name = "lblPLTaken";
             this.lblPLTaken.Size = new System.Drawing.Size(2, 27);
             this.lblPLTaken.TabIndex = 13;
@@ -660,45 +659,18 @@
             this.lblPLBalance.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblPLBalance.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPLBalance.ForeColor = System.Drawing.Color.LavenderBlush;
-            this.lblPLBalance.Location = new System.Drawing.Point(146, 323);
+            this.lblPLBalance.Location = new System.Drawing.Point(145, 358);
             this.lblPLBalance.Name = "lblPLBalance";
             this.lblPLBalance.Size = new System.Drawing.Size(2, 27);
             this.lblPLBalance.TabIndex = 13;
             this.lblPLBalance.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblPGYearEnd
-            // 
-            this.lblPGYearEnd.AutoSize = true;
-            this.lblPGYearEnd.BackColor = System.Drawing.Color.FloralWhite;
-            this.lblPGYearEnd.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblPGYearEnd.Location = new System.Drawing.Point(50, 565);
-            this.lblPGYearEnd.Name = "lblPGYearEnd";
-            this.lblPGYearEnd.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.lblPGYearEnd.Size = new System.Drawing.Size(98, 18);
-            this.lblPGYearEnd.TabIndex = 6;
-            this.lblPGYearEnd.Text = "INFOLastLeave";
-            this.lblPGYearEnd.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.lblPGYearEnd.Visible = false;
-            // 
-            // lblLastLeave
-            // 
-            this.lblLastLeave.AutoSize = true;
-            this.lblLastLeave.BackColor = System.Drawing.Color.Snow;
-            this.lblLastLeave.Font = new System.Drawing.Font("Microsoft PhagsPa", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLastLeave.ForeColor = System.Drawing.Color.Black;
-            this.lblLastLeave.Location = new System.Drawing.Point(35, 427);
-            this.lblLastLeave.Name = "lblLastLeave";
-            this.lblLastLeave.Size = new System.Drawing.Size(84, 15);
-            this.lblLastLeave.TabIndex = 6;
-            this.lblLastLeave.Text = "INFOLastLeave";
-            this.lblLastLeave.Visible = false;
             // 
             // label20
             // 
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Trebuchet MS", 11F, System.Drawing.FontStyle.Bold);
             this.label20.ForeColor = System.Drawing.Color.White;
-            this.label20.Location = new System.Drawing.Point(139, 502);
+            this.label20.Location = new System.Drawing.Point(141, 539);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(0, 20);
             this.label20.TabIndex = 0;
@@ -721,7 +693,7 @@
             this.pnlMaternity.Controls.Add(this.picInformation);
             this.pnlMaternity.Controls.Add(this.rbPost);
             this.pnlMaternity.Controls.Add(this.rbPre);
-            this.pnlMaternity.Location = new System.Drawing.Point(266, 678);
+            this.pnlMaternity.Location = new System.Drawing.Point(720, 498);
             this.pnlMaternity.Name = "pnlMaternity";
             this.pnlMaternity.Size = new System.Drawing.Size(278, 41);
             this.pnlMaternity.TabIndex = 0;
@@ -752,12 +724,12 @@
             // 
             this.btnClose.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.btnClose.Location = new System.Drawing.Point(165, 384);
+            this.btnClose.Location = new System.Drawing.Point(157, 603);
             this.btnClose.Name = "btnClose";
             // 
             // 
             // 
-            this.btnClose.RootElement.ControlBounds = new System.Drawing.Rectangle(165, 384, 134, 29);
+            this.btnClose.RootElement.ControlBounds = new System.Drawing.Rectangle(157, 603, 134, 29);
             this.btnClose.Size = new System.Drawing.Size(134, 29);
             this.btnClose.TabIndex = 18;
             this.btnClose.Text = "Exit";
@@ -768,12 +740,12 @@
             this.btnSave.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.btnSave.Enabled = false;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.btnSave.Location = new System.Drawing.Point(22, 384);
+            this.btnSave.Location = new System.Drawing.Point(14, 603);
             this.btnSave.Name = "btnSave";
             // 
             // 
             // 
-            this.btnSave.RootElement.ControlBounds = new System.Drawing.Rectangle(22, 384, 134, 29);
+            this.btnSave.RootElement.ControlBounds = new System.Drawing.Rectangle(14, 603, 134, 29);
             this.btnSave.RootElement.Enabled = false;
             this.btnSave.Size = new System.Drawing.Size(134, 29);
             this.btnSave.TabIndex = 19;
@@ -782,7 +754,7 @@
             // 
             // txtRemark
             // 
-            this.txtRemark.Location = new System.Drawing.Point(22, 331);
+            this.txtRemark.Location = new System.Drawing.Point(14, 550);
             this.txtRemark.Multiline = true;
             this.txtRemark.Name = "txtRemark";
             this.txtRemark.NullText = "Remarks";
@@ -793,6 +765,30 @@
             this.txtRemark.Size = new System.Drawing.Size(277, 42);
             this.txtRemark.TabIndex = 16;
             this.txtRemark.ThemeName = "ControlDefault";
+            // 
+            // dgvPreviousLeaves
+            // 
+            this.dgvPreviousLeaves.Location = new System.Drawing.Point(14, 52);
+            // 
+            // 
+            // 
+            this.dgvPreviousLeaves.MasterTemplate.ViewDefinition = tableViewDefinition1;
+            this.dgvPreviousLeaves.Name = "dgvPreviousLeaves";
+            this.dgvPreviousLeaves.Size = new System.Drawing.Size(646, 272);
+            this.dgvPreviousLeaves.TabIndex = 29;
+            this.dgvPreviousLeaves.ThemeName = "ControlDefault";
+            this.dgvPreviousLeaves.TitleText = "Leave Details";
+            // 
+            // searchEmployee
+            // 
+            this.searchEmployee.Image = global::HRMS.Properties.Resources.animated_search;
+            this.searchEmployee.Location = new System.Drawing.Point(204, 13);
+            this.searchEmployee.Name = "searchEmployee";
+            this.searchEmployee.Size = new System.Drawing.Size(27, 29);
+            this.searchEmployee.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.searchEmployee.TabIndex = 28;
+            this.searchEmployee.TabStop = false;
+            this.searchEmployee.Click += new System.EventHandler(this.searchEmployee_Click);
             // 
             // picInformation
             // 
@@ -808,31 +804,22 @@
             this.picInformation.Visible = false;
             this.picInformation.Click += new System.EventHandler(this.picInformation_Click);
             // 
-            // searchEmployee
-            // 
-            this.searchEmployee.Image = global::HRMS.Properties.Resources.animated_search;
-            this.searchEmployee.Location = new System.Drawing.Point(210, 40);
-            this.searchEmployee.Name = "searchEmployee";
-            this.searchEmployee.Size = new System.Drawing.Size(27, 29);
-            this.searchEmployee.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.searchEmployee.TabIndex = 28;
-            this.searchEmployee.TabStop = false;
-            this.searchEmployee.Click += new System.EventHandler(this.searchEmployee_Click);
-            // 
             // frmLeaves
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
-            this.ClientSize = new System.Drawing.Size(698, 722);
+            this.ClientSize = new System.Drawing.Size(664, 753);
+            this.Controls.Add(this.dgvPreviousLeaves);
             this.Controls.Add(this.txtRemark);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.lblPGYearEnd);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.lblLastLeave);
             this.Controls.Add(this.pnlSpouseDeath);
+            this.Controls.Add(this.searchEmployee);
+            this.Controls.Add(this.txtEmpID);
             this.Controls.Add(this.pnlMaternity);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.lblYEAR);
             this.Controls.Add(this.label20);
@@ -843,6 +830,7 @@
             // 
             // 
             this.RootElement.ApplyShapeToControl = true;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = " Employee Leaves Management";
             this.ThemeName = "ControlDefault";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmBinCard_FormClosed);
@@ -875,8 +863,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnClose)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnSave)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRemark)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picInformation)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPreviousLeaves.MasterTemplate)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPreviousLeaves)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.searchEmployee)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picInformation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -897,8 +887,6 @@
         private System.Windows.Forms.PictureBox picInformation;
         private System.Windows.Forms.Panel panel1;
         private Telerik.WinControls.UI.RadSeparator radSeparator1;
-        private System.Windows.Forms.Label lblPGYearEnd;
-        private System.Windows.Forms.Label lblLastLeave;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label9;
@@ -941,5 +929,6 @@
         private Telerik.WinControls.UI.RadTextBox txtRemark;
         private Telerik.WinControls.UI.RadDropDownList cbLeaveType;
         private Telerik.WinControls.UI.RadDropDownList cbYear;
+        private Telerik.WinControls.UI.RadGridView dgvPreviousLeaves;
     }
 }

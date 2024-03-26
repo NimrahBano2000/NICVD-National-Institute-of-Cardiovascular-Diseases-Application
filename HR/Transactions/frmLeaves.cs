@@ -140,8 +140,7 @@ namespace HRMS.Transactions
             txtRemark.Text = "";
 
             //lblLastRecord.Text = "";
-            lblLastLeave.Text = "";
-            lblPGYearEnd.Visible = false;
+          
             btnSave.Enabled = false;
             lbBalance.Text = "";
             lblLeaveAllowed.Text = "";
@@ -522,8 +521,6 @@ namespace HRMS.Transactions
                         
                 }
 
-                lblLastLeave.Visible = true;
-                lblLastLeave.Text = ($"Last leave taken was {leavetype} for {totaldays} day on {leaveDate}").ToUpper();
                 
                         
             }

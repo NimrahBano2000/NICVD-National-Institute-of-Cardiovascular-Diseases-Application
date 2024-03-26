@@ -13,12 +13,12 @@ namespace Utilities
         //    public static SqlConnection FACEIDConnectionString = new SqlConnection(ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString);
         // public static SqlConnection FACEIDConnectionString = new SqlConnection("Data Source=hodb01;Initial Catalog=faceid;Persist Security Info=True;User ID=userfaceid;Password=friday@$26");
         //  public static SqlConnection HMSConnection = new SqlConnection("Data Source=hodb01;Initial Catalog=NICVD_HelpDesk;Persist Security Info=True;User ID=helpdeskapp;Password=helpdeskapp@23");
-        //public static SqlConnection HMSConnection = new SqlConnection("Data Source=PC-0789\\testserver2019;Initial Catalog=HIS_2612;Persist Security Info=True;User ID=sa;Password=Hankies12345!!");
+        public static SqlConnection HMSConnection = new SqlConnection("Data Source=PC-0789\\testserver2019;Initial Catalog=HIS_2612;Persist Security Info=True;User ID=sa;Password=Hankies12345!!");
 
 
         /// <summary> Testing Server Connection
              /////public static SqlConnection HMSConnection = new SqlConnection("Data Source=SQLTEST01;Initial Catalog=HIS_Live2;Persist Security Info=True;User ID=test;Password=test1234");
-            public static SqlConnection HMSConnection = new SqlConnection("Data Source=SQLTEST01;Initial Catalog=HIS_2612;Persist Security Info=True;User ID=test;Password=test1234");
+        //    public static SqlConnection HMSConnection = new SqlConnection("Data Source=SQLTEST01;Initial Catalog=HIS_2612;Persist Security Info=True;User ID=test;Password=test1234");
         /// </summary>
 
 

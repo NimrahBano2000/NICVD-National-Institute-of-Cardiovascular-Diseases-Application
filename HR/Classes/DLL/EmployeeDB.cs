@@ -33,6 +33,7 @@ namespace HRMS
 				dbCom.Parameters.AddWithValue("@p_strEmployeeName",objEmployee.EmployeeName);
 				dbCom.Parameters.AddWithValue("@p_strEmpCNIC",objEmployee.EmpCNIC);
 				dbCom.Parameters.AddWithValue("@p_dtCNICIssueDate",objEmployee.CNICIssueDate);
+				dbCom.Parameters.AddWithValue("@p_nOrganizationId",objEmployee.OrganizationID);
 				dbCom.Parameters.AddWithValue("@p_dtCNICExpiryDate",objEmployee.CNICExpiryDate);
 				dbCom.Parameters.AddWithValue("@p_nRelatioshipId",objEmployee.RelatioshipId);
 				dbCom.Parameters.AddWithValue("@p_strFatherOrHusbandName",objEmployee.FatherOrHusbandName);
@@ -62,7 +63,7 @@ namespace HRMS
 				dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objEmployee.CreatedOn);
 				dbCom.Parameters.AddWithValue("@p_dtUpdatedOn",objEmployee.UpdatedOn);
 				dbCom.Parameters.AddWithValue("@p_nSessionID_Create",objEmployee.SessionID_Create);
-				dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
+				//dbCom.Parameters.AddWithValue("@p_bIsPG",objEmployee.IsPG);
 
 				/*Output Parameters*/
 				SqlParameter pEmployeeID=new SqlParameter();
@@ -275,7 +276,12 @@ namespace HRMS
 			pManagerID.SqlDbType = SqlDbType.Int;
 			pManagerID.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pManagerID);
-
+					
+			SqlParameter pOrganizationID=new SqlParameter();
+			pOrganizationID.ParameterName="@p_nOrganizationId";
+			pOrganizationID.SqlDbType = SqlDbType.Int;
+			pOrganizationID.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pOrganizationID);
 
 			SqlParameter pDateOfJoining=new SqlParameter();
 			pDateOfJoining.ParameterName="@p_dtDateOfJoining";
@@ -325,11 +331,11 @@ namespace HRMS
 			pUpdatedOn.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pUpdatedOn);
 
-			SqlParameter pIsPG=new SqlParameter();
-			pIsPG.ParameterName="@p_bIsPG";
-			pIsPG.SqlDbType = SqlDbType.Bit;
-			pIsPG.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pIsPG);
+			//SqlParameter pIsPG=new SqlParameter();
+			//pIsPG.ParameterName="@p_bIsPG";
+			//pIsPG.SqlDbType = SqlDbType.Bit;
+			//pIsPG.Direction=ParameterDirection.Output;
+			//dbCom.Parameters.Add(pIsPG);
 
 				dbConn.Open();
 				dbCom.ExecuteNonQuery();
@@ -364,6 +370,7 @@ namespace HRMS
 			objEmployee.EmployementTypeID = Byte.Parse(pEmployementTypeID.Value.ToString());
 			objEmployee.GradeID = Byte.Parse(pGradeID.Value.ToString());
 			objEmployee.HODID = Int32.Parse(pHODID.Value.ToString());
+			objEmployee.OrganizationID = Int32.Parse(pOrganizationID.Value.ToString());
 			objEmployee.ManagerID = Int32.Parse(pManagerID.Value.ToString());
 			objEmployee.DateOfJoining = DateTime.Parse(pDateOfJoining.Value.ToString());
 			objEmployee.ProbationPeriodID = Byte.Parse(pProbationPeriodID.Value.ToString());
@@ -373,7 +380,7 @@ namespace HRMS
 			objEmployee.SessionID_Create = Int32.Parse(pSessionID_Create.Value.ToString());
 			//objEmployee.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
 			objEmployee.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
-			objEmployee.IsPG = Boolean.Parse(pIsPG.Value.ToString());
+			//objEmployee.IsPG = Boolean.Parse(pIsPG.Value.ToString());
 			objEmployee.EmployeeID = employeeID;
 
 			return objEmployee;
@@ -386,11 +393,12 @@ namespace HRMS
             object empCNIC = null,
             object genderId = null,
             object religionID = null,
+
             //object domicileCityId = null,
             //object domicileProvinceId = null,
             object primaryContact = null,
             object bloodID = null,
-            object isPG = null,
+            object organizationID = null,
             object departmentID = null,
             object locationID = null,
             object designationID = null,
@@ -413,13 +421,13 @@ namespace HRMS
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nCandidateID",System.DBNull.Value);
 			}
-            if(isPG!=null)
+            if(organizationID!=null)
             {
-                dbAdapter.SelectCommand.Parameters.AddWithValue("@ISPG",isPG);
+                dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nOrganizationId",organizationID);
             }
             else
             {
-                dbAdapter.SelectCommand.Parameters.AddWithValue("@ISPG",System.DBNull.Value);
+                dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nOrganizationId",System.DBNull.Value);
             }
 			if(employeeID!=null)
 			{
@@ -456,6 +464,26 @@ namespace HRMS
 			else
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_byBloodID",System.DBNull.Value);
+			}
+
+				
+			if(empCNIC != null)
+			{
+				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strEmpCNIC",empCNIC);
+			}
+			else
+			{
+				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strEmpCNIC",System.DBNull.Value);
+			}
+
+				
+			if(primaryContact!=null)
+			{
+				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strPrimaryContact",primaryContact);
+			}
+			else
+			{
+				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strPrimaryContact",System.DBNull.Value);
 			}
 			
 			if(departmentID!=null)

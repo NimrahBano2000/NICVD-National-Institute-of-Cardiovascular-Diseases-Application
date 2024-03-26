@@ -94,6 +94,7 @@ namespace HRMS
             this.label19 = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
+            this.label49 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.lblDualNational = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
@@ -116,6 +117,7 @@ namespace HRMS
             this.txtEmergencyContactRelation = new Telerik.WinControls.UI.RadTextBox();
             this.txtEmergencyContactName = new Telerik.WinControls.UI.RadTextBox();
             this.txtEmployeeName = new Telerik.WinControls.UI.RadTextBox();
+            this.cmbOrganization = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbReligion = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbPermanentCity = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbPresentCity = new Telerik.WinControls.UI.RadDropDownList();
@@ -246,6 +248,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtEmergencyContactRelation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEmergencyContactName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEmployeeName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbOrganization)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbReligion)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentCity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPresentCity)).BeginInit();
@@ -397,6 +400,7 @@ namespace HRMS
             this.pgPersonal.Controls.Add(this.label19);
             this.pgPersonal.Controls.Add(this.label21);
             this.pgPersonal.Controls.Add(this.label18);
+            this.pgPersonal.Controls.Add(this.label49);
             this.pgPersonal.Controls.Add(this.label9);
             this.pgPersonal.Controls.Add(this.lblDualNational);
             this.pgPersonal.Controls.Add(this.label13);
@@ -419,6 +423,7 @@ namespace HRMS
             this.pgPersonal.Controls.Add(this.txtEmergencyContactRelation);
             this.pgPersonal.Controls.Add(this.txtEmergencyContactName);
             this.pgPersonal.Controls.Add(this.txtEmployeeName);
+            this.pgPersonal.Controls.Add(this.cmbOrganization);
             this.pgPersonal.Controls.Add(this.cmbReligion);
             this.pgPersonal.Controls.Add(this.cmbPermanentCity);
             this.pgPersonal.Controls.Add(this.cmbPresentCity);
@@ -742,6 +747,16 @@ namespace HRMS
             this.label18.Text = "Country";
             this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // label49
+            // 
+            this.label49.AutoSize = true;
+            this.label49.Location = new System.Drawing.Point(385, 28);
+            this.label49.Name = "label49";
+            this.label49.Size = new System.Drawing.Size(75, 13);
+            this.label49.TabIndex = 3;
+            this.label49.Text = "Organization";
+            this.label49.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // label9
             // 
             this.label9.AutoSize = true;
@@ -962,6 +977,17 @@ namespace HRMS
             this.txtEmployeeName.TabIndex = 1;
             this.txtEmployeeName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtEmployeeName.ThemeName = "ControlDefault";
+            // 
+            // cmbOrganization
+            // 
+            this.cmbOrganization.DropDownAnimationEnabled = true;
+            this.cmbOrganization.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
+            this.cmbOrganization.Enabled = false;
+            this.cmbOrganization.Location = new System.Drawing.Point(469, 24);
+            this.cmbOrganization.Name = "cmbOrganization";
+            this.cmbOrganization.Size = new System.Drawing.Size(508, 20);
+            this.cmbOrganization.TabIndex = 13;
+            this.cmbOrganization.ThemeName = "ControlDefault";
             // 
             // cmbReligion
             // 
@@ -2474,6 +2500,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtEmergencyContactRelation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEmergencyContactName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEmployeeName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbOrganization)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbReligion)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPermanentCity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPresentCity)).EndInit();
@@ -2741,5 +2768,7 @@ namespace HRMS
         private System.Windows.Forms.ComboBox cmbMaritalStatus;
         private System.Windows.Forms.ComboBox cmbRelation;
         private System.Windows.Forms.ComboBox cmbCompany;
+        private System.Windows.Forms.Label label49;
+        private Telerik.WinControls.UI.RadDropDownList cmbOrganization;
     }
 }
