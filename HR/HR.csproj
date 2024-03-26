@@ -104,6 +104,7 @@
     <Compile Include="Classes\BLL\EmployeeContactInfo.cs" />
     <Compile Include="Classes\BLL\EmployeeDependants.cs" />
     <Compile Include="Classes\BLL\EmploymentHistoryDetail.cs" />
+    <Compile Include="Classes\BLL\LeavePolicy.cs" />
     <Compile Include="Classes\BLL\Leaves.cs" />
     <Compile Include="Classes\BLL\MasterGrade.cs" />
     <Compile Include="Classes\BLL\QualificationsDetail.cs" />
@@ -128,6 +129,7 @@
     <Compile Include="Classes\DLL\EmployeeDependentsDB.cs" />
     <Compile Include="Classes\DLL\EmploymentHistoryDetailDB.cs" />
     <Compile Include="Classes\DLL\HRMasterDataDB.cs" />
+    <Compile Include="Classes\DLL\LeavePolicyDB.cs" />
     <Compile Include="Classes\DLL\LeavesDB.cs" />
     <Compile Include="Classes\DLL\MasterGradeDB.cs" />
     <Compile Include="Classes\DLL\PositionApprovalCycleDB.cs" />

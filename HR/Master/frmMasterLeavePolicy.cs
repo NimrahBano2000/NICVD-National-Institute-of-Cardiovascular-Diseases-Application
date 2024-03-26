@@ -19,8 +19,8 @@ namespace HRMS
         public SecurityManagerDB objSecManagerDB = new SecurityManagerDB();
         public UserDB objUserDB = new UserDB();
         public static bool IsLoaded = false;
-        PositionRequirements position = new PositionRequirements();
-        PositionRequirementsDB positionDB = new PositionRequirementsDB();
+        private LeavePolicy policy = new LeavePolicy();
+        private LeavePolicyDB _policyDB = new LeavePolicyDB();
 
         public frmMasterLeavePolicy()
         { 
@@ -92,6 +92,13 @@ namespace HRMS
         public override void ClearControls()
         {
             bUpdateMode = false;
+            cmbEmpType.SelectedValue = 0;
+            cmbLeave.SelectedValue = 0;
+            cmbLeaveReset.SelectedValue = 0;
+            txtMaxDays.Text = "0";
+            txtMinDays.Text = "0";
+            txtNoAttendance.Text = "0";
+            txtTotalDays.Text = "0";
             ClearControl();
         }
 
@@ -108,8 +115,14 @@ namespace HRMS
         {
             try
             {
-                
-
+                policy = new LeavePolicy();
+                policy.EmployeeTypeID = (int)cmbEmpType.SelectedValue;
+                policy.LeaveTypeID = (int)cmbLeave.SelectedValue  ;
+                policy.ResetTypeId = (int)cmbLeaveReset.SelectedValue  ;
+                policy.MaxDays = Convert.ToInt32(txtMaxDays.Text);
+                policy.MinDays =  Convert.ToInt32(txtMinDays.Text) ;
+                policy.NoOfAttendanceMax =  Convert.ToInt32(txtNoAttendance.Text) ;
+                policy.TotalDays =  Convert.ToInt32(txtTotalDays.Text);
                 return true;
             }
             catch (Exception e)
@@ -172,8 +185,8 @@ namespace HRMS
             //Insert statement
             try
             {
-               // positionDB.InsertPositionRequirements(position,cmbQualification,cmbDiploma,cmbCertification);
-                Helper.SaveMessage("Position Requirement");
+                _policyDB.InsertLeavePolicy(policy);
+                Helper.SaveMessage("Leave Policy");
                 bUpdateMode = true;
             }
             catch (Exception e)
@@ -184,19 +197,20 @@ namespace HRMS
 
         }
 
-        private void Update()
+        private bool Update()
         {
             try
             {
                 //codeDB.UpdateMasterItemCode(code);
-                positionDB.UpdatePositionRequirements(position);
-                Helper.UpdateMessage("Position Requirement");
-
+                _policyDB.UpdateLeavePolicy(policy);
+                Helper.UpdateMessage("Leave Policy");
+                return true;
             }
 
             catch (Exception ex)
             {
                 Helper.ErrorMessage(ex);
+                return false;
             }
         }
 
@@ -205,7 +219,9 @@ namespace HRMS
 
         public override void BindCombos()
         {
-           Helper.TelerikFillCombo(1, cmbEmpType, 115, m_objUser.BranchID);
+            Helper.TelerikFillCombo(1, cmbEmpType, 115, m_objUser.BranchID);
+            Helper.TelerikFillCombo(1, cmbLeave, 146, m_objUser.BranchID);
+            Helper.TelerikFillCombo(1, cmbLeaveReset, 220, m_objUser.BranchID);
         }
 
         private void frmBinCard_Load(object sender, EventArgs e)
@@ -239,8 +255,24 @@ namespace HRMS
             }
         }
 
-      
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            frmRecordSearch objRecordSearch = new frmRecordSearch(134);
+            objRecordSearch.ShowDialog();
+            ClearControls();
 
-     
+            if (objRecordSearch.ReturnColumn != string.Empty)
+            {
+                policy = _policyDB.GetLeavePolicy(Convert.ToInt32(objRecordSearch.ReturnColumn));
+
+                cmbEmpType.SelectedValue = policy.EmployeeTypeID;
+                cmbLeave.SelectedValue = policy.LeaveTypeID;
+                cmbLeaveReset.SelectedValue = policy.ResetTypeId;
+                txtMaxDays.Text = policy.MaxDays.ToString();
+                txtMinDays.Text = policy.MinDays.ToString();
+                txtNoAttendance.Text = policy.NoOfAttendanceMax.ToString();
+                txtTotalDays.Text = policy.TotalDays.ToString();
+            }
+        }
     }
 }

@@ -33,28 +33,31 @@ namespace HRMS
             this.pnlUCToolBar = new System.Windows.Forms.Panel();
             this.label30 = new System.Windows.Forms.Label();
             this.cmbEmpType = new Telerik.WinControls.UI.RadDropDownList();
-            this.radDropDownList1 = new Telerik.WinControls.UI.RadDropDownList();
+            this.cmbLeave = new Telerik.WinControls.UI.RadDropDownList();
             this.label1 = new System.Windows.Forms.Label();
-            this.radMaskedEditBox2 = new Telerik.WinControls.UI.RadMaskedEditBox();
+            this.txtMaxDays = new Telerik.WinControls.UI.RadMaskedEditBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.radMaskedEditBox3 = new Telerik.WinControls.UI.RadMaskedEditBox();
+            this.txtMinDays = new Telerik.WinControls.UI.RadMaskedEditBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.radMaskedEditBox1 = new Telerik.WinControls.UI.RadMaskedEditBox();
-            this.radMaskedEditBox4 = new Telerik.WinControls.UI.RadMaskedEditBox();
+            this.txtNoAttendance = new Telerik.WinControls.UI.RadMaskedEditBox();
+            this.txtTotalDays = new Telerik.WinControls.UI.RadMaskedEditBox();
             this.radLabel8 = new Telerik.WinControls.UI.RadLabel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.radMaskedEditBox5 = new Telerik.WinControls.UI.RadMaskedEditBox();
+            this.cmbLeaveReset = new Telerik.WinControls.UI.RadDropDownList();
+            this.label6 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.cmbEmpType)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radDropDownList1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbLeave)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMaxDays)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMinDays)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtNoAttendance)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalDays)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbLeaveReset)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
             // 
@@ -69,7 +72,7 @@ namespace HRMS
             // 
             this.label30.AutoSize = true;
             this.label30.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.label30.Location = new System.Drawing.Point(20, 92);
+            this.label30.Location = new System.Drawing.Point(20, 90);
             this.label30.Name = "label30";
             this.label30.Size = new System.Drawing.Size(82, 13);
             this.label30.TabIndex = 226;
@@ -80,49 +83,49 @@ namespace HRMS
             this.cmbEmpType.DropDownAnimationEnabled = true;
             this.cmbEmpType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
             this.cmbEmpType.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.cmbEmpType.Location = new System.Drawing.Point(108, 88);
+            this.cmbEmpType.Location = new System.Drawing.Point(108, 86);
             this.cmbEmpType.Name = "cmbEmpType";
             this.cmbEmpType.Size = new System.Drawing.Size(148, 20);
             this.cmbEmpType.TabIndex = 0;
             this.cmbEmpType.ThemeName = "ControlDefault";
             // 
-            // radDropDownList1
+            // cmbLeave
             // 
-            this.radDropDownList1.DropDownAnimationEnabled = true;
-            this.radDropDownList1.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.radDropDownList1.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.radDropDownList1.Location = new System.Drawing.Point(108, 128);
-            this.radDropDownList1.Name = "radDropDownList1";
-            this.radDropDownList1.Size = new System.Drawing.Size(148, 20);
-            this.radDropDownList1.TabIndex = 1;
-            this.radDropDownList1.ThemeName = "ControlDefault";
+            this.cmbLeave.DropDownAnimationEnabled = true;
+            this.cmbLeave.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
+            this.cmbLeave.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            this.cmbLeave.Location = new System.Drawing.Point(108, 126);
+            this.cmbLeave.Name = "cmbLeave";
+            this.cmbLeave.Size = new System.Drawing.Size(148, 20);
+            this.cmbLeave.TabIndex = 1;
+            this.cmbLeave.ThemeName = "ControlDefault";
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.label1.Location = new System.Drawing.Point(41, 132);
+            this.label1.Location = new System.Drawing.Point(41, 130);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(61, 13);
             this.label1.TabIndex = 226;
             this.label1.Text = "Leave Type\r\n";
             // 
-            // radMaskedEditBox2
+            // txtMaxDays
             // 
-            this.radMaskedEditBox2.Location = new System.Drawing.Point(382, 86);
-            this.radMaskedEditBox2.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
-            this.radMaskedEditBox2.Name = "radMaskedEditBox2";
-            this.radMaskedEditBox2.Size = new System.Drawing.Size(75, 24);
-            this.radMaskedEditBox2.TabIndex = 2;
-            this.radMaskedEditBox2.TabStop = false;
-            this.radMaskedEditBox2.Text = "0";
-            this.radMaskedEditBox2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtMaxDays.Location = new System.Drawing.Point(382, 86);
+            this.txtMaxDays.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
+            this.txtMaxDays.Name = "txtMaxDays";
+            this.txtMaxDays.Size = new System.Drawing.Size(75, 24);
+            this.txtMaxDays.TabIndex = 2;
+            this.txtMaxDays.TabStop = false;
+            this.txtMaxDays.Text = "0";
+            this.txtMaxDays.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.label2.Location = new System.Drawing.Point(293, 92);
+            this.label2.Location = new System.Drawing.Point(293, 90);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(83, 13);
             this.label2.TabIndex = 226;
@@ -132,28 +135,28 @@ namespace HRMS
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.label3.Location = new System.Drawing.Point(294, 132);
+            this.label3.Location = new System.Drawing.Point(294, 130);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(82, 13);
             this.label3.TabIndex = 226;
             this.label3.Text = "Minimum Days";
             // 
-            // radMaskedEditBox3
+            // txtMinDays
             // 
-            this.radMaskedEditBox3.Location = new System.Drawing.Point(382, 126);
-            this.radMaskedEditBox3.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
-            this.radMaskedEditBox3.Name = "radMaskedEditBox3";
-            this.radMaskedEditBox3.Size = new System.Drawing.Size(75, 24);
-            this.radMaskedEditBox3.TabIndex = 3;
-            this.radMaskedEditBox3.TabStop = false;
-            this.radMaskedEditBox3.Text = "0";
-            this.radMaskedEditBox3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtMinDays.Location = new System.Drawing.Point(382, 126);
+            this.txtMinDays.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
+            this.txtMinDays.Name = "txtMinDays";
+            this.txtMinDays.Size = new System.Drawing.Size(75, 24);
+            this.txtMinDays.TabIndex = 3;
+            this.txtMinDays.TabStop = false;
+            this.txtMinDays.Text = "0";
+            this.txtMinDays.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.label4.Location = new System.Drawing.Point(495, 92);
+            this.label4.Location = new System.Drawing.Point(495, 90);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(98, 13);
             this.label4.TabIndex = 226;
@@ -163,33 +166,33 @@ namespace HRMS
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.label5.Location = new System.Drawing.Point(534, 132);
+            this.label5.Location = new System.Drawing.Point(534, 130);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(59, 13);
             this.label5.TabIndex = 226;
             this.label5.Text = "Total Days";
             // 
-            // radMaskedEditBox1
+            // txtNoAttendance
             // 
-            this.radMaskedEditBox1.Location = new System.Drawing.Point(599, 86);
-            this.radMaskedEditBox1.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
-            this.radMaskedEditBox1.Name = "radMaskedEditBox1";
-            this.radMaskedEditBox1.Size = new System.Drawing.Size(75, 24);
-            this.radMaskedEditBox1.TabIndex = 4;
-            this.radMaskedEditBox1.TabStop = false;
-            this.radMaskedEditBox1.Text = "0";
-            this.radMaskedEditBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtNoAttendance.Location = new System.Drawing.Point(599, 86);
+            this.txtNoAttendance.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
+            this.txtNoAttendance.Name = "txtNoAttendance";
+            this.txtNoAttendance.Size = new System.Drawing.Size(75, 24);
+            this.txtNoAttendance.TabIndex = 4;
+            this.txtNoAttendance.TabStop = false;
+            this.txtNoAttendance.Text = "0";
+            this.txtNoAttendance.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // radMaskedEditBox4
+            // txtTotalDays
             // 
-            this.radMaskedEditBox4.Location = new System.Drawing.Point(599, 126);
-            this.radMaskedEditBox4.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
-            this.radMaskedEditBox4.Name = "radMaskedEditBox4";
-            this.radMaskedEditBox4.Size = new System.Drawing.Size(75, 24);
-            this.radMaskedEditBox4.TabIndex = 5;
-            this.radMaskedEditBox4.TabStop = false;
-            this.radMaskedEditBox4.Text = "0";
-            this.radMaskedEditBox4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtTotalDays.Location = new System.Drawing.Point(599, 126);
+            this.txtTotalDays.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
+            this.txtTotalDays.Name = "txtTotalDays";
+            this.txtTotalDays.Size = new System.Drawing.Size(75, 24);
+            this.txtTotalDays.TabIndex = 5;
+            this.txtTotalDays.TabStop = false;
+            this.txtTotalDays.Text = "0";
+            this.txtTotalDays.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // radLabel8
             // 
@@ -208,10 +211,11 @@ namespace HRMS
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 232;
             this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // radMaskedEditBox5
             // 
-            this.radMaskedEditBox5.Location = new System.Drawing.Point(603, 43);
+            this.radMaskedEditBox5.Location = new System.Drawing.Point(604, 45);
             this.radMaskedEditBox5.MaskType = Telerik.WinControls.UI.MaskType.Numeric;
             this.radMaskedEditBox5.Name = "radMaskedEditBox5";
             this.radMaskedEditBox5.Size = new System.Drawing.Size(42, 24);
@@ -220,26 +224,49 @@ namespace HRMS
             this.radMaskedEditBox5.Text = "0";
             this.radMaskedEditBox5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
+            // cmbLeaveReset
+            // 
+            this.cmbLeaveReset.DropDownAnimationEnabled = true;
+            this.cmbLeaveReset.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
+            this.cmbLeaveReset.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            this.cmbLeaveReset.Location = new System.Drawing.Point(108, 166);
+            this.cmbLeaveReset.Name = "cmbLeaveReset";
+            this.cmbLeaveReset.Size = new System.Drawing.Size(148, 20);
+            this.cmbLeaveReset.TabIndex = 1;
+            this.cmbLeaveReset.ThemeName = "ControlDefault";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            this.label6.Location = new System.Drawing.Point(12, 170);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(90, 13);
+            this.label6.TabIndex = 226;
+            this.label6.Text = "Leave Resets On";
+            // 
             // frmMasterLeavePolicy
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
-            this.ClientSize = new System.Drawing.Size(692, 187);
+            this.ClientSize = new System.Drawing.Size(692, 212);
             this.Controls.Add(this.radLabel8);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.radMaskedEditBox4);
-            this.Controls.Add(this.radMaskedEditBox3);
+            this.Controls.Add(this.txtTotalDays);
+            this.Controls.Add(this.txtMinDays);
             this.Controls.Add(this.radMaskedEditBox5);
-            this.Controls.Add(this.radMaskedEditBox1);
-            this.Controls.Add(this.radMaskedEditBox2);
+            this.Controls.Add(this.txtNoAttendance);
+            this.Controls.Add(this.txtMaxDays);
             this.Controls.Add(this.label5);
+            this.Controls.Add(this.label6);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label30);
-            this.Controls.Add(this.radDropDownList1);
+            this.Controls.Add(this.cmbLeaveReset);
+            this.Controls.Add(this.cmbLeave);
             this.Controls.Add(this.cmbEmpType);
             this.Controls.Add(this.pnlUCToolBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
@@ -255,14 +282,15 @@ namespace HRMS
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmBinCard_FormClosed);
             this.Load += new System.EventHandler(this.frmBinCard_Load);
             ((System.ComponentModel.ISupportInitialize)(this.cmbEmpType)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radDropDownList1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbLeave)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMaxDays)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMinDays)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtNoAttendance)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalDays)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radMaskedEditBox5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbLeaveReset)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -273,18 +301,20 @@ namespace HRMS
         private System.Windows.Forms.Panel pnlUCToolBar;
         private System.Windows.Forms.Label label30;
         private Telerik.WinControls.UI.RadDropDownList cmbEmpType;
-        private Telerik.WinControls.UI.RadDropDownList radDropDownList1;
+        private Telerik.WinControls.UI.RadDropDownList cmbLeave;
         private System.Windows.Forms.Label label1;
-        private Telerik.WinControls.UI.RadMaskedEditBox radMaskedEditBox2;
+        private Telerik.WinControls.UI.RadMaskedEditBox txtMaxDays;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
-        private Telerik.WinControls.UI.RadMaskedEditBox radMaskedEditBox3;
+        private Telerik.WinControls.UI.RadMaskedEditBox txtMinDays;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
-        private Telerik.WinControls.UI.RadMaskedEditBox radMaskedEditBox1;
-        private Telerik.WinControls.UI.RadMaskedEditBox radMaskedEditBox4;
+        private Telerik.WinControls.UI.RadMaskedEditBox txtNoAttendance;
+        private Telerik.WinControls.UI.RadMaskedEditBox txtTotalDays;
         private Telerik.WinControls.UI.RadLabel radLabel8;
         private System.Windows.Forms.PictureBox pictureBox1;
         private Telerik.WinControls.UI.RadMaskedEditBox radMaskedEditBox5;
+        private Telerik.WinControls.UI.RadDropDownList cmbLeaveReset;
+        private System.Windows.Forms.Label label6;
     }
 }

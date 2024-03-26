@@ -32,13 +32,7 @@ namespace HRMS.Transactions
         Dictionary<string, object>LeaveMasterData = new Dictionary<string, object>();
         private int maternityLeaveCount,employeeNumber;
         private DateTime serverDate = Helper.ServerTime();
-        private int permanentLeavesCasual;
-        private int contractLeavesCasual;
-        private int computedLeavesCasual;
-        private bool PG_calcLeavefrmJoining;
-        private bool HR_calcLeavefrmJoining;
-        private bool isLeaveExceed;
-        private int leaveBalance;
+    
 
 
 
@@ -537,9 +531,9 @@ namespace HRMS.Transactions
                 LeaveMasterData = dt.AsEnumerable()
                     .ToDictionary(row => row.Field<string>("Property"), row => row["Value"]);
                 
-                HR_calcLeavefrmJoining = Convert.ToBoolean(LeaveMasterData["PG_CalcLeaveFrmJoinDate"]);
-                permanentLeavesCasual = Convert.ToInt32(LeaveMasterData["Permanent_TotalCasual"]);
-                contractLeavesCasual = Convert.ToInt32(LeaveMasterData["Contract_MaxLeaves"]);
+                //HR_calcLeavefrmJoining = Convert.ToBoolean(LeaveMasterData["PG_CalcLeaveFrmJoinDate"]);
+                //permanentLeavesCasual = Convert.ToInt32(LeaveMasterData["Permanent_TotalCasual"]);
+                //contractLeavesCasual = Convert.ToInt32(LeaveMasterData["Contract_MaxLeaves"]);
             }
             catch (Exception exception)
             {
