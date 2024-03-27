@@ -30,26 +30,15 @@ namespace HRMS
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLeaveRequest));
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn11 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn12 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn13 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn14 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn15 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition3 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn1 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn2 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn3 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn4 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn5 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             this.pnlUCToolBar = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.cbLeaveType = new Telerik.WinControls.UI.RadDropDownList();
-            this.dtLeaveTo = new Telerik.WinControls.UI.RadDateTimePicker();
-            this.cbYear = new Telerik.WinControls.UI.RadDropDownList();
-            this.dtLeaveFrom = new Telerik.WinControls.UI.RadDateTimePicker();
-            this.txtEmpID = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.lblLeaveDays = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
+            this.lblLastLeave = new System.Windows.Forms.Label();
             this.pnlSpouseDeath = new Telerik.WinControls.UI.RadPanel();
             this.rbKhula = new Telerik.WinControls.UI.RadRadioButton();
             this.rbDeathSpouce = new Telerik.WinControls.UI.RadRadioButton();
@@ -57,8 +46,19 @@ namespace HRMS
             this.picInformation = new System.Windows.Forms.PictureBox();
             this.rbPost = new Telerik.WinControls.UI.RadRadioButton();
             this.rbPre = new Telerik.WinControls.UI.RadRadioButton();
+            this.cbLeaveType = new Telerik.WinControls.UI.RadDropDownList();
+            this.dtLeaveTo = new Telerik.WinControls.UI.RadDateTimePicker();
+            this.lblLeaveDays = new System.Windows.Forms.Label();
             this.lblEmpName = new System.Windows.Forms.Label();
-            this.lblLastLeave = new System.Windows.Forms.Label();
+            this.cbYear = new Telerik.WinControls.UI.RadDropDownList();
+            this.dtLeaveFrom = new Telerik.WinControls.UI.RadDateTimePicker();
+            this.txtEmpID = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
             this.dgvLeaves = new Telerik.WinControls.UI.RadGridView();
             this.label18 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
@@ -76,10 +76,6 @@ namespace HRMS
             this.lblPLTaken = new System.Windows.Forms.Label();
             this.lblPLBalance = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cbLeaveType)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveTo)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cbYear)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveFrom)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pnlSpouseDeath)).BeginInit();
             this.pnlSpouseDeath.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.rbKhula)).BeginInit();
@@ -89,6 +85,10 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.picInformation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rbPost)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rbPre)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbLeaveType)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveTo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbYear)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveFrom)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeaves)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeaves.MasterTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator1)).BeginInit();
@@ -127,6 +127,99 @@ namespace HRMS
             this.panel2.Size = new System.Drawing.Size(541, 268);
             this.panel2.TabIndex = 225;
             // 
+            // lblLastLeave
+            // 
+            this.lblLastLeave.AutoSize = true;
+            this.lblLastLeave.BackColor = System.Drawing.Color.Snow;
+            this.lblLastLeave.Font = new System.Drawing.Font("Microsoft PhagsPa", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLastLeave.ForeColor = System.Drawing.Color.Black;
+            this.lblLastLeave.Location = new System.Drawing.Point(22, 236);
+            this.lblLastLeave.Name = "lblLastLeave";
+            this.lblLastLeave.Size = new System.Drawing.Size(84, 15);
+            this.lblLastLeave.TabIndex = 226;
+            this.lblLastLeave.Text = "INFOLastLeave";
+            this.lblLastLeave.Visible = false;
+            // 
+            // pnlSpouseDeath
+            // 
+            this.pnlSpouseDeath.BackColor = System.Drawing.Color.LightBlue;
+            this.pnlSpouseDeath.Controls.Add(this.rbKhula);
+            this.pnlSpouseDeath.Controls.Add(this.rbDeathSpouce);
+            this.pnlSpouseDeath.Location = new System.Drawing.Point(25, 177);
+            this.pnlSpouseDeath.Name = "pnlSpouseDeath";
+            this.pnlSpouseDeath.Size = new System.Drawing.Size(236, 41);
+            this.pnlSpouseDeath.TabIndex = 21;
+            this.pnlSpouseDeath.TabStop = false;
+            this.pnlSpouseDeath.ThemeName = "ControlDefault";
+            this.pnlSpouseDeath.Visible = false;
+            // 
+            // rbKhula
+            // 
+            this.rbKhula.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.rbKhula.Location = new System.Drawing.Point(125, 12);
+            this.rbKhula.Name = "rbKhula";
+            this.rbKhula.Size = new System.Drawing.Size(102, 18);
+            this.rbKhula.TabIndex = 16;
+            this.rbKhula.Text = "Divorce / Khulla";
+            this.rbKhula.ThemeName = "ControlDefault";
+            // 
+            // rbDeathSpouce
+            // 
+            this.rbDeathSpouce.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.rbDeathSpouce.Location = new System.Drawing.Point(13, 12);
+            this.rbDeathSpouce.Name = "rbDeathSpouce";
+            this.rbDeathSpouce.Size = new System.Drawing.Size(106, 18);
+            this.rbDeathSpouce.TabIndex = 16;
+            this.rbDeathSpouce.Text = "Death of Spouce";
+            this.rbDeathSpouce.ThemeName = "ControlDefault";
+            // 
+            // pnlMaternity
+            // 
+            this.pnlMaternity.BackColor = System.Drawing.Color.LightBlue;
+            this.pnlMaternity.Controls.Add(this.picInformation);
+            this.pnlMaternity.Controls.Add(this.rbPost);
+            this.pnlMaternity.Controls.Add(this.rbPre);
+            this.pnlMaternity.Location = new System.Drawing.Point(406, 177);
+            this.pnlMaternity.Name = "pnlMaternity";
+            this.pnlMaternity.Size = new System.Drawing.Size(236, 41);
+            this.pnlMaternity.TabIndex = 22;
+            this.pnlMaternity.TabStop = false;
+            this.pnlMaternity.ThemeName = "ControlDefault";
+            this.pnlMaternity.Visible = false;
+            // 
+            // picInformation
+            // 
+            this.picInformation.BackColor = System.Drawing.Color.Transparent;
+            this.picInformation.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.picInformation.Image = ((System.Drawing.Image)(resources.GetObject("picInformation.Image")));
+            this.picInformation.Location = new System.Drawing.Point(3, 0);
+            this.picInformation.Name = "picInformation";
+            this.picInformation.Size = new System.Drawing.Size(49, 41);
+            this.picInformation.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picInformation.TabIndex = 10;
+            this.picInformation.TabStop = false;
+            this.picInformation.Visible = false;
+            // 
+            // rbPost
+            // 
+            this.rbPost.Font = new System.Drawing.Font("Segoe UI", 10.25F);
+            this.rbPost.Location = new System.Drawing.Point(145, 10);
+            this.rbPost.Name = "rbPost";
+            this.rbPost.Size = new System.Drawing.Size(82, 22);
+            this.rbPost.TabIndex = 16;
+            this.rbPost.Text = "Postnatal ";
+            this.rbPost.ThemeName = "ControlDefault";
+            // 
+            // rbPre
+            // 
+            this.rbPre.Font = new System.Drawing.Font("Segoe UI", 10.25F);
+            this.rbPre.Location = new System.Drawing.Point(58, 10);
+            this.rbPre.Name = "rbPre";
+            this.rbPre.Size = new System.Drawing.Size(72, 22);
+            this.rbPre.TabIndex = 16;
+            this.rbPre.Text = "Prenatal";
+            this.rbPre.ThemeName = "ControlDefault";
+            // 
             // cbLeaveType
             // 
             this.cbLeaveType.DropDownAnimationEnabled = true;
@@ -150,6 +243,34 @@ namespace HRMS
             this.dtLeaveTo.ThemeName = "ControlDefault";
             this.dtLeaveTo.Value = new System.DateTime(2023, 3, 31, 9, 23, 4, 876);
             this.dtLeaveTo.ValueChanged += new System.EventHandler(this.dtLeaveTo_ValueChanged);
+            // 
+            // lblLeaveDays
+            // 
+            this.lblLeaveDays.AccessibleDescription = "Dr";
+            this.lblLeaveDays.AutoSize = true;
+            this.lblLeaveDays.BackColor = System.Drawing.Color.ForestGreen;
+            this.lblLeaveDays.Font = new System.Drawing.Font("Trebuchet MS", 10F, System.Drawing.FontStyle.Bold);
+            this.lblLeaveDays.ForeColor = System.Drawing.Color.Honeydew;
+            this.lblLeaveDays.Location = new System.Drawing.Point(279, 189);
+            this.lblLeaveDays.Name = "lblLeaveDays";
+            this.lblLeaveDays.Size = new System.Drawing.Size(79, 18);
+            this.lblLeaveDays.TabIndex = 0;
+            this.lblLeaveDays.Text = "Leave Days";
+            this.lblLeaveDays.Visible = false;
+            // 
+            // lblEmpName
+            // 
+            this.lblEmpName.AccessibleDescription = "Dr";
+            this.lblEmpName.AutoSize = true;
+            this.lblEmpName.BackColor = System.Drawing.Color.Teal;
+            this.lblEmpName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblEmpName.Font = new System.Drawing.Font("Trebuchet MS", 10F, System.Drawing.FontStyle.Bold);
+            this.lblEmpName.ForeColor = System.Drawing.Color.Honeydew;
+            this.lblEmpName.Location = new System.Drawing.Point(220, 55);
+            this.lblEmpName.Name = "lblEmpName";
+            this.lblEmpName.Size = new System.Drawing.Size(81, 20);
+            this.lblEmpName.TabIndex = 0;
+            this.lblEmpName.Text = "Leave Days";
             // 
             // cbYear
             // 
@@ -231,20 +352,6 @@ namespace HRMS
             this.label4.TabIndex = 0;
             this.label4.Text = "Leave Type :";
             // 
-            // lblLeaveDays
-            // 
-            this.lblLeaveDays.AccessibleDescription = "Dr";
-            this.lblLeaveDays.AutoSize = true;
-            this.lblLeaveDays.BackColor = System.Drawing.Color.ForestGreen;
-            this.lblLeaveDays.Font = new System.Drawing.Font("Trebuchet MS", 10F, System.Drawing.FontStyle.Bold);
-            this.lblLeaveDays.ForeColor = System.Drawing.Color.Honeydew;
-            this.lblLeaveDays.Location = new System.Drawing.Point(279, 189);
-            this.lblLeaveDays.Name = "lblLeaveDays";
-            this.lblLeaveDays.Size = new System.Drawing.Size(79, 18);
-            this.lblLeaveDays.TabIndex = 0;
-            this.lblLeaveDays.Text = "Leave Days";
-            this.lblLeaveDays.Visible = false;
-            // 
             // label11
             // 
             this.label11.AccessibleDescription = "Dr";
@@ -268,111 +375,6 @@ namespace HRMS
             this.label10.TabIndex = 0;
             this.label10.Text = "From Date :";
             // 
-            // pnlSpouseDeath
-            // 
-            this.pnlSpouseDeath.BackColor = System.Drawing.Color.LightBlue;
-            this.pnlSpouseDeath.Controls.Add(this.rbKhula);
-            this.pnlSpouseDeath.Controls.Add(this.rbDeathSpouce);
-            this.pnlSpouseDeath.Location = new System.Drawing.Point(25, 177);
-            this.pnlSpouseDeath.Name = "pnlSpouseDeath";
-            this.pnlSpouseDeath.Size = new System.Drawing.Size(236, 41);
-            this.pnlSpouseDeath.TabIndex = 21;
-            this.pnlSpouseDeath.TabStop = false;
-            this.pnlSpouseDeath.Visible = false;
-            // 
-            // rbKhula
-            // 
-            this.rbKhula.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.rbKhula.Location = new System.Drawing.Point(125, 12);
-            this.rbKhula.Name = "rbKhula";
-            this.rbKhula.Size = new System.Drawing.Size(102, 18);
-            this.rbKhula.TabIndex = 16;
-            this.rbKhula.Text = "Divorce / Khulla";
-            this.rbKhula.ThemeName = "ControlDefault";
-            // 
-            // rbDeathSpouce
-            // 
-            this.rbDeathSpouce.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.rbDeathSpouce.Location = new System.Drawing.Point(13, 12);
-            this.rbDeathSpouce.Name = "rbDeathSpouce";
-            this.rbDeathSpouce.Size = new System.Drawing.Size(106, 18);
-            this.rbDeathSpouce.TabIndex = 16;
-            this.rbDeathSpouce.Text = "Death of Spouce";
-            this.rbDeathSpouce.ThemeName = "ControlDefault";
-            // 
-            // pnlMaternity
-            // 
-            this.pnlMaternity.BackColor = System.Drawing.Color.LightBlue;
-            this.pnlMaternity.Controls.Add(this.picInformation);
-            this.pnlMaternity.Controls.Add(this.rbPost);
-            this.pnlMaternity.Controls.Add(this.rbPre);
-            this.pnlMaternity.Location = new System.Drawing.Point(406, 177);
-            this.pnlMaternity.Name = "pnlMaternity";
-            this.pnlMaternity.Size = new System.Drawing.Size(236, 41);
-            this.pnlMaternity.TabIndex = 22;
-            this.pnlMaternity.TabStop = false;
-            this.pnlMaternity.Visible = false;
-            // 
-            // picInformation
-            // 
-            this.picInformation.BackColor = System.Drawing.Color.Transparent;
-            this.picInformation.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picInformation.Image = ((System.Drawing.Image)(resources.GetObject("picInformation.Image")));
-            this.picInformation.Location = new System.Drawing.Point(3, 0);
-            this.picInformation.Name = "picInformation";
-            this.picInformation.Size = new System.Drawing.Size(49, 41);
-            this.picInformation.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picInformation.TabIndex = 10;
-            this.picInformation.TabStop = false;
-            this.picInformation.Visible = false;
-            // 
-            // rbPost
-            // 
-            this.rbPost.Font = new System.Drawing.Font("Segoe UI", 10.25F);
-            this.rbPost.Location = new System.Drawing.Point(145, 10);
-            this.rbPost.Name = "rbPost";
-            this.rbPost.Size = new System.Drawing.Size(82, 22);
-            this.rbPost.TabIndex = 16;
-            this.rbPost.Text = "Postnatal ";
-            this.rbPost.ThemeName = "ControlDefault";
-            // 
-            // rbPre
-            // 
-            this.rbPre.Font = new System.Drawing.Font("Segoe UI", 10.25F);
-            this.rbPre.Location = new System.Drawing.Point(58, 10);
-            this.rbPre.Name = "rbPre";
-            this.rbPre.Size = new System.Drawing.Size(72, 22);
-            this.rbPre.TabIndex = 16;
-            this.rbPre.Text = "Prenatal";
-            this.rbPre.ThemeName = "ControlDefault";
-            // 
-            // lblEmpName
-            // 
-            this.lblEmpName.AccessibleDescription = "Dr";
-            this.lblEmpName.AutoSize = true;
-            this.lblEmpName.BackColor = System.Drawing.Color.Teal;
-            this.lblEmpName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lblEmpName.Font = new System.Drawing.Font("Trebuchet MS", 10F, System.Drawing.FontStyle.Bold);
-            this.lblEmpName.ForeColor = System.Drawing.Color.Honeydew;
-            this.lblEmpName.Location = new System.Drawing.Point(220, 55);
-            this.lblEmpName.Name = "lblEmpName";
-            this.lblEmpName.Size = new System.Drawing.Size(81, 20);
-            this.lblEmpName.TabIndex = 0;
-            this.lblEmpName.Text = "Leave Days";
-            // 
-            // lblLastLeave
-            // 
-            this.lblLastLeave.AutoSize = true;
-            this.lblLastLeave.BackColor = System.Drawing.Color.Snow;
-            this.lblLastLeave.Font = new System.Drawing.Font("Microsoft PhagsPa", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLastLeave.ForeColor = System.Drawing.Color.Black;
-            this.lblLastLeave.Location = new System.Drawing.Point(22, 236);
-            this.lblLastLeave.Name = "lblLastLeave";
-            this.lblLastLeave.Size = new System.Drawing.Size(84, 15);
-            this.lblLastLeave.TabIndex = 226;
-            this.lblLastLeave.Text = "INFOLastLeave";
-            this.lblLastLeave.Visible = false;
-            // 
             // dgvLeaves
             // 
             this.dgvLeaves.Location = new System.Drawing.Point(555, 36);
@@ -382,41 +384,42 @@ namespace HRMS
             this.dgvLeaves.MasterTemplate.AllowAddNewRow = false;
             this.dgvLeaves.MasterTemplate.AllowColumnReorder = false;
             this.dgvLeaves.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill;
-            gridViewTextBoxColumn11.FieldName = "LeaveType";
-            gridViewTextBoxColumn11.HeaderText = "Leave Type";
-            gridViewTextBoxColumn11.Name = "LeaveType";
-            gridViewTextBoxColumn11.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn11.Width = 95;
-            gridViewTextBoxColumn12.FieldName = "Startdate";
-            gridViewTextBoxColumn12.HeaderText = "Start Date";
-            gridViewTextBoxColumn12.Name = "Startdate";
-            gridViewTextBoxColumn12.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn12.Width = 95;
-            gridViewTextBoxColumn13.FieldName = "Enddate";
-            gridViewTextBoxColumn13.HeaderText = "End Date";
-            gridViewTextBoxColumn13.Name = "Enddate";
-            gridViewTextBoxColumn13.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn13.Width = 95;
-            gridViewTextBoxColumn14.FieldName = "TotalDays";
-            gridViewTextBoxColumn14.HeaderText = "Total Days";
-            gridViewTextBoxColumn14.Name = "TotalDays";
-            gridViewTextBoxColumn14.Width = 76;
-            gridViewTextBoxColumn15.FieldName = "Remarks";
-            gridViewTextBoxColumn15.HeaderText = "Remarks";
-            gridViewTextBoxColumn15.Name = "Remarks";
-            gridViewTextBoxColumn15.Width = 144;
+            gridViewTextBoxColumn1.FieldName = "LeaveType";
+            gridViewTextBoxColumn1.HeaderText = "Leave Type";
+            gridViewTextBoxColumn1.Name = "LeaveType";
+            gridViewTextBoxColumn1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn1.Width = 95;
+            gridViewTextBoxColumn2.FieldName = "Startdate";
+            gridViewTextBoxColumn2.HeaderText = "Start Date";
+            gridViewTextBoxColumn2.Name = "Startdate";
+            gridViewTextBoxColumn2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn2.Width = 95;
+            gridViewTextBoxColumn3.FieldName = "Enddate";
+            gridViewTextBoxColumn3.HeaderText = "End Date";
+            gridViewTextBoxColumn3.Name = "Enddate";
+            gridViewTextBoxColumn3.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn3.Width = 95;
+            gridViewTextBoxColumn4.FieldName = "TotalDays";
+            gridViewTextBoxColumn4.HeaderText = "Total Days";
+            gridViewTextBoxColumn4.Name = "TotalDays";
+            gridViewTextBoxColumn4.Width = 76;
+            gridViewTextBoxColumn5.FieldName = "Remarks";
+            gridViewTextBoxColumn5.HeaderText = "Remarks";
+            gridViewTextBoxColumn5.Name = "Remarks";
+            gridViewTextBoxColumn5.Width = 144;
             this.dgvLeaves.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewTextBoxColumn11,
-            gridViewTextBoxColumn12,
-            gridViewTextBoxColumn13,
-            gridViewTextBoxColumn14,
-            gridViewTextBoxColumn15});
+            gridViewTextBoxColumn1,
+            gridViewTextBoxColumn2,
+            gridViewTextBoxColumn3,
+            gridViewTextBoxColumn4,
+            gridViewTextBoxColumn5});
             this.dgvLeaves.MasterTemplate.EnableGrouping = false;
-            this.dgvLeaves.MasterTemplate.ViewDefinition = tableViewDefinition3;
+            this.dgvLeaves.MasterTemplate.ViewDefinition = tableViewDefinition1;
             this.dgvLeaves.Name = "dgvLeaves";
             this.dgvLeaves.ReadOnly = true;
             this.dgvLeaves.Size = new System.Drawing.Size(522, 459);
             this.dgvLeaves.TabIndex = 226;
+            this.dgvLeaves.ThemeName = "ControlDefault";
             // 
             // label18
             // 
@@ -457,6 +460,7 @@ namespace HRMS
             this.radSeparator1.Name = "radSeparator1";
             this.radSeparator1.Size = new System.Drawing.Size(543, 10);
             this.radSeparator1.TabIndex = 241;
+            this.radSeparator1.ThemeName = "ControlDefault";
             // 
             // label14
             // 
@@ -628,10 +632,6 @@ namespace HRMS
             this.Load += new System.EventHandler(this.frmBinCard_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cbLeaveType)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveTo)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cbYear)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveFrom)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pnlSpouseDeath)).EndInit();
             this.pnlSpouseDeath.ResumeLayout(false);
             this.pnlSpouseDeath.PerformLayout();
@@ -643,6 +643,10 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.picInformation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rbPost)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rbPre)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbLeaveType)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveTo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbYear)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtLeaveFrom)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeaves.MasterTemplate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeaves)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator1)).EndInit();

@@ -26,7 +26,7 @@ namespace HRMS
 			/*Input Parameters*/
 			dbCom.Parameters.Add("@p_nEmployeeTypeID",objLeavePolicy.EmployeeTypeID);
 			dbCom.Parameters.Add("@PolicyName",objLeavePolicy.PolicyName);
-			dbCom.Parameters.Add("@PolicyName",objLeavePolicy.BackYearAllowed);
+			dbCom.Parameters.Add("@BackYearAllowed",objLeavePolicy.BackYearAllowed);		
 			dbCom.Parameters.Add("@p_nLeaveTypeID",objLeavePolicy.LeaveTypeID);
 
 			dbCom.Parameters.Add("@p_byMaxDays",objLeavePolicy.MaxDays);
@@ -82,7 +82,7 @@ namespace HRMS
 
 				SqlParameter pMaxDays=new SqlParameter();
 				pMaxDays.ParameterName="@p_byMaxDays";
-				pMaxDays.SqlDbType = SqlDbType.TinyInt;
+				pMaxDays.SqlDbType = SqlDbType.Int;
 				pMaxDays.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pMaxDays);
 
@@ -157,7 +157,7 @@ namespace HRMS
 				objLeavePolicy.PolicyName = pPolicyName.Value.ToString();
 				objLeavePolicy.BackYearAllowed = Int32.Parse(pBackYearAllowed.Value.ToString());
 				objLeavePolicy.LeaveTypeID = Int32.Parse(pLeaveTypeID.Value.ToString());
-				objLeavePolicy.MaxDays = Byte.Parse(pMaxDays.Value.ToString());
+				objLeavePolicy.MaxDays = Int32.Parse(pMaxDays.Value.ToString());
 				objLeavePolicy.NoOfAttendanceMax = Byte.Parse(pNoOfAttendanceMax.Value.ToString());
 				objLeavePolicy.IsActive = Boolean.Parse(pIsActive.Value.ToString());
 				objLeavePolicy.MinDays = Byte.Parse(pMinDays.Value.ToString());
@@ -265,7 +265,7 @@ namespace HRMS
 			dbCom.Parameters.Add("@p_nLeaveTypeID",objLeavePolicy.LeaveTypeID);
 			dbCom.Parameters.Add("@p_byMaxDays",objLeavePolicy.MaxDays);
 			dbCom.Parameters.Add("@p_byNoOfAttendanceMax",objLeavePolicy.NoOfAttendanceMax);
-			dbCom.Parameters.Add("@p_bIsActive",objLeavePolicy.IsActive);
+			//dbCom.Parameters.Add("@p_bIsActive",objLeavePolicy.IsActive);
 			dbCom.Parameters.Add("@p_byMinDays",objLeavePolicy.MinDays);
 			dbCom.Parameters.Add("@p_byTotalDays",objLeavePolicy.TotalDays);
 			dbCom.Parameters.Add("@p_nResetTypeId",objLeavePolicy.ResetTypeId);

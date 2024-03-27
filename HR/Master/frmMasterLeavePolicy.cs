@@ -99,6 +99,9 @@ namespace HRMS
             txtMinDays.Text = "0";
             txtNoAttendance.Text = "0";
             txtTotalDays.Text = "0";
+            txtPolicyName.Text = "";
+            txtPolicyID.Text = "0";
+            txtBackYear.Text = "1";
             ClearControl();
         }
 
@@ -116,11 +119,14 @@ namespace HRMS
             try
             {
                 policy = new LeavePolicy();
+                policy.ID = Convert.ToInt32(txtPolicyID.Text);
                 policy.EmployeeTypeID = (int)cmbEmpType.SelectedValue;
-                policy.LeaveTypeID = (int)cmbLeave.SelectedValue  ;
-                policy.ResetTypeId = (int)cmbLeaveReset.SelectedValue  ;
+                policy.LeaveTypeID = (int)cmbLeave.SelectedValue;
+                policy.ResetTypeId = (int)cmbLeaveReset.SelectedValue;
+                policy.BackYearAllowed = Convert.ToInt32(txtBackYear.Text);
                 policy.MaxDays = Convert.ToInt32(txtMaxDays.Text);
                 policy.MinDays =  Convert.ToInt32(txtMinDays.Text) ;
+                policy.PolicyName = txtPolicyName.Text;
                 policy.NoOfAttendanceMax =  Convert.ToInt32(txtNoAttendance.Text) ;
                 policy.TotalDays =  Convert.ToInt32(txtTotalDays.Text);
                 return true;
@@ -219,14 +225,15 @@ namespace HRMS
 
         public override void BindCombos()
         {
-            Helper.TelerikFillCombo(1, cmbEmpType, 115, m_objUser.BranchID);
-            Helper.TelerikFillCombo(1, cmbLeave, 146, m_objUser.BranchID);
-            Helper.TelerikFillCombo(1, cmbLeaveReset, 220, m_objUser.BranchID);
+            Helper.TelerikFillCombo(1, cmbEmpType, 115, m_objUser.BranchID,null,1);
+            Helper.TelerikFillCombo(1, cmbLeave, 146, m_objUser.BranchID,null,1);
+            Helper.TelerikFillCombo(1, cmbLeaveReset, 220, m_objUser.BranchID,null,1);
         }
 
         private void frmBinCard_Load(object sender, EventArgs e)
         {
             IsLoaded = true;
+            txtBackYear.Text = "1";
             BindCombos();
 
             //if (m_objUser.CostCenterID == 33)
@@ -263,11 +270,14 @@ namespace HRMS
 
             if (objRecordSearch.ReturnColumn != string.Empty)
             {
+                bUpdateMode = true;
                 policy = _policyDB.GetLeavePolicy(Convert.ToInt32(objRecordSearch.ReturnColumn));
-
+                txtBackYear.Text = policy.BackYearAllowed.ToString();
+                txtPolicyID.Text = objRecordSearch.ReturnColumn;
                 cmbEmpType.SelectedValue = policy.EmployeeTypeID;
                 cmbLeave.SelectedValue = policy.LeaveTypeID;
                 cmbLeaveReset.SelectedValue = policy.ResetTypeId;
+                txtPolicyName.Text = policy.PolicyName;
                 txtMaxDays.Text = policy.MaxDays.ToString();
                 txtMinDays.Text = policy.MinDays.ToString();
                 txtNoAttendance.Text = policy.NoOfAttendanceMax.ToString();

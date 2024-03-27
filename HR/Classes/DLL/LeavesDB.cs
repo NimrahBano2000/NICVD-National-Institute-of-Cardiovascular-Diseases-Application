@@ -87,9 +87,7 @@ namespace HRMS
             }
             catch (Exception exception)
             {
-                //Logger("ERROR : " + exception.Message.ToString() + " || areMaternetityLeavesAvailable() || frmLeave.cs || " + (new System.Diagnostics.StackFrame(0, true)).GetFileLineNumber().ToString());
-                //MessageBox.Show(exception.Message);
-                //throw exception;
+				Helper.ErrorMessage(exception);
                 return false;
             }
         }
@@ -261,36 +259,8 @@ namespace HRMS
 				dbConn.Close();
 		}
 
-		//public void UpdateLeaves(Leaves objLeaves)
-		//{
-  //          if (Connection.HMSConnection.State == ConnectionState.Open)
-  //              Connection.HMSConnection.Close();
-  //          SqlConnection dbConn = Connection.HMSConnection;
-		//	SqlCommand dbCom=new SqlCommand("usp_UpdateLeaves", dbConn);
-		//	dbCom.CommandType=CommandType.StoredProcedure;
 
-
-  //          /*Input Parameters*/
-		//	dbCom.Parameters.AddWithValue("@p_nid",objLeaves.Id);
-		//	dbCom.Parameters.AddWithValue("@p_nEmpID",objLeaves.EmpID);
-		//	dbCom.Parameters.AddWithValue("@p_byLeaveID",objLeaves.LeaveID);
-		//	dbCom.Parameters.AddWithValue("@p_dtStartdate",objLeaves.Startdate);
-		//	dbCom.Parameters.AddWithValue("@p_dtEnddate",objLeaves.Enddate);
-		//	dbCom.Parameters.AddWithValue("@p_byTotalDays",objLeaves.TotalDays);
-		//	dbCom.Parameters.AddWithValue("@p_strRemarks",objLeaves.Remarks);
-		//	dbCom.Parameters.AddWithValue("@p_nCreatedBy",objLeaves.CreatedBy);
-		//	dbCom.Parameters.AddWithValue("@p_dtCreatedOn",objLeaves.CreatedOn);
-		//	dbCom.Parameters.AddWithValue("@p_strTerminal",objLeaves.Terminal);
-		//	dbCom.Parameters.AddWithValue("@p_strTerminalIP",objLeaves.TerminalIP);
-		//	dbCom.Parameters.AddWithValue("@p_bIsActive",objLeaves.IsActive);
-		//	dbCom.Parameters.AddWithValue("@p_byBranchID",objLeaves.BranchID);
-
-		//		dbConn.Open();
-		//		dbCom.ExecuteNonQuery();
-		//		dbConn.Close();
-		//}
-
-        public int GetCasualLeaveBalance(Int32 employeeID, int year)
+        public int GetCasualLeaveBalance(Int32 employeeID, string year)
         {
             try
             {
@@ -317,6 +287,42 @@ namespace HRMS
             }
         }
 
+        public int GetTotalAvailablePLBalance(Int32 employeeID)
+        {
+            try
+            {
+                if (Connection.HMSConnection.State == ConnectionState.Open)
+                    Connection.HMSConnection.Close();
+                SqlConnection dbConn = Connection.HMSConnection;
+                SqlCommand dbCom=new SqlCommand("usp_GetTotalAvailablePLBalance", dbConn);
+                dbCom.CommandType=CommandType.StoredProcedure;
+
+                int balance = 0;
+                /*Input Parameters*/
+                dbCom.Parameters.AddWithValue("@employeeID", employeeID);
+                
+                SqlParameter pBalance=new SqlParameter();
+			    pBalance.ParameterName="@balance";
+			    pBalance.SqlDbType = SqlDbType.Int;
+			    pBalance.Direction=ParameterDirection.Output;
+			    dbCom.Parameters.Add(pBalance);
+                
+              
+			    dbConn.Open();
+			    dbCom.ExecuteNonQuery();
+			    dbConn.Close();
+
+
+    			balance = Int32.Parse(pBalance.Value.ToString());
+				return balance;
+            }
+            catch (Exception e)
+            {
+                Helper.ErrorMessage(e);
+                return 0;
+            }
+        }
+
         public int GetSpecialEmployeeLeaveCount(Int32 employeeID)
         {
             try
@@ -330,7 +336,7 @@ namespace HRMS
                 int annualLeaves = 0;
                 /*Input Parameters*/
                 dbCom.Parameters.AddWithValue("@employeeID", employeeID);
-                
+
                 SqlDataAdapter cda = new SqlDataAdapter(dbCom);
                 DataTable cdt = new DataTable();
                 cda.Fill(cdt);

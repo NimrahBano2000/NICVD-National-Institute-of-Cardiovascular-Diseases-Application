@@ -25,14 +25,14 @@ namespace HRMS.Transactions
         public UserDB objUserDB = new UserDB();
         public static bool IsLoaded = false;
         private bool isPGUser = false;
+        LeavePolicyDB _policyDB = new LeavePolicyDB();
+        int employeeNumber;
         Employee employee;// = new Employee();
         EmployeeDB employeeDB = new EmployeeDB();
         Leaves leaves = new Leaves();
         LeavesDB leavesDB = new LeavesDB();
-        Dictionary<string, object>LeaveMasterData = new Dictionary<string, object>();
-        private int maternityLeaveCount,employeeNumber;
+        DataTable policyTable = new DataTable();
         private DateTime serverDate = Helper.ServerTime();
-    
 
 
 
@@ -205,7 +205,7 @@ namespace HRMS.Transactions
         {
             IsLoaded = true;
             BindCombos();
-            GetLeaveMasterData();
+            GetLeavePolicyData();
             GetYearAndLeaveType();
 
             if (m_objUser.CostCenterID == 33)
@@ -224,7 +224,12 @@ namespace HRMS.Transactions
             try
             {
               
-                int atBackYear = Convert.ToInt32(LeaveMasterData["BackYearsAllowed"]);
+                var atBackYear = Convert.ToInt32(
+                    policyTable.AsEnumerable()
+                    .Where(x => x.Field<int>("Id") == 1)
+                    .Select(row => row.Field<byte>("BackYearsAllowed"))
+                    .FirstOrDefault());
+       
 
                 for (int i = serverDate.Year + 1; i >= serverDate.Year - atBackYear; i--)
                 {
@@ -275,7 +280,7 @@ namespace HRMS.Transactions
             
             try
             {
-                if (maternityLeaveCount == 0)
+                if (true)//maternityLeaveCount == 0)
                 {
                     if (txtEmpID.Text == "")
                     {
@@ -321,39 +326,39 @@ namespace HRMS.Transactions
 
         private void cbYear_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (employeeNumber != 0)
-            {
-                if (Convert.ToInt32(cbYear.Text) < employee.DateOfJoining.Year && Convert.ToBoolean(LeaveMasterData["HR_CalcLeaveFrmJoinDate"]))
-                {
+            //if (employeeNumber != 0)
+            //{
+            //    if (Convert.ToInt32(cbYear.Text) < employee.DateOfJoining.Year && Convert.ToBoolean(LeaveMasterData["HR_CalcLeaveFrmJoinDate"]))
+            //    {
 
-                    Helper.CustomMessage($"{txtEmpName.Text} has joined on {employee.DateOfJoining.Year}. Cant select year before Joining Date", "Information", RadMessageIcon.Exclamation);
-                    btnSave.Enabled = false;
-                }
-                else
-                {
-                    btnSave.Enabled = true;
-                    lblLeaveYear.Text = cbYear.Text;
+            //        Helper.CustomMessage($"{txtEmpName.Text} has joined on {employee.DateOfJoining.Year}. Cant select year before Joining Date", "Information", RadMessageIcon.Exclamation);
+            //        btnSave.Enabled = false;
+            //    }
+            //    else
+            //    {
+            //        btnSave.Enabled = true;
+            //        lblLeaveYear.Text = cbYear.Text;
                     
-                    //GetLeaveBalance(employeeNumber);
-                    if (cbYear.ValueMember != null && cbYear.ValueMember != "")
-                    {
-                       // GetLeaveBalance(employeeNumber);
-                        if (cbYear.SelectedIndex > 2)
-                        {
-                            dtLeaveFrom.Enabled = false;
-                            dtLeaveTo.Enabled = false;
-                        }
-                        else if (cbYear.SelectedIndex <= 2)
-                        {
-                            DateTime datenow = new DateTime(Convert.ToInt32(cbYear.Text), serverDate.Month, serverDate.Day);
-                            dtLeaveFrom.Enabled = true;
-                            dtLeaveTo.Enabled = true;
-                            dtLeaveFrom.Value = datenow;
-                            dtLeaveTo.Value = datenow;
-                        }
-                    }
-                }
-            }
+            //        //GetLeaveBalance(employeeNumber);
+            //        if (cbYear.ValueMember != null && cbYear.ValueMember != "")
+            //        {
+            //           // GetLeaveBalance(employeeNumber);
+            //            if (cbYear.SelectedIndex > 2)
+            //            {
+            //                dtLeaveFrom.Enabled = false;
+            //                dtLeaveTo.Enabled = false;
+            //            }
+            //            else if (cbYear.SelectedIndex <= 2)
+            //            {
+            //                DateTime datenow = new DateTime(Convert.ToInt32(cbYear.Text), serverDate.Month, serverDate.Day);
+            //                dtLeaveFrom.Enabled = true;
+            //                dtLeaveTo.Enabled = true;
+            //                dtLeaveFrom.Value = datenow;
+            //                dtLeaveTo.Value = datenow;
+            //            }
+            //        }
+            //    }
+            //}
             
         }
 
@@ -395,7 +400,19 @@ namespace HRMS.Transactions
                 ClearControls();
                 if (objRecordSearch.ReturnColumn != string.Empty)
                 {
+                    employeeNumber = Convert.ToInt32(objRecordSearch.ReturnColumn);
                     MapEmployee(objRecordSearch.ReturnColumn);
+
+                    .Where(x => x.Field<int>("Id") == 1)
+                    .Select(row => row.Field<byte>("BackYearsAllowed"))
+                    .FirstOrDefault());
+
+                    lblLeaveAllowed.Text = policyTable.AsEnumerable()
+                        .Where(x => x.Field<int>("LeaveTypeID") == 1 && x.Field<int>("EmployeeTypeID") == employee.EmployementTypeID)
+                        .Select(row => row.Field<int>("TotalDays"))
+                        .FirstOrDefault();
+                        leavesDB.GetCasualLeaveBalance(employeeNumber, cbYear.Text);
+                    leavesDB.GetTotalAvailablePLBalance(employeeNumber);
                 }
             }
             catch (Exception ex)
@@ -523,17 +540,11 @@ namespace HRMS.Transactions
                 Helper.ErrorMessage(exception);
             }
         }
-        private void GetLeaveMasterData()   
+        private void GetLeavePolicyData()   
         {
             try
             {
-                DataTable dt = new HRHRMasterDataDB().GetAllHRMasterData();
-                LeaveMasterData = dt.AsEnumerable()
-                    .ToDictionary(row => row.Field<string>("Property"), row => row["Value"]);
-                
-                //HR_calcLeavefrmJoining = Convert.ToBoolean(LeaveMasterData["PG_CalcLeaveFrmJoinDate"]);
-                //permanentLeavesCasual = Convert.ToInt32(LeaveMasterData["Permanent_TotalCasual"]);
-                //contractLeavesCasual = Convert.ToInt32(LeaveMasterData["Contract_MaxLeaves"]);
+               policyTable = _policyDB.GetAllLeavePolicy(isActive: true);
             }
             catch (Exception exception)
             {
@@ -566,7 +577,7 @@ namespace HRMS.Transactions
         //            }
 
         //            int annualLeaves = 0;
-        //            int casualBalance = leavesDB.GetCasualLeaveBalance(employee.EmployeeID, EmployeeYearStarts.Year);
+                    //int casualBalance = leavesDB.GetCasualLeaveBalance(employee.EmployeeID, EmployeeYearStarts.Year);
 
         //            /****************************                                    HR                                   *****************************/
         //            //Condition for permanent Employee and DailyWages
