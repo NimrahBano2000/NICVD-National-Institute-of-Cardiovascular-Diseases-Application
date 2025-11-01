@@ -24,5 +24,7 @@ namespace HRMS
 		public int SessionID_Update { get; set; } = Security.Session.getObject(null).MasterUserCreation.SesssionId;
         public DateTime CreatedOn { get; set; } =DateTime.Today;
         public DateTime UpdatedOn { get; set; } = Helper.GetDefaultDateTime();
+
+        public bool FemaleOnly {get; set;} = false;
     }
 }

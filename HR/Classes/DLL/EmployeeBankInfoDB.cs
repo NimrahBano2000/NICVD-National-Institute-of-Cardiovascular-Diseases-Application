@@ -152,7 +152,7 @@ namespace HRMS
 			return objEmpBankAccountInformation;
 		}
 
-		public DataTable GetAllEmpBankAccountInformation(object employeeID, object isActive)
+		public DataTable GetAllEmpBankAccountInformation(object empID=null, object isActive=null)
 		{
 				if (Connection.HMSConnection.State == ConnectionState.Open)
 				Connection.HMSConnection.Close();
@@ -162,9 +162,9 @@ namespace HRMS
 			SqlDataAdapter dbAdapter=new SqlDataAdapter("usp_GetAllEmpBankAccountInformation", dbConn);
 			dbAdapter.SelectCommand.CommandType=CommandType.StoredProcedure;
 
-			if(employeeID!=null)
+			if(empID!=null)
 			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_nEmployeeID",employeeID);
+				dbAdapter.SelectCommand.Parameters.Add("@p_nEmployeeID",empID);
 			}
 			else
 			{

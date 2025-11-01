@@ -12,9 +12,7 @@ namespace HRMS
     public class DeptDesignationMappingDB
     {
         #region  Attributes 
-
-		private SqlConnection m_strconnection = null;
-
+        SqlConnection dbConn = Connection.HMSConnection;
 	#endregion 
 
 	#region  Constructors 
@@ -36,7 +34,7 @@ namespace HRMS
 		{
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                     Connection.HMSConnection.Close();
-                SqlConnection dbConn = Connection.HMSConnection;
+         
 			SqlCommand dbCom=new SqlCommand("usp_InsertDeptDesignationMapping", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 
@@ -63,7 +61,7 @@ namespace HRMS
 		{
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                     Connection.HMSConnection.Close();
-                SqlConnection dbConn = Connection.HMSConnection;
+         
 			SqlCommand dbCom=new SqlCommand("usp_GetDeptDesignationMapping", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 
@@ -182,7 +180,7 @@ namespace HRMS
 		{
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                     Connection.HMSConnection.Close();
-                SqlConnection dbConn = Connection.HMSConnection;
+           
 			SqlDataAdapter dbAdapter=new SqlDataAdapter("usp_GetAllDeptDesignationMapping", dbConn);
 			dbAdapter.SelectCommand.CommandType=CommandType.StoredProcedure;
 
@@ -219,11 +217,11 @@ namespace HRMS
 			return dtDeptDesignationMapping;
 		}
 
-		public void ChangeActiveDeptDesignationMapping(int id, bool active)
+		public void ChangeActiveDeptDesignationMapping(DeptDesignationMapping objDeptDesignationMapping, bool active, int id)
 		{
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                     Connection.HMSConnection.Close();
-                SqlConnection dbConn = Connection.HMSConnection;
+           
 			SqlCommand dbCom=new SqlCommand("usp_DeleteDeptDesignationMapping", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 
@@ -231,6 +229,10 @@ namespace HRMS
  /*Input Parameters*/
 			dbCom.Parameters.Add("@p_nId",id);
 			dbCom.Parameters.Add("@active",active);
+
+            dbCom.Parameters.Add("@p_nUpdatedBy",objDeptDesignationMapping.UpdatedBy);
+            dbCom.Parameters.Add("@p_strUpdatedTerminal",objDeptDesignationMapping.UpdatedTerminal);
+            dbCom.Parameters.Add("@p_strUpdatedTerminalIP",objDeptDesignationMapping.UpdatedTerminalIP);
 
 				dbConn.Open();
 				dbCom.ExecuteNonQuery();
@@ -241,7 +243,7 @@ namespace HRMS
 		{
 			 if (Connection.HMSConnection.State == ConnectionState.Open)
                     Connection.HMSConnection.Close();
-                SqlConnection dbConn = Connection.HMSConnection;
+          
 			SqlCommand dbCom=new SqlCommand("usp_UpdateDeptDesignationMapping", dbConn);
 			dbCom.CommandType=CommandType.StoredProcedure;
 

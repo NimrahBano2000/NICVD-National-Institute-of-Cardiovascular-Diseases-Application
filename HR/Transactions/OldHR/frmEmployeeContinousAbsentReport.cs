@@ -10,9 +10,11 @@ using System.Windows.Forms;
 using System.Configuration;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
+using Security;
+using Utilities;
 namespace HRMS
 {
-    public partial class frmEmployeeContinousAbsentReport : MetroFramework.Forms.MetroForm
+    public partial class frmEmployeeContinousAbsentReport : FormExtention
     {
         public frmEmployeeContinousAbsentReport()
         {
@@ -24,7 +26,8 @@ namespace HRMS
         {
             InitializeComponent();
         }
-
+        public MasterUserCreation m_objUser = Security.Session.getObject(null).MasterUserCreation;
+        public SecurityManagerDB objSecManagerDB = new SecurityManagerDB();
         public static bool IsLoaded = false;
         DataTable dtDepartment = new DataTable();
         DataTable dtDesignation = new DataTable();
@@ -44,20 +47,30 @@ namespace HRMS
         object oOutLocationID;
         object oManagerID;
         public frmReportViewer objReportViewer = new frmReportViewer();
-        
-        Attendance objAttendance = new Attendance();
+         
+        AttendanceDB objAttendance = new AttendanceDB();
        
         private void FrmAttandenceReport_Load(object sender, EventArgs e)
         {
             IsLoaded = true;
             dtFrom.Value = DateTime.Today;
             dtTo.Value = DateTime.Today;
-            GetAllDepartment();
-            ////GetAllDesignation();
-            GetAllAssignLocation();
+           
             GetAllManager();
-            GetAllLeaveType();
-            lblUserName.Text = Global.dtUserLoginInfo.Rows[0]["username"].ToString();
+           
+            if (m_objUser.UserTypeID ==1 || m_objUser.UserID==70)
+            {
+                Helper.TelerikFillCombo(1, cmbDeparment, 109, m_objUser.BranchID);
+                Helper.TelerikFillCombo(1, cmbLocation, 303, m_objUser.BranchID);
+            }
+            else
+            {
+                Helper.TelerikFillCombo(1, cmbDeparment, 307, m_objUser.BranchID);
+                Helper.TelerikFillCombo(1, cmbLocation, 306, m_objUser.BranchID);
+            }
+       
+            Helper.TelerikFillCombo(1, cmbLeave, 146, m_objUser.BranchID);
+            lblUserName.Text = m_objUser.EmployeeName;
 
             Dictionary<string, int> dictionary = new Dictionary<string, int>();
             // ' dictionary.Add("Select", 0)
@@ -251,31 +264,6 @@ namespace HRMS
         }
 
 
-        private void GetAllAssignLocation()
-        {
-            //SqlConnection conn = new SqlConnection();
-            ////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
-            //conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
-            SqlConnection conn = Connection.FACEIDConnectionString;
-            conn.Open();
-            SqlCommand cmd2 = new SqlCommand();
-            cmd2.Connection = conn;
-
-            //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
-            cmd2.CommandText = "SELECT L.Location,lA.LocationID From tblLocationAllocated as la inner join tblLocation as l ON LA.LocationID=L.LocationID WHERE LA.UserID = '" + Convert.ToString(Global.dtUserLoginInfo.Rows[0]["userid"].ToString()) + "' order by l.LocationID";
-            SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
-            //dtUserLogin = new DataTable();
-            sda2.Fill(dtLocation);
-            conn.Close();
-            //dr = dtLocation.NewRow();
-            //dr["Location"] = "Select";
-            //dr["LocationID"] = -1;
-            //dtLocation.Rows.InsertAt(dr, 0);
-            cmbLocation.DataSource = dtLocation;
-            cmbLocation.DisplayMember = "Location";
-            cmbLocation.ValueMember = "LocationID";
-
-        }
 
         private void FrmAttandenceReport_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -410,30 +398,6 @@ namespace HRMS
         }
 
        
-
-        private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            
-            frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
-            objfrmRousterUpdate.Show();
-        }
-
-
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmEmployeeLocationInsert objfrmEmployeeLocationUpdate = new frmEmployeeLocationInsert();
-            objfrmEmployeeLocationUpdate.Show();
-        }
-
-        private void radDropDownList1_SelectedIndexChanged(object sender, Telerik.WinControls.UI.Data.PositionChangedEventArgs e)
-        {
-            if (cmbDeparment.SelectedIndex != 0)
-            {
-                GetAllDesignation();
-                cmbDesignation.SelectedIndex = 0;
-            }
-        }
-
         private void radDropDownList1_SelectedIndexChanged_1(object sender, Telerik.WinControls.UI.Data.PositionChangedEventArgs e)
         {
             if (cmbReportType.SelectedValue.ToString().Equals("6") || cmbReportType.SelectedValue.ToString().Equals("7"))
@@ -612,18 +576,16 @@ namespace HRMS
                 ReportAudits objReportAudits = new ReportAudits();
                 ReportAuditsDB objReportAuditsdb = new ReportAuditsDB();
 
-                objReportAudits.LoginID = Global.dtUserLoginInfo.Rows[0]["userlogin"].ToString();
-                objReportAudits.UserID = Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["userid"].ToString());
-                objReportAudits.UserName = Global.dtUserLoginInfo.Rows[0]["userName"].ToString();
-                objReportAudits.EmpID = Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["fkemployeeid"].ToString());
-                objReportAudits.Terminal = System.Windows.Forms.SystemInformation.ComputerName;
-                objReportAudits.TerminalIP = Global.GetLocalIPAddress();
+                objReportAudits.LoginID = m_objUser.LoginName;// Global.dtUserLoginInfo.Rows[0]["userlogin"].ToString();
+                objReportAudits.UserID = m_objUser.UserID;// Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["userid"].ToString());
+                objReportAudits.UserName = m_objUser.EmployeeName;// Global.dtUserLoginInfo.Rows[0]["userName"].ToString();
+                objReportAudits.EmpID = m_objUser.EmployeeId;//Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["fkemployeeid"].ToString());
                 objReportAudits.ActivityTime = System.DBNull.Value;
                 objReportAudits.InsertedOn = System.DBNull.Value;
 
                 objReportAudits.ParamEmployee = oEmployeeCode;
                 objReportAudits.ParamLocation = oInLocationID;
-                if (cmbDeparment.SelectedValue.ToString().Equals("-1"))
+                if (cmbDeparment.SelectedValue.ToString().Equals("0"))
                     objReportAudits.ParamDepartment = System.DBNull.Value;
 
                 else
@@ -632,10 +594,11 @@ namespace HRMS
                 objReportAudits.ParamToDate = oToDate;
                 objReportAudits.ParamDesignation = oDesignation;
                 objReportAudits.ParamReport = cmbReportType.Text;
-
-                objReportAudits.ParamLeaveType = System.DBNull.Value;
-
-
+                // if (cmbLeave.SelectedValue.ToString().Equals("SELECT"))
+                //     objReportAudits.ParamLeaveType = System.DBNull.Value;
+                //
+                // else
+                //     objReportAudits.ParamLeaveType = cmbLeave.Text;
                 objReportAuditsdb.InsertReportAudits(objReportAudits);
             }
             catch (Exception ex)

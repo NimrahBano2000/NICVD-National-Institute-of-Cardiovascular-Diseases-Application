@@ -33,25 +33,24 @@
             this.cmbMananger = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
             this.llUpdateScreen = new System.Windows.Forms.LinkLabel();
-            this.dsEmployeeAttendance1 = new HRMS.DataSource.dsEmployeeAttendance();
-            this.metroLabel1 = new MetroFramework.Controls.MetroLabel();
             this.txtEmployeeCode = new Telerik.WinControls.UI.RadTextBox();
-            this.metroLabel2 = new MetroFramework.Controls.MetroLabel();
-            this.metroLabel3 = new MetroFramework.Controls.MetroLabel();
-            this.lblLeave = new MetroFramework.Controls.MetroLabel();
-            this.metroLabel5 = new MetroFramework.Controls.MetroLabel();
             this.cmbLeave = new Telerik.WinControls.UI.RadDropDownList();
             this.dtFrom = new Telerik.WinControls.UI.RadDateTimePicker();
             this.dtTo = new Telerik.WinControls.UI.RadDateTimePicker();
-            this.metroLabel6 = new MetroFramework.Controls.MetroLabel();
             this.cmbLocation = new Telerik.WinControls.UI.RadDropDownList();
             this.cmbDeparment = new Telerik.WinControls.UI.RadDropDownList();
-            this.metroLabel7 = new MetroFramework.Controls.MetroLabel();
             this.cmbReportType = new Telerik.WinControls.UI.RadDropDownList();
             this.btnShow = new Telerik.WinControls.UI.RadButton();
             this.cmbDesignation = new Telerik.WinControls.UI.RadDropDownList();
-            this.lblDesignation = new MetroFramework.Controls.MetroLabel();
-            ((System.ComponentModel.ISupportInitialize)(this.dsEmployeeAttendance1)).BeginInit();
+            this.lblDesignation = new Telerik.WinControls.UI.RadLabel();
+            this.radLabel3 = new Telerik.WinControls.UI.RadLabel();
+            this.radLabel2 = new Telerik.WinControls.UI.RadLabel();
+            this.radLabel1 = new Telerik.WinControls.UI.RadLabel();
+            this.lblLeave = new Telerik.WinControls.UI.RadLabel();
+            this.radLabel7 = new Telerik.WinControls.UI.RadLabel();
+            this.radLabel6 = new Telerik.WinControls.UI.RadLabel();
+            this.radLabel5 = new Telerik.WinControls.UI.RadLabel();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.txtEmployeeCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbLeave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtFrom)).BeginInit();
@@ -61,14 +60,23 @@
             ((System.ComponentModel.ISupportInitialize)(this.cmbReportType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnShow)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDesignation)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lblDesignation)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lblLeave)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel7)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
             // 
             // lblUserName
             // 
             this.lblUserName.AutoSize = true;
-            this.lblUserName.Location = new System.Drawing.Point(230, 176);
+            this.lblUserName.Location = new System.Drawing.Point(210, 169);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(84, 13);
+            this.lblUserName.Size = new System.Drawing.Size(88, 13);
             this.lblUserName.TabIndex = 10;
             this.lblUserName.Text = "Employee Name";
             this.lblUserName.Visible = false;
@@ -76,9 +84,9 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(175, 176);
+            this.label6.Location = new System.Drawing.Point(155, 169);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(58, 13);
+            this.label6.Size = new System.Drawing.Size(62, 13);
             this.label6.TabIndex = 17;
             this.label6.Text = "User Login";
             this.label6.Visible = false;
@@ -87,7 +95,7 @@
             // 
             this.cmbMananger.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbMananger.FormattingEnabled = true;
-            this.cmbMananger.Location = new System.Drawing.Point(346, 49);
+            this.cmbMananger.Location = new System.Drawing.Point(326, 42);
             this.cmbMananger.Name = "cmbMananger";
             this.cmbMananger.Size = new System.Drawing.Size(143, 21);
             this.cmbMananger.TabIndex = 18;
@@ -98,9 +106,9 @@
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.Color.Transparent;
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label7.Location = new System.Drawing.Point(281, 49);
+            this.label7.Location = new System.Drawing.Point(261, 42);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(49, 13);
+            this.label7.Size = new System.Drawing.Size(53, 13);
             this.label7.TabIndex = 19;
             this.label7.Text = "Manager";
             this.label7.Visible = false;
@@ -108,86 +116,36 @@
             // llUpdateScreen
             // 
             this.llUpdateScreen.AutoSize = true;
-            this.llUpdateScreen.Location = new System.Drawing.Point(23, 186);
+            this.llUpdateScreen.Location = new System.Drawing.Point(3, 179);
             this.llUpdateScreen.Name = "llUpdateScreen";
-            this.llUpdateScreen.Size = new System.Drawing.Size(119, 13);
+            this.llUpdateScreen.Size = new System.Drawing.Size(125, 13);
             this.llUpdateScreen.TabIndex = 23;
             this.llUpdateScreen.TabStop = true;
             this.llUpdateScreen.Text = "Rouster Update Screen";
             this.llUpdateScreen.Visible = false;
             this.llUpdateScreen.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llUpdateScreen_LinkClicked);
             // 
-            // dsEmployeeAttendance1
-            // 
-            this.dsEmployeeAttendance1.DataSetName = "dsEmployeeAttendance";
-            this.dsEmployeeAttendance1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // metroLabel1
-            // 
-            this.metroLabel1.AutoSize = true;
-            this.metroLabel1.Location = new System.Drawing.Point(27, 62);
-            this.metroLabel1.Name = "metroLabel1";
-            this.metroLabel1.Size = new System.Drawing.Size(79, 19);
-            this.metroLabel1.TabIndex = 26;
-            this.metroLabel1.Text = "Employee #";
-            // 
             // txtEmployeeCode
             // 
-            this.txtEmployeeCode.Location = new System.Drawing.Point(123, 63);
+            this.txtEmployeeCode.Location = new System.Drawing.Point(103, 56);
             this.txtEmployeeCode.MaxLength = 5;
             this.txtEmployeeCode.Name = "txtEmployeeCode";
             this.txtEmployeeCode.Size = new System.Drawing.Size(152, 20);
             this.txtEmployeeCode.TabIndex = 28;
             this.txtEmployeeCode.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // metroLabel2
-            // 
-            this.metroLabel2.AutoSize = true;
-            this.metroLabel2.Location = new System.Drawing.Point(27, 99);
-            this.metroLabel2.Name = "metroLabel2";
-            this.metroLabel2.Size = new System.Drawing.Size(72, 19);
-            this.metroLabel2.TabIndex = 26;
-            this.metroLabel2.Text = "From Date";
-            // 
-            // metroLabel3
-            // 
-            this.metroLabel3.AutoSize = true;
-            this.metroLabel3.Location = new System.Drawing.Point(26, 132);
-            this.metroLabel3.Name = "metroLabel3";
-            this.metroLabel3.Size = new System.Drawing.Size(80, 19);
-            this.metroLabel3.TabIndex = 26;
-            this.metroLabel3.Text = "Department";
-            // 
-            // lblLeave
-            // 
-            this.lblLeave.AutoSize = true;
-            this.lblLeave.Location = new System.Drawing.Point(291, 168);
-            this.lblLeave.Name = "lblLeave";
-            this.lblLeave.Size = new System.Drawing.Size(73, 19);
-            this.lblLeave.TabIndex = 26;
-            this.lblLeave.Text = "Leave Type";
-            // 
-            // metroLabel5
-            // 
-            this.metroLabel5.AutoSize = true;
-            this.metroLabel5.Location = new System.Drawing.Point(296, 98);
-            this.metroLabel5.Name = "metroLabel5";
-            this.metroLabel5.Size = new System.Drawing.Size(53, 19);
-            this.metroLabel5.TabIndex = 26;
-            this.metroLabel5.Text = "To Date";
-            // 
             // cmbLeave
             // 
-            this.cmbLeave.DropDownAnimationEnabled = false;
+            this.cmbLeave.DropDownAnimationEnabled = true;
             this.cmbLeave.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbLeave.Location = new System.Drawing.Point(370, 168);
+            this.cmbLeave.Location = new System.Drawing.Point(348, 161);
             this.cmbLeave.Name = "cmbLeave";
-            this.cmbLeave.Size = new System.Drawing.Size(188, 20);
+            this.cmbLeave.Size = new System.Drawing.Size(182, 20);
             this.cmbLeave.TabIndex = 29;
             // 
             // dtFrom
             // 
-            this.dtFrom.Location = new System.Drawing.Point(123, 98);
+            this.dtFrom.Location = new System.Drawing.Point(103, 91);
             this.dtFrom.Name = "dtFrom";
             this.dtFrom.Size = new System.Drawing.Size(152, 20);
             this.dtFrom.TabIndex = 30;
@@ -197,7 +155,7 @@
             // 
             // dtTo
             // 
-            this.dtTo.Location = new System.Drawing.Point(368, 98);
+            this.dtTo.Location = new System.Drawing.Point(348, 91);
             this.dtTo.Name = "dtTo";
             this.dtTo.Size = new System.Drawing.Size(182, 20);
             this.dtTo.TabIndex = 30;
@@ -205,56 +163,38 @@
             this.dtTo.Text = "Wednesday, July 8, 2020";
             this.dtTo.Value = new System.DateTime(2020, 7, 8, 0, 0, 0, 0);
             // 
-            // metroLabel6
-            // 
-            this.metroLabel6.AutoSize = true;
-            this.metroLabel6.Location = new System.Drawing.Point(291, 62);
-            this.metroLabel6.Name = "metroLabel6";
-            this.metroLabel6.Size = new System.Drawing.Size(58, 19);
-            this.metroLabel6.TabIndex = 26;
-            this.metroLabel6.Text = "Location";
-            // 
             // cmbLocation
             // 
-            this.cmbLocation.DropDownAnimationEnabled = false;
+            this.cmbLocation.DropDownAnimationEnabled = true;
             this.cmbLocation.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbLocation.Location = new System.Drawing.Point(370, 63);
+            this.cmbLocation.Location = new System.Drawing.Point(348, 56);
             this.cmbLocation.Name = "cmbLocation";
             this.cmbLocation.Size = new System.Drawing.Size(182, 20);
             this.cmbLocation.TabIndex = 29;
             // 
             // cmbDeparment
             // 
-            this.cmbDeparment.DropDownAnimationEnabled = false;
+            this.cmbDeparment.DropDownAnimationEnabled = true;
             this.cmbDeparment.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbDeparment.Location = new System.Drawing.Point(123, 132);
+            this.cmbDeparment.Location = new System.Drawing.Point(103, 125);
             this.cmbDeparment.Name = "cmbDeparment";
             this.cmbDeparment.Size = new System.Drawing.Size(152, 20);
             this.cmbDeparment.TabIndex = 29;
             this.cmbDeparment.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.cmbDeparment_SelectedIndexChanged);
             // 
-            // metroLabel7
-            // 
-            this.metroLabel7.AutoSize = true;
-            this.metroLabel7.Location = new System.Drawing.Point(299, 132);
-            this.metroLabel7.Name = "metroLabel7";
-            this.metroLabel7.Size = new System.Drawing.Size(50, 19);
-            this.metroLabel7.TabIndex = 26;
-            this.metroLabel7.Text = "Report";
-            // 
             // cmbReportType
             // 
-            this.cmbReportType.DropDownAnimationEnabled = false;
+            this.cmbReportType.DropDownAnimationEnabled = true;
             this.cmbReportType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbReportType.Location = new System.Drawing.Point(368, 132);
+            this.cmbReportType.Location = new System.Drawing.Point(348, 125);
             this.cmbReportType.Name = "cmbReportType";
-            this.cmbReportType.Size = new System.Drawing.Size(190, 20);
+            this.cmbReportType.Size = new System.Drawing.Size(182, 20);
             this.cmbReportType.TabIndex = 29;
             this.cmbReportType.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.radDropDownList1_SelectedIndexChanged_1);
             // 
             // btnShow
             // 
-            this.btnShow.Location = new System.Drawing.Point(394, 194);
+            this.btnShow.Location = new System.Drawing.Point(366, 190);
             this.btnShow.Name = "btnShow";
             this.btnShow.Size = new System.Drawing.Size(164, 24);
             this.btnShow.TabIndex = 31;
@@ -263,9 +203,9 @@
             // 
             // cmbDesignation
             // 
-            this.cmbDesignation.DropDownAnimationEnabled = false;
+            this.cmbDesignation.DropDownAnimationEnabled = true;
             this.cmbDesignation.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
-            this.cmbDesignation.Location = new System.Drawing.Point(123, 169);
+            this.cmbDesignation.Location = new System.Drawing.Point(103, 162);
             this.cmbDesignation.Name = "cmbDesignation";
             this.cmbDesignation.Size = new System.Drawing.Size(152, 20);
             this.cmbDesignation.TabIndex = 29;
@@ -273,46 +213,116 @@
             // 
             // lblDesignation
             // 
-            this.lblDesignation.AutoSize = true;
-            this.lblDesignation.Location = new System.Drawing.Point(27, 170);
+            this.lblDesignation.Location = new System.Drawing.Point(32, 162);
             this.lblDesignation.Name = "lblDesignation";
-            this.lblDesignation.Size = new System.Drawing.Size(77, 19);
-            this.lblDesignation.TabIndex = 26;
+            this.lblDesignation.Size = new System.Drawing.Size(66, 18);
+            this.lblDesignation.TabIndex = 34;
             this.lblDesignation.Text = "Designation";
             // 
-            // FrmAttendanceReport
+            // radLabel3
+            // 
+            this.radLabel3.Location = new System.Drawing.Point(32, 126);
+            this.radLabel3.Name = "radLabel3";
+            this.radLabel3.Size = new System.Drawing.Size(66, 18);
+            this.radLabel3.TabIndex = 35;
+            this.radLabel3.Text = "Department";
+            // 
+            // radLabel2
+            // 
+            this.radLabel2.Location = new System.Drawing.Point(38, 90);
+            this.radLabel2.Name = "radLabel2";
+            this.radLabel2.Size = new System.Drawing.Size(59, 18);
+            this.radLabel2.TabIndex = 36;
+            this.radLabel2.Text = "From Date";
+            // 
+            // radLabel1
+            // 
+            this.radLabel1.Location = new System.Drawing.Point(32, 55);
+            this.radLabel1.Name = "radLabel1";
+            this.radLabel1.Size = new System.Drawing.Size(65, 18);
+            this.radLabel1.TabIndex = 37;
+            this.radLabel1.Text = "Employee #";
+            // 
+            // lblLeave
+            // 
+            this.lblLeave.Location = new System.Drawing.Point(282, 163);
+            this.lblLeave.Name = "lblLeave";
+            this.lblLeave.Size = new System.Drawing.Size(62, 18);
+            this.lblLeave.TabIndex = 38;
+            this.lblLeave.Text = "Leave Type";
+            // 
+            // radLabel7
+            // 
+            this.radLabel7.Location = new System.Drawing.Point(302, 127);
+            this.radLabel7.Name = "radLabel7";
+            this.radLabel7.Size = new System.Drawing.Size(40, 18);
+            this.radLabel7.TabIndex = 39;
+            this.radLabel7.Text = "Report";
+            // 
+            // radLabel6
+            // 
+            this.radLabel6.Location = new System.Drawing.Point(297, 91);
+            this.radLabel6.Name = "radLabel6";
+            this.radLabel6.Size = new System.Drawing.Size(45, 18);
+            this.radLabel6.TabIndex = 40;
+            this.radLabel6.Text = "To Date";
+            // 
+            // radLabel5
+            // 
+            this.radLabel5.Location = new System.Drawing.Point(295, 57);
+            this.radLabel5.Name = "radLabel5";
+            this.radLabel5.Size = new System.Drawing.Size(49, 18);
+            this.radLabel5.TabIndex = 41;
+            this.radLabel5.Text = "Location";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 13F);
+            this.label1.Location = new System.Drawing.Point(12, 9);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(243, 25);
+            this.label1.TabIndex = 42;
+            this.label1.Text = "Employee Attendance Report";
+            // 
+            // frmDepartmentwiseAttendanceReports
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(570, 226);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(542, 226);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.lblLeave);
+            this.Controls.Add(this.radLabel7);
+            this.Controls.Add(this.radLabel6);
+            this.Controls.Add(this.radLabel5);
+            this.Controls.Add(this.lblDesignation);
             this.Controls.Add(this.btnShow);
+            this.Controls.Add(this.radLabel3);
             this.Controls.Add(this.dtTo);
+            this.Controls.Add(this.radLabel2);
             this.Controls.Add(this.dtFrom);
+            this.Controls.Add(this.radLabel1);
             this.Controls.Add(this.cmbDesignation);
             this.Controls.Add(this.cmbDeparment);
             this.Controls.Add(this.cmbReportType);
             this.Controls.Add(this.cmbLocation);
             this.Controls.Add(this.cmbLeave);
             this.Controls.Add(this.txtEmployeeCode);
-            this.Controls.Add(this.metroLabel3);
-            this.Controls.Add(this.metroLabel7);
-            this.Controls.Add(this.metroLabel5);
-            this.Controls.Add(this.metroLabel2);
-            this.Controls.Add(this.lblLeave);
-            this.Controls.Add(this.metroLabel6);
-            this.Controls.Add(this.lblDesignation);
-            this.Controls.Add(this.metroLabel1);
             this.Controls.Add(this.llUpdateScreen);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.cmbMananger);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.lblUserName);
             this.MaximizeBox = false;
-            this.Name = "FrmAttendanceReport";
+            this.Name = "frmDepartmentwiseAttendanceReports";
+            // 
+            // 
+            // 
+            this.RootElement.ApplyShapeToControl = true;
             this.Text = "Employee Attendance Report";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmAttandenceReport_FormClosed);
             this.Load += new System.EventHandler(this.FrmAttandenceReport_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dsEmployeeAttendance1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEmployeeCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbLeave)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtFrom)).EndInit();
@@ -322,6 +332,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.cmbReportType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnShow)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbDesignation)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lblDesignation)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lblLeave)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel7)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.radLabel5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -333,24 +352,24 @@
         private System.Windows.Forms.ComboBox cmbMananger;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.LinkLabel llUpdateScreen;
-        private DataSource.dsEmployeeAttendance dsEmployeeAttendance1;
-        private MetroFramework.Controls.MetroLabel metroLabel1;
         private Telerik.WinControls.UI.RadTextBox txtEmployeeCode;
-        private MetroFramework.Controls.MetroLabel metroLabel2;
-        private MetroFramework.Controls.MetroLabel metroLabel3;
-        private MetroFramework.Controls.MetroLabel lblLeave;
-        private MetroFramework.Controls.MetroLabel metroLabel5;
         private Telerik.WinControls.UI.RadDropDownList cmbLeave;
         private Telerik.WinControls.UI.RadDateTimePicker dtFrom;
         private Telerik.WinControls.UI.RadDateTimePicker dtTo;
-        private MetroFramework.Controls.MetroLabel metroLabel6;
         private Telerik.WinControls.UI.RadDropDownList cmbLocation;
         private Telerik.WinControls.UI.RadDropDownList cmbDeparment;
         private Telerik.WinControls.UI.RadDropDownList cmbReportType;
-        private MetroFramework.Controls.MetroLabel metroLabel7;
         private Telerik.WinControls.UI.RadButton btnShow;
         private Telerik.WinControls.UI.RadDropDownList cmbDesignation;
-        private MetroFramework.Controls.MetroLabel lblDesignation;
+        private Telerik.WinControls.UI.RadLabel lblDesignation;
+        private Telerik.WinControls.UI.RadLabel radLabel3;
+        private Telerik.WinControls.UI.RadLabel radLabel2;
+        private Telerik.WinControls.UI.RadLabel radLabel1;
+        private Telerik.WinControls.UI.RadLabel lblLeave;
+        private Telerik.WinControls.UI.RadLabel radLabel7;
+        private Telerik.WinControls.UI.RadLabel radLabel6;
+        private Telerik.WinControls.UI.RadLabel radLabel5;
+        private System.Windows.Forms.Label label1;
     }
 }
 

@@ -66,11 +66,12 @@ namespace HRMS.Master
             //cbDivisions.SelectedIndex = -1;
             btnSave.Text = "Save";
             designationID = 0;
+            btnAdd.Text = "Add";
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (designationID!=0)
+            if (designationID!=0 && cbDepartment.SelectedIndex > 0)
             {
                 if (txtDesignation.Text == "")
                 {
@@ -78,7 +79,7 @@ namespace HRMS.Master
                 }
                 else
                 {
-                    if (cbDepartment.SelectedValue == null)
+                    if (cbDepartment.SelectedValue == null || cbDepartment.SelectedValue == (object)0)
                     {
                         Helper.CustomMessage("Department is not selected!","Blank",RadMessageIcon.Exclamation);
                     }
@@ -98,7 +99,10 @@ namespace HRMS.Master
                             Helper.SaveMessage("Designation Mapping");
                         }
 
+                        Clear();
                     }
+
+                    cbDepartment_SelectedValueChanged(null,null);
 
                 }
 
@@ -128,7 +132,7 @@ namespace HRMS.Master
             {
                 DataTable data = DesignationMasterDB.GetAllDesignationMaster(designation:designation);
 
-                if (data.Rows.Count > 0)
+                if (data.Rows.Count <= 0)
                 {
                     return false;
                 }
@@ -166,7 +170,7 @@ namespace HRMS.Master
 
         private void picSearch_Click(object sender, EventArgs e)
         {
-            frmRecordSearch objRecordSearch = new frmRecordSearch(133);
+            frmRecordSearch objRecordSearch = new frmRecordSearch(135);
             objRecordSearch.ShowDialog();
             Clear();
 
@@ -174,6 +178,7 @@ namespace HRMS.Master
             { 
                 designationID =Convert.ToInt32(objRecordSearch.ReturnColumn);
                 txtDesignation.Text = objRecordSearch.ReturnColumn1;
+                btnAdd.Text = "Update";
             }
             
             
@@ -209,22 +214,44 @@ namespace HRMS.Master
             }
             else
             {
+
                 if (CheckDuplicateDesignations(txtDesignation.Text))
                 {
                      Helper.CustomMessage("Designation already exist, \nplease search and update","Already Exists", RadMessageIcon.Error);
                 }
                 else
                 {
+                    try
+                    {
+
                     DesignationData();
-                    DesignationMasterDB.InsertDesignationMaster(designationMaster);
-                    Helper.SaveMessage("Designation");
+                    if (designationID == 0)
+                    {
+                        DesignationMasterDB.InsertDesignationMaster(designationMaster);
+                        Helper.SaveMessage("Designation");
+                        
+                    }
+                    else
+                    {
+                        designationMaster.DesignationID = designationID;
+                        DesignationMasterDB.UpdateDesignationMaster(designationMaster);
+                        Helper.UpdateMessage("Designation");
+                    }
+
                     txtDesignation.Text = "";
                     txtApproved.Text = "";
                     txtFilledPositions.Text = "";
                     txtVacantPos.Text = "";
 
+                    Clear();
+                    }
+                    catch (Exception ex)
+                    {
+                        Helper.CustomMessage(ex.Message, caption: "Error");
+                    }
+
                 }
-                
+
             }
         }
 
@@ -253,9 +280,11 @@ namespace HRMS.Master
                     deptid = Convert.ToInt32(dgvDesignations.Rows[e.RowIndex].Cells[2].Value);
                     isDesignationActive = Convert.ToBoolean(dgvDesignations.Rows[e.RowIndex].Cells[5].Value);
                     
+                    MappingDepartmentDesignationData();
+
                     if (MessageBox.Show("Are you sure you want to Enable/Disable this Record", "Activate/Deactivate Designation Mapping", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        _deptDesignationMappingDB.ChangeActiveDeptDesignationMapping(Id,!isDesignationActive);
+                        _deptDesignationMappingDB.ChangeActiveDeptDesignationMapping(_deptDesignationMapping,!isDesignationActive, Id);
                     
                         
                     }

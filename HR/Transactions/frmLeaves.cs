@@ -9,8 +9,10 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Runtime.Remoting.Lifetime;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using CrystalDecisions.Shared.Json;
 using Telerik.WinControls;
 using Utilities;
 using static Telerik.WinControls.VirtualKeyboard.VirtualKeyboardNativeMethods;
@@ -18,34 +20,44 @@ using static Telerik.WinControls.VirtualKeyboard.VirtualKeyboardNativeMethods;
 namespace HRMS.Transactions
 {
     public partial class frmLeaves : FormExtention
-    { 
-        int _menuID = Utilities.UserMenu.PositionRequired;
+    {
+        int _menuID = Utilities.UserMenu.Leaves;
         public MasterUserCreation m_objUser = Security.Session.getObject(null).MasterUserCreation;
         public SecurityManagerDB objSecManagerDB = new SecurityManagerDB();
         public UserDB objUserDB = new UserDB();
         public static bool IsLoaded = false;
         private bool isPGUser = false;
+        private DataTable previousLeaves;
+        LeavePolicy policy = new LeavePolicy();
         LeavePolicyDB _policyDB = new LeavePolicyDB();
-        int employeeNumber;
+        int employeeNumber = 0;
         Employee employee;// = new Employee();
         EmployeeDB employeeDB = new EmployeeDB();
-        Leaves leaves = new Leaves();
+        LeaveRequests leaves = new LeaveRequests();
         LeavesDB leavesDB = new LeavesDB();
         DataTable policyTable = new DataTable();
         private DateTime serverDate = Helper.ServerTime();
+        //TimeSpan leavedays;
+        int leavedays = 0;
+        List<int> orgList = new List<int>();
 
 
+        private void GetUserOrganizations()
+        {
+            orgList = employeeDB.GetEmployeeOrganizations(m_objUser.EmployeeId);
+            
+        }
 
-        
         public frmLeaves()
-        { 
+        {
             InitializeComponent();
-
+            InitializeFromExtention(_menuID, pnlUCToolBar);
         }
 
         public frmLeaves(int menuID)
         {
             InitializeComponent();
+            InitializeFromExtention(_menuID, pnlUCToolBar);
         }
 
         private void frmBinCard_FormClosed(object sender, FormClosedEventArgs e)
@@ -69,8 +81,29 @@ namespace HRMS.Transactions
         {
             try
             {
-                //if (isValidated)
-                Save();
+                if (employee.EmployeeID > 0)
+                {
+                    if (!CheckOverLappingLeaves(dtLeaveFrom.Value, dtLeaveTo.Value))
+                    {
+                        if (!CheckExtendingLeaves(dtLeaveFrom.Value))
+                        {
+                            Save();
+                        }
+                        else
+                        {
+                            Helper.CustomMessage($"Can not create new leave on next day after ending previous leave.", "Extending Leave!", RadMessageIcon.Exclamation);
+                        }
+                    }
+                    else
+                    {
+                        Helper.CustomMessage($"Leave dates overlap with existing leave requests. Please choose different dates.", "Overlapping Leave Dates!", RadMessageIcon.Exclamation);
+                    }
+                }
+                else
+                {
+                    Helper.CustomMessage($"Select Employee before Saving any leaves.", "Employee not Selected!", RadMessageIcon.Exclamation);
+                }
+
             }
             catch (Exception ex)
             {
@@ -95,7 +128,7 @@ namespace HRMS.Transactions
 
             return true;
         }
-       
+
         private bool canUpdate()
         {
             return true;
@@ -103,39 +136,145 @@ namespace HRMS.Transactions
 
         public override void ClearControls()
         {
-            
+            ClearAllFields();
+            cbLeaveType.SelectedIndex = 0;
+            cbYear.Text = DateTime.Now.Year.ToString();
+
+            ucToolBar2.btnSave.Enabled = false;
+            ucToolBar2.btnSavenClose.Enabled = true;
+            ucToolBar2.btnDelete.Enabled = false;
+
         }
 
-       
+
         bool MappDataWithObject()
         {
             try
             {
-               
+                leaves = new LeaveRequests();
+                leaves.Startdate = dtLeaveFrom.Value.Date.ToString();
+                leaves.Enddate = dtLeaveTo.Value.Date.ToString();
+                leaves.LeaveTypeID = (int)cbLeaveType.SelectedValue;
+                //leaves.TotalDays = (int)leavedays.TotalDays;
+                leaves.TotalDays = leavedays;
+                leaves.Remarks = txtRemark.Text;
+                leaves.EmpID = employee.EmployeeID;
+
                 return true;
             }
             catch (Exception e)
             {
                 Console.WriteLine(e);
-               return false;
+                return false;
             }
 
         }
 
+        private bool CheckOverLappingLeaves(DateTime from, DateTime to)
+        {
+            try
+            {
+                var rows = previousLeaves.AsEnumerable();
+                // Check if any existing leave request overlaps with the new leave request
+                bool overlap = rows.Any(row =>
+                {
+                    DateTime existingFromDate = row.Field<DateTime>("Startdate");
+                    DateTime existingToDate = row.Field<DateTime>("Enddate");
+
+                    return (from >= existingFromDate && from <= existingToDate) ||
+                           (to >= existingFromDate && to <= existingToDate) ||
+                           (from <= existingFromDate && to >= existingToDate);
+                });
+
+                return overlap;
+            }
+            catch (Exception e)
+            {
+                Helper.ErrorMessage(e);
+                return false;
+            }
+
+
+            //foreach (DataRow row in previousLeaves.Rows)
+            //{
+            //    DateTime existingFromDate = DateTime.Parse(row["Startdate"].ToString());
+            //    DateTime existingToDate = DateTime.Parse(row["Enddate"].ToString());
+
+            //    // Check for overlap
+            //    if ((from >= existingFromDate && from <= existingToDate) ||
+            //        (to >= existingFromDate && to <= existingToDate) ||
+            //        (from <= existingFromDate && to >= existingToDate))
+            //    {
+            //        return true; // Overlap found
+            //    }
+            //}
+
+            return false; // No overlap
+        }
+
+        private bool CheckExtendingLeaves(DateTime from)
+        {
+            try
+            {
+                var rows = previousLeaves.AsEnumerable();
+                // Check if any existing leave request overlaps with the new leave request
+                // only check for PL as requested by NICVD team on Sep 2, 2024
+                if(cbLeaveType.SelectedValue.ToString() == "1")
+                {
+                    bool overlap = rows.Where(w => w.Field<string>("LeaveType") == "PL").Any(row =>
+                    {
+                        DateTime existingToDate = row.Field<DateTime>("Enddate").AddDays(1);
+
+                        return from == existingToDate;
+                    });
+
+                    return overlap;
+                }
+
+                return false;
+            }
+            catch (Exception e)
+            {
+                Helper.ErrorMessage(e);
+                return false;
+            }
+
+
+            //foreach (DataRow row in previousLeaves.Rows)
+            //{
+            //    DateTime existingFromDate = DateTime.Parse(row["Startdate"].ToString());
+            //    DateTime existingToDate = DateTime.Parse(row["Enddate"].ToString());
+
+            //    // Check for overlap
+            //    if ((from >= existingFromDate && from <= existingToDate) ||
+            //        (to >= existingFromDate && to <= existingToDate) ||
+            //        (from <= existingFromDate && to >= existingToDate))
+            //    {
+            //        return true; // Overlap found
+            //    }
+            //}
+
+            return false; // No overlap
+        }
+
         private void ClearAllFields()
         {
-
+            txtEmpID.Text = "";
             txtEmpName.Text = "";
             txtEmpStatus.Text = "";
             txtDesignation.Text = "";
             txtDeptName.Text = "";
             txtLocation.Text = "";
-            lbEarnLeave.Text = "";
+            lbCLTaken.Text = "";
             txtRemark.Text = "";
+            txtTotalDays.Text = "1";
+            txtJoiningDate.Text = "";
+
+            dgvPreviousLeaves.DataSource = null;
 
             //lblLastRecord.Text = "";
-          
-            btnSave.Enabled = false;
+
+            //btnSave.Enabled = false;
             lbBalance.Text = "";
             lblLeaveAllowed.Text = "";
             dtLeaveTo.Value = serverDate;
@@ -154,17 +293,24 @@ namespace HRMS.Transactions
 
                 if (objSecManagerDB.CanInsert(m_objUser.EmployeeId, SystemInformation.ComputerName, _menuID,
                         m_objUser.BranchID))
-                {  
-                    SaveData();
-                    //Helper.CustomMessage("Item with same name exists!", "Alert", RadMessageIcon.Exclamation);
-                   
+                {
+                    if (LeavePolicyCheck())
+                    {
+                        SaveData();
+                        previousLeaves = leavesDB.GetAllLeavesRequest(empID: employeeNumber, isactive: true);
+                        dgvPreviousLeaves.DataSource = previousLeaves;
+                        //Helper.CustomMessage("Item with same name exists!", "Alert", RadMessageIcon.Exclamation);
+
+                        ClearControls();
+                    }
+
+
                 }
                 else
                 {
                     return false;
                 }
-                
-                ClearControls();
+
                 return true;
             }
             else
@@ -180,9 +326,9 @@ namespace HRMS.Transactions
             //Insert statement
             try
             {
-                //employee.EmployeeID = employeeDB.InsertEmployee(employee);
-                Helper.SaveMessage("Employee");
-                
+                leavesDB.InsertLeaveRequest(leaves, m_objUser);
+                Helper.SaveMessage($"{policy.PolicyName}");
+
             }
             catch (Exception e)
             {
@@ -192,9 +338,9 @@ namespace HRMS.Transactions
 
         }
 
-        
+
         #endregion
-      
+
 
         public override void BindCombos()
         {
@@ -203,10 +349,12 @@ namespace HRMS.Transactions
 
         private void frmLeaves_Load(object sender, EventArgs e)
         {
+            ClearControls();
             IsLoaded = true;
             BindCombos();
             GetLeavePolicyData();
             GetYearAndLeaveType();
+            GetUserOrganizations();
 
             if (m_objUser.CostCenterID == 33)
             {
@@ -217,19 +365,118 @@ namespace HRMS.Transactions
                 isPGUser = false;
             }
 
+            dtLeaveFrom.Value = dtLeaveTo.Value = DateTime.Now;
+
         }
 
-          private void GetYearAndLeaveType()
+        private bool LeavePolicyCheck()
+        {
+            //Testing Casual Leave Policy
+            //if (Convert.ToInt32(cbLeaveType.SelectedValue) == 1)
+            //{
+            //    //if (leavedays.TotalDays < policy.MinDays || leavedays.TotalDays >= policy.MaxDays)
+            //    if (leavedays < policy.MinDays || leavedays > policy.MaxDays)
+            //    {
+            //        Helper.CustomMessage($"Applicant is asking for more days of leaves compared to the Maximum Days allowed for {policy.PolicyName}", "Max Days", RadMessageIcon.Exclamation);
+            //        return false;
+            //    }
+            //    //if (leavedays.TotalDays > Convert.ToInt32(lbBalance.Text))                
+            //    if (leavedays > Convert.ToInt32(lbBalance.Text))
+            //    {
+            //        Helper.CustomMessage($"Applicant is asking for more days of leaves compared to the Leave Balance he has", "Leave Balance", RadMessageIcon.Exclamation);
+            //        return false;
+            //    }
+
+            //    return true;
+            //}
+
+            if (policy.FemaleOnly == true && employee.GenderId != 2)
+            {
+                Helper.CustomMessage($"Policy is applicable to Females Only", "Female Only Policy", RadMessageIcon.Exclamation);
+                return false;
+            }
+
+            if(cbLeaveType.SelectedValue.ToString() == "6")
+            {
+                var rows = previousLeaves.AsEnumerable();
+            
+                bool overlap = rows.Where(w => w.Field<string>("LeaveType") == "PRE").Any();
+                if (overlap == false)
+                {
+                    Helper.CustomMessage($"PRE-NATAL Leaves are not exist in system, please assign those first", "No PRE-NATAL Leaves", RadMessageIcon.Exclamation);
+                    return false;
+                }
+            }
+
+
+            if (leavedays < policy.MinDays)
+            {
+                Helper.CustomMessage($"Applicant is asking for less days of leaves compared to the Minimum Days allowed for {policy.PolicyName}", "Minimum Days ", RadMessageIcon.Exclamation);
+                return false;
+
+            }
+
+            //if (leavedays.TotalDays > policy.MaxDays)
+            if (leavedays > policy.MaxDays)
+            {
+                Helper.CustomMessage($"Applicant is asking for more days of leaves compared to the Maximum Days allowed for {policy.PolicyName}", "Max Days", RadMessageIcon.Exclamation);
+                return false;
+            }
+
+            //Testing Previledge Leave Policy
+            if (Convert.ToInt32(cbLeaveType.SelectedValue) == 2)
+            {
+                ////if (leavedays.TotalDays < policy.MinDays)
+                //if (leavedays < policy.MinDays)
+                //{
+                //    Helper.CustomMessage($"Applicant is asking for Minimum Day allowed for {policy.PolicyName}", "Minimum Leave Days ", RadMessageIcon.Exclamation);
+                //    return false;
+
+                //}
+
+                ////if (leavedays.TotalDays > policy.MaxDays)
+                //if (leavedays > policy.MaxDays)
+                //{
+                //    Helper.CustomMessage($"Applicant is asking for more days of leaves compared to the Maximum Days allowed for {policy.PolicyName}", "Max Days", RadMessageIcon.Exclamation);
+                //    return false;
+                //}
+
+                //if (leavedays.TotalDays > Convert.ToInt32(lblPLBalance.Text))
+                if (leavedays > Convert.ToInt32(lblPLBalance.Text))
+                {
+                    Helper.CustomMessage($"Applicant is asking for more days of leaves compared to the Leave Balance he has", "Leave Balance", RadMessageIcon.Exclamation);
+                    return false;
+                }
+
+                return true;
+            }
+            else
+            {
+                if (leavedays > Convert.ToInt32(lbBalance.Text))
+                {
+                    Helper.CustomMessage($"Applicant is asking for more days of leaves compared to the Leave Balance he has", "Leave Balance", RadMessageIcon.Exclamation);
+                    return false;
+                }
+
+                return true;
+            }
+
+
+            return false;
+
+
+        }
+        private void GetYearAndLeaveType()
         {
             try
             {
-              
+
                 var atBackYear = Convert.ToInt32(
                     policyTable.AsEnumerable()
                     .Where(x => x.Field<int>("Id") == 1)
                     .Select(row => row.Field<byte>("BackYearsAllowed"))
                     .FirstOrDefault());
-       
+
 
                 for (int i = serverDate.Year + 1; i >= serverDate.Year - atBackYear; i--)
                 {
@@ -265,19 +512,19 @@ namespace HRMS.Transactions
 
                 //    conn.Close();
 
-                    //Logger("SUCCESS : OK || GetYearAndLeaveType() || frmLeave.cs");
+                //Logger("SUCCESS : OK || GetYearAndLeaveType() || frmLeave.cs");
                 //}
             }
             catch (Exception exception)
             {
                 //Logger("ERROR : " + exception.Message.ToString() + " || GetYearAndLeaveType() || frmLeave.cs || " + (new System.Diagnostics.StackFrame(0, true)).GetFileLineNumber().ToString());
                 Helper.CustomMessage("No location allocated to User", "Information", RadMessageIcon.Exclamation);
-               
+
             }
         }
         private void picInformation_Click(object sender, EventArgs e)
         {
-            
+
             try
             {
                 if (true)//maternityLeaveCount == 0)
@@ -338,7 +585,7 @@ namespace HRMS.Transactions
             //    {
             //        btnSave.Enabled = true;
             //        lblLeaveYear.Text = cbYear.Text;
-                    
+
             //        //GetLeaveBalance(employeeNumber);
             //        if (cbYear.ValueMember != null && cbYear.ValueMember != "")
             //        {
@@ -359,72 +606,45 @@ namespace HRMS.Transactions
             //        }
             //    }
             //}
-            
+
         }
 
         private void MapEmployee(string empid)
         {
             try
             {
-                DataTable employeeTable = employeeDB.GetAllEmployee( employeeID:empid);
+                DataTable employeeTable = employeeDB.GetAllEmployee(employeeID: empid);
                 employee = employeeDB.GetEmployee(Convert.ToInt32(empid));
-                
 
-                DataRow row = employeeTable.Rows[0];
-                txtEmpID.Text = empid;
-                employeeNumber = Convert.ToInt32(txtEmpID.Text);
-                txtEmpName.Text = row["EmployeeName"].ToString();
-                txtEmpStatus.Text = row["EmpStatus"].ToString();
-                txtDesignation.Text = row["Designation"].ToString();
-                txtDeptName.Text = row["DepartmentName"].ToString();  
-                txtJoiningDate.Text = row["DateOfJoining"].ToString();    
-                txtLocation.Text = row["LocationName"].ToString();
-                
+                if (employeeTable.Rows.Count > 0)
+                {
 
+                    DataRow row = employeeTable.Rows[0];
+                    txtEmpID.Text = empid;
+                    employeeNumber = Convert.ToInt32(txtEmpID.Text);
+                    txtEmpName.Text = row["EmployeeName"].ToString();
+                    txtEmpStatus.Text = row["EmpStatus"].ToString();
+                    txtDesignation.Text = row["Designation"].ToString();
+                    txtDeptName.Text = row["DepartmentName"].ToString();
+                    txtJoiningDate.Text = row["DateOfJoining"].ToString();
+                    txtLocation.Text = row["LocationName"].ToString();
+
+                }
             }
             catch (Exception e)
             {
 
                 Helper.ErrorMessage(e);
-                
+
             }
         }
 
-        private void searchEmployee_Click(object sender, EventArgs e)
-        {
-              
-            try
-            {
-                frmRecordSearch objRecordSearch = new frmRecordSearch(93);
-                objRecordSearch.ShowDialog();
-                ClearControls();
-                if (objRecordSearch.ReturnColumn != string.Empty)
-                {
-                    employeeNumber = Convert.ToInt32(objRecordSearch.ReturnColumn);
-                    MapEmployee(objRecordSearch.ReturnColumn);
 
-                    .Where(x => x.Field<int>("Id") == 1)
-                    .Select(row => row.Field<byte>("BackYearsAllowed"))
-                    .FirstOrDefault());
 
-                    lblLeaveAllowed.Text = policyTable.AsEnumerable()
-                        .Where(x => x.Field<int>("LeaveTypeID") == 1 && x.Field<int>("EmployeeTypeID") == employee.EmployementTypeID)
-                        .Select(row => row.Field<int>("TotalDays"))
-                        .FirstOrDefault();
-                        leavesDB.GetCasualLeaveBalance(employeeNumber, cbYear.Text);
-                    leavesDB.GetTotalAvailablePLBalance(employeeNumber);
-                }
-            }
-            catch (Exception ex)
-            {
-                Helper.ErrorMessage(ex);
-            }
-        }
-
-        private void txtEmpID_TextChanged(object sender, EventArgs e)
-        {
-            btnSave.Enabled = false;
-        }
+        // private void txtEmpID_TextChanged(object sender, EventArgs e)
+        // {
+        //     btnSave.Enabled = false;
+        // }
 
         private void txtEmpID_KeyDown(object sender, KeyEventArgs e)
         {
@@ -436,41 +656,16 @@ namespace HRMS.Transactions
                     if (txtEmpID.Text == "")
                     {
                         ClearAllFields();
-                        btnSave.Enabled = false;
+                        //btnSave.Enabled = false;
                         Helper.CustomMessage("Please input Employee Number", "Information", RadMessageIcon.Exclamation);
-                        
+
                     }
                     else
 
                     {
-                        ClearAllFields();
-                        MapEmployee(txtEmpID.Text);
-                        //GetLeaveBalance(employeeNumber);
-                        //Getting Maternity check
-                        //areMaternityAvaialble = areMaternetityLeavesAvailable(employeeNumber);
-                        //Getting PL Balance
-                        //GetPLBalance(employeeNumber);
-                        LastLeaveTaken();
+                        employeeNumber = Convert.ToInt32(txtEmpID.Text);
+                        GetEmployeeInformation(employeeNumber);
 
-                        
-                        //cLorPl = cbLeaveType.Text;
-
-                        rbPre.Enabled = false;
-                        rbPost.Enabled = false;
-
-                        if (employee.EmployementTypeID < 5)
-                        {
-                            btnSave.Enabled = false;
-                            cbYear.Enabled = false;
-                            cbLeaveType.Enabled = false;
-                        }
-                        else
-                        {
-                            btnSave.Enabled = true;
-                            cbYear.Enabled = true;
-                            cbLeaveType.Enabled = true;
-                        }
-                        
                     }
                 }
             }
@@ -529,22 +724,22 @@ namespace HRMS.Transactions
                         break;
 
 
-                        
+
                 }
 
-                
-                        
+
+
             }
             catch (Exception exception)
             {
                 Helper.ErrorMessage(exception);
             }
         }
-        private void GetLeavePolicyData()   
+        private void GetLeavePolicyData()
         {
             try
             {
-               policyTable = _policyDB.GetAllLeavePolicy(isActive: true);
+                policyTable = _policyDB.GetAllLeavePolicy(isActive: true);
             }
             catch (Exception exception)
             {
@@ -553,211 +748,248 @@ namespace HRMS.Transactions
             }
         }
 
-        //private void GetLeaveBalance(int empNo)
-        //{
-        //    try
-        //    {
-        //        if (isPGUser && HR_calcLeavefrmJoining)
-        //        {
-
-        //        }
-        //        else if (!isPGUser && HR_calcLeavefrmJoining)
-        //        {
-        //            bool isNormalLeaveComputation = false;
-        //            DateTime EmployeeYearStarts;
-
-        //            if (employee.Statusdate.Month <= DateTime.Now.Month && employee.Statusdate.Year == Convert.ToInt32(cbYear.Text))
-        //            {
-        //                EmployeeYearStarts = new DateTime(Convert.ToInt32(cbYear.Text), employee.Statusdate.Month, employee.Statusdate.Day);
-        //            }
-        //            else
-        //            {
-        //                EmployeeYearStarts = new DateTime(Convert.ToInt32(cbYear.Text), employee.Statusdate.Month, employee.Statusdate.Day);
-        //                isNormalLeaveComputation = true;
-        //            }
-
-        //            int annualLeaves = 0;
-                    //int casualBalance = leavesDB.GetCasualLeaveBalance(employee.EmployeeID, EmployeeYearStarts.Year);
-
-        //            /****************************                                    HR                                   *****************************/
-        //            //Condition for permanent Employee and DailyWages
-        //            if (employee.EmployementTypeID == 1 || employee.EmployementTypeID == 4)
-        //            {
-        //                //computedLeavesCasual;
-        //                if (isNormalLeaveComputation)
-        //                {
-        //                    annualLeaves = permanentLeavesCasual;
-        //                }
-        //                else
-        //                {
-        //                    // double comuteRemainingLBalance = (12.0 - pgYearStarts.Month+1) / 12;
-        //                    double LeavesAdded = 12.0 - EmployeeYearStarts.Month;
-        //                    double LeavesWithJoiningMonth = LeavesAdded + 1.0;
-        //                    double comuteRemainingLBalance = LeavesWithJoiningMonth / 12;
-        //                    annualLeaves = Convert.ToInt32(Math.Floor(permanentLeavesCasual * comuteRemainingLBalance));
-        //                }
-        //            }
-        //            //Condition for contract Employee
-        //            if (employee.EmployementTypeID == 3)
-        //            //Excluding PG and Doctors
-        //            //&&!cbPostDesignations.Items.Contains(txtDesignation.Text) || !cbTRMODesignations.Items.Contains(txtDesignation.Text) && txtDeptName.Text!= "PATHOLOGY")
-        //            {
-        //                if (isNormalLeaveComputation)
-        //                {
-        //                    annualLeaves = contractLeavesCasual;
-        //                }
-        //                else
-        //                {
-        //                    double comuteRemainingLBalance = (12.0 - EmployeeYearStarts.Month) / 12;
-        //                    annualLeaves = Convert.ToInt32(Math.Floor(contractLeavesCasual * comuteRemainingLBalance));
-        //                }
-
-        //            }
-
-        //            lblLeaveAllowed.Text = annualLeaves.ToString();
-
-        //            //for(int i=DateTime.)
-
-        //            leaveBalance = annualLeaves - casualBalance;
-        //            if (leaveBalance < 0)
-        //            {
-        //                lbBalance.Text = "0";
-        //            }
-        //            else
-        //            {
-        //                lbBalance.Text = leaveBalance.ToString();
-        //            }
-
-        //            //lbTotLeaves.Text = annualLeaves.ToString();
-        //            lbEarnLeave.Text = casualBalance.ToString();
-
-        //            //Showing error if leave balance had exceeded 
-        //            if (casualBalance >= annualLeaves && employee.EmployementTypeID == 1 && isLeaveExceed == false
-        //                || casualBalance >= annualLeaves && employee.EmployementTypeID == 4 && isLeaveExceed == false
-        //                || casualBalance >= contractLeavesCasual && employee.EmployementTypeID == 3 && isLeaveExceed == false && !isPGUser
-        //                || casualBalance >= annualLeaves && employee.EmployementTypeID == 3 && isLeaveExceed == false)
-        //            {
+        private void GetEmployeeInformation(int empid)
+        {
+            MapEmployee(empid.ToString());
+            previousLeaves = leavesDB.GetAllLeavesRequest(empID: employeeNumber, isactive: true);
+            if (previousLeaves.Rows.Count > 0)
+            {
+                dgvPreviousLeaves.DataSource = previousLeaves;
+            }
+            else
+            {
+                dgvPreviousLeaves.DataSource = null;
+            }
 
 
-        //                if (txtEmpName.Text == "")
-        //                {
 
-        //                }
-        //                else
-        //                {
+            //btnSave.Enabled = true;
+        }
+        private void searchEmployee_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                frmRecordSearch objRecordSearch = new frmRecordSearch(93);
+                var filter = " where isactive=1 and OrganizationID in (";
+                foreach (var l in orgList)
+                {
+                    filter += l.ToString() + ",";
+                }
+                filter = filter.TrimEnd(',');
+                filter += ") ";
 
-        //                    Helper.CustomMessage(txtEmpName.Text + "\nCL leaves balance have come to\nan end! For additional leave entry for \nthis user" + " Contact IT department.", "Information", RadMessageIcon.Exclamation);
-        //                    btnSave.Visible = false;
-        //                    cbLeaveType.Text = "WITHOUT PAY";
-        //                }
+                objRecordSearch.Filter = filter;
 
-        //            }
-        //            else btnSave.Visible = true;
-        //        }
-        //        else
-        //        {
-        //            int annualLeaves = 0;
-
-        //            /****************************                                    HR                                   *****************************/
-
-        //            //Condition for permanent Employee and DailyWages
-        //            if (employee.EmployementTypeID == 1 || employee.EmployementTypeID == 4) // &&
-        //                                                                                    //Excluding PG and Doctors
-        //                                                                                    //!cbPostDesignations.Items.Contains(txtDesignation.Text) || !cbTRMODesignations.Items.Contains(txtDesignation.Text))
-        //            {
-        //                annualLeaves = permanentLeavesCasual; //computedLeavesCasual;
-        //            }
-
-        //            //Condition for contract Employee
-        //            if (employee.EmployementTypeID == 3) // &&
-        //                                                 //Excluding PG and Doctors
-        //                                                 //(!cbPostDesignations.Items.Contains(txtDesignation.Text) || !cbTRMODesignations.Items.Contains(txtDesignation.Text)))
-        //            {
-        //                annualLeaves = contractLeavesCasual;
-        //            }
+                objSecManagerDB.UpdateLov(93, filter);
 
 
-        //            //LEAVE FOR SECURITY AND CONTRACTUAL
-        //            annualLeaves = leavesDB.GetSpecialEmployeeLeaveCount(employee.EmployeeID);
+                objRecordSearch.ShowDialog();
+                objSecManagerDB.UpdateLov(93, $" where isactive=1");
+                
+                ClearControls();
+                if (objRecordSearch.ReturnColumn != string.Empty)
+                {
+                    employeeNumber = Convert.ToInt32(objRecordSearch.ReturnColumn);
+                    GetEmployeeInformation(employeeNumber);
+
+                    cbLeaveType_SelectedIndexChanged(null, null);
+                }
+            }
+            catch (Exception ex)
+            {
+                Helper.ErrorMessage(ex);
+            }
+        }
+
+        private void cbLeaveType_SelectedIndexChanged(object sender, Telerik.WinControls.UI.Data.PositionChangedEventArgs e)
+        {
+            if (cbLeaveType.SelectedIndex >= 0 && employeeNumber != 0)
+            {
+
+                policy = _policyDB.GetLeavePolicyByTypes(employee.EmployementTypeID, (int)cbLeaveType.SelectedValue);
+                //lbCLTaken.Text = leavesDB.GetCasualLeaveBalance(employeeNumber, cbYear.Text).ToString();
+                if (policy != null)
+                {
+                    lblLeaveAllowed.Text = policy.TotalDays.ToString();
+                    //lbBalance.Text = (policy.TotalDays - Convert.ToInt32(lbCLTaken.Text)).ToString();
+
+                }
 
 
-        //            /****************************                                    PG                                      *****************************/
+                PLData pLData = leavesDB.GetTotalAvailablePLBalance(employeeNumber);
+                lblPLBalance.Text = pLData.PLBalance.ToString();
+                lblPLEarned.Text = pLData.TotalPL.ToString();
+                lblPLTaken.Text = pLData.PLTaken.ToString();
+
+                var pl = leavesDB.GetCasualLeaveBalance(employeeNumber, cbYear.Text, (int)cbLeaveType.SelectedValue);
+                if (pl != null)
+                {
+                    if ((int)cbLeaveType.SelectedValue == 2)
+                    {
+                        lbCLTaken.Text = "0";
+                        lbBalance.Text = "0";
+                        lblLeaveAllowed.Text = "0";
+                        lblLeaveType.Text = "";
+                    }
+                    else
+                    { 
+                        lbCLTaken.Text = pl.PLTaken.ToString();
+                        lbBalance.Text = pl.PLBalance.ToString();
+                        lblLeaveAllowed.Text = pl.TotalPL.ToString();
+                        lblLeaveType.Text = cbLeaveType.Text;
+                    }
+                }
 
 
-        //            //        //Condition for FCPS PG / Post Fellow / Dip.Card.PG
-        //            //        if (cbPostDesignations.Items.Contains(txtDesignation.Text))
-        //            //        {
-        //            //            annualLeaves = FCPSPOSTLeaves;
-        //            //        }
 
-        //            //        //Condition for Clinical Fellow / PG Trainee /TRMO
+            }
+        }
 
-        //            //        if (cbTRMODesignations.Items.Contains(txtDesignation.Text))
-        //            //        {
-        //            //            annualLeaves = clinicalPGTRMOLeaves;
-        //            //        }
+        private void cbYear_SelectedIndexChanged(object sender, Telerik.WinControls.UI.Data.PositionChangedEventArgs e)
+        {
+            //if (cbYear.SelectedIndex > -1 && employeeNumber != 0 && cbLeaveType.SelectedValue == (object)1)
+            //{
+            //    //lbCLTaken.Text = leavesDB.GetCasualLeaveBalance(employeeNumber, cbYear.Text).ToString();
+            //    //lbBalance.Text = (policy.TotalDays - Convert.ToInt32(lbCLTaken.Text)).ToString();
+            //    var pl = leavesDB.GetCasualLeaveBalance(employeeNumber, cbYear.Text, (int)cbLeaveType.SelectedValue);
+            //    if (pl != null)
+            //    {
+            //        lbCLTaken.Text = pl.PLTaken.ToString();
+            //        lbBalance.Text = pl.PLBalance.ToString();
+            //        lblLeaveAllowed.Text = pl.TotalPL.ToString();
+            //    }
 
-        //            //        /****************************                                   END OF  PG                                 *****************************/
-        //            //        //if (DateTime.Now.Year > Int32.Parse(cbYear.Text))
-        //            //        //{
-        //            //        //    annualLeaves = permanentLeavesCasual;
-        //            //        //}
-        //            //        lblLeaveAllowed.Text = annualLeaves.ToString();
-        //            //        int casualBalance = (int)cmd.ExecuteScalar();
+            //}
+            cbLeaveType_SelectedIndexChanged(null, null);
+        }
 
-        //            //        //for(int i=DateTime.)
 
-        //            //        leaveBalance = annualLeaves - casualBalance;
-        //            //        if (leaveBalance < 0)
-        //            //        {
-        //            //            lbBalance.Text = "0";
-        //            //        }
-        //            //        else
-        //            //        {
-        //            //            lbBalance.Text = leaveBalance.ToString();
-        //            //        }
+        private void dtLeaveTo_ValueChanged(object sender, EventArgs e)
+        {
 
-        //            //        //lbTotLeaves.Text = annualLeaves.ToString();
-        //            //        lbEarnLeave.Text = casualBalance.ToString();
+            SelectedDateChange();
 
-        //            //        //Showing error if leave balance had exceeded 
-        //            //        if (casualBalance >= annualLeaves && empStatus == 5 && isLeaveExceed == false
-        //            //            || casualBalance >= 20 && empStatus == 6 && isLeaveExceed == false
-        //            //            || casualBalance >= contractLeavesCasual && empStatus == 7 && isLeaveExceed == false && userType != "PG"
-        //            //            || casualBalance >= annualLeaves && empStatus == 7 && isLeaveExceed == false)
-        //            //        {
 
-        //            //            //lbTotLeaves.Text = "0";
-        //            //            //lbTotLeaves.BackColor = Color.Crimson;
-        //            //            //lbTotLeaves.ForeColor = Color.Yellow;
+        }
 
-        //            //            if (txtEmpName.Text == "")
-        //            //            {
+        private void SelectedDateChange()
+        {
+            // var fromDate= dtLeaveFrom.Value.Date;
+            // var toDate= dtLeaveTo.Value.Date.AddDays(1);
+            //
+            // // Get the difference of two dates
+            // leavedays = (toDate-fromDate);
+            //
+            //
+            //
+            // if (dtLeaveTo.Value < dtLeaveFrom.Value)
+            // {
+            //     lblLeaveDays.Text = "SELECT A VALID DATE PLEASE";
+            //     btnSave.Enabled = false;
+            // }
+            // else
+            // {
+            //     if (leavedays.Days <= 1)
+            //     {
+            //         lblLeaveDays.Text = "SYSTEM WILL SAVE " + Math.Abs(leavedays.Days) + " DAY OF LEAVE";
+            //     }
+            //     else
+            //     {
+            //         lblLeaveDays.Text = "SYSTEM WILL SAVE " + Math.Abs(leavedays.Days) + " DAYS OF LEAVES";
+            //     }
+            //     btnSave.Enabled = true;
+            // }
+        }
 
-        //            //            }
-        //            //            else
-        //            //            {
-        //            //                myMessageBox message = new myMessageBox(txtEmpName.Text + "\nCL leaves balance have come to\nan end! For additional leave entry for \nthis user" + " Contact IT department.", false);
-        //            //                message.ShowDialog();
-        //            //                message.Dispose();
-        //            //                btnSave.Visible = false;
-        //            //            }
+        private void dtLeaveFrom_ValueChanged(object sender, EventArgs e)
+        {
+            // SelectedDateChange();
+            dtLeaveTo.Value = dtLeaveFrom.Value;
+            txtTotalDays_TextChanged(null, null);
+        }
 
-        //            //        }
-        //            //        else btnSave.Visible = true;
-        //            //        conn.Close();
-        //            //    }
-        //            //    }
-        //            //    Logger("SUCCESS : OK || GetLeaveBalance(" + empNo + ") || frmLeave.cs");
-        //            //}
-        //            //catch (Exception exception)
-        //            //{
-        //            //    Logger("ERROR : " + exception.Message.ToString() + " || GetLeaveBalance(" + empNo.ToString() + ") || frmLeave.cs || " + (new System.Diagnostics.StackFrame(0, true)).GetFileLineNumber().ToString());
+        private void btnClose_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
 
-        //            //    MessageBox.Show(exception.Message.ToString());
+        }
 
-        //        }
-        //    }
-        //}
+        private void btnSave_Click_1(object sender, EventArgs e)
+        {
+
+
+
+        }
+
+        private void dgvPreviousLeaves_CellDoubleClick(object sender, Telerik.WinControls.UI.GridViewCellEventArgs e)
+        {
+            try
+            {
+                int leaveId = Convert.ToInt32(dgvPreviousLeaves.Rows[e.RowIndex].Cells["id"].Value);
+
+                DialogResult dResult = MessageBox.Show("Are you sure that you want to delete this Leave Record?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+                if (dResult == DialogResult.Yes)
+                {
+                    leavesDB.DeleteLeaves(leaveId, m_objUser.SesssionId);
+                    MessageBox.Show("Record has been deleted successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    //picInformation_Click(null, null);
+                    //ClearControls();
+                    GetEmployeeInformation(employeeNumber);
+
+                    cbLeaveType_SelectedIndexChanged(null, null);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void txtTotalDays_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Get the text in the textbox including the character being typed
+            string currentText = txtTotalDays.Text + e.KeyChar;
+
+            // Check if the current text matches the pattern
+            string pattern = @"^(?:[1-9]\d?|[12]\d{2}|3[0-5]\d|36[0-5])$";
+            if (!Regex.IsMatch(currentText, pattern) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+
+        }
+
+        private void txtTotalDays_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (txtTotalDays.Text != string.Empty)
+                {
+                    if (txtTotalDays.Text == "0")
+                    {
+                        txtTotalDays.Text = "1";
+                        leavedays = 1;
+                        dtLeaveTo.Value = dtLeaveFrom.Value.AddDays(leavedays - 1);
+                    }
+                    else
+                    {
+                        leavedays = Convert.ToInt32(txtTotalDays.Text);
+                        dtLeaveTo.Value = dtLeaveFrom.Value.AddDays(leavedays - 1);
+                    }
+
+                }
+                else
+                {
+                    dtLeaveTo.Value = dtLeaveFrom.Value;
+                }
+
+
+            }
+            catch (Exception exception)
+            {
+                Helper.ErrorMessage(exception);
+            }
+        }
     }
 }

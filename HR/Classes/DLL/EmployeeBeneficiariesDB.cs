@@ -250,6 +250,7 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_strRelationship",objEmployeeBeneficiaries.Relationship);
 			dbCom.Parameters.AddWithValue("@p_nShare",objEmployeeBeneficiaries.Share);
 			dbCom.Parameters.AddWithValue("@p_strAddress",objEmployeeBeneficiaries.Address);
+			//dbCom.Parameters.AddWithValue("@p_nAge",objEmployeeBeneficiaries.Age);
 			
 			
 			dbCom.Parameters.AddWithValue("@p_nSessionID_Update",objEmployeeBeneficiaries.SessionID_Update);

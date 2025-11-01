@@ -53,6 +53,7 @@ namespace HRMS
             this.radSeparator1 = new Telerik.WinControls.UI.RadSeparator();
             this.label8 = new System.Windows.Forms.Label();
             this.txtBackYear = new Telerik.WinControls.UI.RadMaskedEditBox();
+            this.chkFemaleOnly = new Telerik.WinControls.UI.RadCheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.cmbEmpType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cmbLeave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMaxDays)).BeginInit();
@@ -66,6 +67,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtPolicyName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBackYear)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkFemaleOnly)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
             // 
@@ -308,12 +310,22 @@ namespace HRMS
             this.txtBackYear.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtBackYear.ThemeName = "ControlDefault";
             // 
+            // chkFemaleOnly
+            // 
+            this.chkFemaleOnly.Location = new System.Drawing.Point(112, 265);
+            this.chkFemaleOnly.Name = "chkFemaleOnly";
+            this.chkFemaleOnly.Size = new System.Drawing.Size(136, 18);
+            this.chkFemaleOnly.TabIndex = 235;
+            this.chkFemaleOnly.Text = "Female Only Allowance";
+            this.chkFemaleOnly.ThemeName = "ControlDefault";
+            // 
             // frmMasterLeavePolicy
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
-            this.ClientSize = new System.Drawing.Size(494, 280);
+            this.ClientSize = new System.Drawing.Size(494, 300);
+            this.Controls.Add(this.chkFemaleOnly);
             this.Controls.Add(this.radSeparator1);
             this.Controls.Add(this.txtPolicyName);
             this.Controls.Add(this.radLabel8);
@@ -362,6 +374,7 @@ namespace HRMS
             ((System.ComponentModel.ISupportInitialize)(this.txtPolicyName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radSeparator1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBackYear)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkFemaleOnly)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -392,5 +405,6 @@ namespace HRMS
         private Telerik.WinControls.UI.RadSeparator radSeparator1;
         private System.Windows.Forms.Label label8;
         private Telerik.WinControls.UI.RadMaskedEditBox txtBackYear;
+        private Telerik.WinControls.UI.RadCheckBox chkFemaleOnly;
     }
 }

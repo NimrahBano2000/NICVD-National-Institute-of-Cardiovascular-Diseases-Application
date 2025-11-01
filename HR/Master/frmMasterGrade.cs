@@ -75,26 +75,30 @@ namespace HRMS.Master
                 _grade = new MasterGrade();
                 _grade.Grade = txtGrade.Text;
                 _grade.Id = gradeID;
-                if (companyUpdate)
+
+                DataTable duplicate = gradeDB.GetAllMasterGrade(grade:txtGrade.Text);
+                if (duplicate.Rows.Count>0)
                 {
-                    gradeDB.UpdateMasterGrade(_grade);
-                    Helper.UpdateMessage("Grade");
+                    Helper.CustomMessage("Value already Exists!","Duplicate",RadMessageIcon.Exclamation);
+
                 }
                 else
                 {
-                    DataTable duplicate = gradeDB.GetAllMasterGrade(grade:txtGrade.Text);
-                    if (duplicate.Rows.Count>0)
+                    if (companyUpdate)
                     {
-                        Helper.CustomMessage("Value already Exists!","Duplicate",RadMessageIcon.Exclamation);
-
+                        gradeDB.UpdateMasterGrade(_grade);
+                        Helper.UpdateMessage("Grade");
                     }
                     else
                     {
                         gradeDB.InsertMasterGrade(_grade);
-                         Helper.SaveMessage("Grade");
+                        Helper.SaveMessage("Grade");
                     }
+
+                    btnClear_Click(null,null);
+                  
                 }
-                
+
             }
 
             LoadGradeData();
@@ -111,7 +115,7 @@ namespace HRMS.Master
                     isGradeActive = Convert.ToBoolean(dtGradeMaster.Rows[e.RowIndex].Cells[2].Value);
                     if (MessageBox.Show("Are you sure you want to Enable/Disable this Record", "Activate/Deactivate Grade", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        gradeDB.ToggleGradeStatus(gradeID, !isGradeActive);
+                        gradeDB.ToggleGradeStatus(gradeID, !isGradeActive, Security.Session.getObject(null).MasterUserCreation.SesssionId);
                         LoadGradeData();
                     }
                     else
@@ -129,6 +133,9 @@ namespace HRMS.Master
 
         private void dgvCompanyMaster_CellDoubleClick(object sender, Telerik.WinControls.UI.GridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0)
+                return;
+
             try
             {
                 txtGrade.Text = dtGradeMaster.Rows[e.RowIndex].Cells[1].Value.ToString();

@@ -188,6 +188,7 @@ namespace HRMS
 			dbCom.Parameters.AddWithValue("@p_dtDofBirth",objEmployeeDependents.DofBirth);
 			dbCom.Parameters.AddWithValue("@p_strCNICorBForm",objEmployeeDependents.CNICorBForm);
 			dbCom.Parameters.AddWithValue("@p_nEmployeeID",objEmployeeDependents.EmployeeID);
+			//dbCom.Parameters.AddWithValue("@p_nCandidateID",objEmployeeDependents.CandidateID);
 			dbCom.Parameters.AddWithValue("@SessionIDUpdate",objEmployeeDependents.SessionID_Update);
 			//dbCom.Parameters.AddWithValue("@p_nBranchId",objEmployeeDependents.BranchId);
 			//dbCom.Parameters.AddWithValue("@p_bIsActive",objEmployeeDependents.IsActive);

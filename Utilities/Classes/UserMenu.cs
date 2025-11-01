@@ -263,6 +263,10 @@ namespace Utilities
         public static int ItemListReport = 458;
         public static int BillRegisterReport = 459;
 
+
+        public static int LoanManagement = 460;
+        public static int Leaves = 461;
+
     }
 }
 

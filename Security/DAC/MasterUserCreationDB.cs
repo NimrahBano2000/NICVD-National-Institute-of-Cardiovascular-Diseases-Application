@@ -65,6 +65,7 @@ namespace Security
            dbCom.Parameters.AddWithValue("@isHOD", objMasterUserCreation.IsHOD);
            dbCom.Parameters.AddWithValue("@p_nCostCenterID", objMasterUserCreation.CostCenterID);
            dbCom.Parameters.AddWithValue("@p_nUserTypeID", objMasterUserCreation.UserTypeID);
+           dbCom.Parameters.AddWithValue("@p_nOrganizationID", objMasterUserCreation.OrganizationID);
            dbCom.Parameters.AddWithValue("@p_bIsActive", objMasterUserCreation.IsActive);
            dbCom.Parameters.AddWithValue("@p_nDefaultApplicationID", objMasterUserCreation.DefaultApplicationID);
            dbCom.Parameters.AddWithValue("@p_strTerminal", objMasterUserCreation.Terminal);
@@ -122,8 +123,17 @@ namespace Security
 			pEmployeeId.SqlDbType = SqlDbType.Int;
 			pEmployeeId.Direction = ParameterDirection.Output;
 			dbCom.Parameters.Add(pEmployeeId);
-            
-            SqlParameter pCommitteeID = new SqlParameter();
+
+
+
+			SqlParameter pOrganizationId = new SqlParameter();
+			pOrganizationId.ParameterName = "@p_nOrganizationID";
+			pOrganizationId.SqlDbType = SqlDbType.TinyInt;
+			pOrganizationId.Direction = ParameterDirection.Output;
+			dbCom.Parameters.Add(pOrganizationId);
+
+
+			SqlParameter pCommitteeID = new SqlParameter();
             pCommitteeID.ParameterName = "@CommitteeID";
             pCommitteeID.SqlDbType = SqlDbType.Int;
             pCommitteeID.Direction = ParameterDirection.Output;
@@ -253,6 +263,7 @@ namespace Security
 			objMasterUserCreation.EmployeeId = Int32.Parse(pEmployeeId.Value.ToString()); 
             objMasterUserCreation.CommitteeTypeID = Int32.Parse(pCommitteeID.Value.ToString());
 			objMasterUserCreation.CostCenterID = Int16.Parse(pCostCenterId.Value.ToString());
+            objMasterUserCreation.OrganizationID = Int16.Parse(pOrganizationId.Value.ToString());
 			objMasterUserCreation.EmployeeName = pEmployeeName.Value.ToString();
 			objMasterUserCreation.Password = pPassword.Value.ToString();
 			objMasterUserCreation.IsADUser = Boolean.Parse(pIsADUser.Value.ToString());
@@ -270,17 +281,69 @@ namespace Security
 			objMasterUserCreation.UpdatedBy = Int32.Parse(pUpdatedBy.Value.ToString());
 			objMasterUserCreation.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
 			objMasterUserCreation.BranchID = Int16.Parse(pBranchID.Value.ToString());
-			objMasterUserCreation.UserID = userID;
 			objMasterUserCreation.SesssionId = GetSessionIDOnLogin(userID);
+			objMasterUserCreation.UserID = userID;
 
 			return objMasterUserCreation;
 		}
+
+        public int GetSessionIDOnLogin(int userId)
+        {
+			
+            if (Connection.HMSConnection.State == ConnectionState.Open)
+                Connection.HMSConnection.Close();
+
+
+            SqlConnection dbConn = Connection.HMSConnection;
+            SqlCommand dbCom = new SqlCommand("usp_GetSessionIDForLogin", dbConn);
+            dbCom.CommandType = CommandType.StoredProcedure;
+			
+            dbCom.Parameters.AddWithValue("@p_nUserID", userId);
+            dbCom.Parameters.AddWithValue("@str_Terminal", Helper.Terminal);
+            dbCom.Parameters.AddWithValue("@str_TerminalIP", Helper.TerminalIP );
+
+            /*Output Parameters*/
+            SqlParameter pSessionID = new SqlParameter();
+            pSessionID.ParameterName = "@p_nSessionID";
+            pSessionID.SqlDbType = SqlDbType.Int;
+            pSessionID.Direction = ParameterDirection.Output;
+            dbCom.Parameters.Add(pSessionID);
+			
+            dbConn.Open();
+            dbCom.ExecuteNonQuery();
+            dbConn.Close();
+			
+            return Int32.Parse(pSessionID.Value.ToString());
+
+        }
+
+        public void SetLogOutSession(int sessionId)
+        {
+			
+            if (Connection.HMSConnection.State == ConnectionState.Open)
+                Connection.HMSConnection.Close();
+
+
+            SqlConnection dbConn = Connection.HMSConnection;
+            SqlCommand dbCom = new SqlCommand("usp_SetLogOutSession", dbConn);
+            dbCom.CommandType = CommandType.StoredProcedure;
+			
+            dbCom.Parameters.AddWithValue("@p_nSessionID", sessionId);
+            
+			
+            dbConn.Open();
+            dbCom.ExecuteNonQuery();
+            dbConn.Close();
+			
+
+        }
 
 		public DataTable GetAllMasterUserCreation(
             object userID = null,
             object loginName = null,
             object costcenterid = null,
             object committeeID = null,
+            object organizationId = null,
             object employeeId = null,
             object employeeName = null,
             object isHOD = null,
@@ -325,15 +388,10 @@ namespace Security
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nEmployeeId", System.DBNull.Value);
 			}
-            if (committeeID != null)
-            {
-                dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nCommitteeTypeID", committeeID);
-            }
-            else
-            {
-                dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nCommitteeTypeID", System.DBNull.Value);
-            }	
-			if (employeeName != null)
+            dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nOrganizationID", organizationId ?? System.DBNull.Value);
+            dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nCommitteeTypeID", committeeID ?? System.DBNull.Value);
+
+            if (employeeName != null)
 			{
 				dbAdapter.SelectCommand.Parameters.AddWithValue("@p_strEmployeeName", employeeName);
 			}
@@ -434,36 +492,6 @@ namespace Security
 			return dtMasterUserCreation;
 		}
 
-		public int GetSessionIDOnLogin(int userId)
-		{
-			
-			if (Connection.HMSConnection.State == ConnectionState.Open)
-				Connection.HMSConnection.Close();
-
-
-			SqlConnection dbConn = Connection.HMSConnection;
-			SqlCommand dbCom = new SqlCommand("usp_GetSessionIDForLogin", dbConn);
-			dbCom.CommandType = CommandType.StoredProcedure;
-			
-			dbCom.Parameters.AddWithValue("@p_nUserID", userId);
-			dbCom.Parameters.AddWithValue("@str_Terminal", Helper.Terminal);
-			dbCom.Parameters.AddWithValue("@str_TerminalIP", Helper.TerminalIP );
-
-            /*Output Parameters*/
-            SqlParameter pSessionID = new SqlParameter();
-			pSessionID.ParameterName = "@p_nSessionID";
-			pSessionID.SqlDbType = SqlDbType.Int;
-			pSessionID.Direction = ParameterDirection.Output;
-			dbCom.Parameters.Add(pSessionID);
-			
-			dbConn.Open();
-			dbCom.ExecuteNonQuery();
-			dbConn.Close();
-			
-			return Int32.Parse(pSessionID.Value.ToString());
-
-		}
-
 		public void DeleteMasterUserCreation(Int32 userID)
 		{
 
@@ -509,6 +537,7 @@ namespace Security
             {
                 dbCom.Parameters.AddWithValue("@p_strPassword", new UserDB().Encrypt(objMasterUserCreation.Password.ToString()));
             }
+            dbCom.Parameters.AddWithValue("@p_nOrganizationID", objMasterUserCreation.OrganizationID);
             dbCom.Parameters.AddWithValue("@p_nCommitteeTypeID", objMasterUserCreation.CommitteeTypeID);
             dbCom.Parameters.AddWithValue("@p_bIsADUser", objMasterUserCreation.IsADUser);
             dbCom.Parameters.AddWithValue("@p_nCostCenterID", objMasterUserCreation.CostCenterID);

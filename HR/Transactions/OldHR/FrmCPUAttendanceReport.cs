@@ -10,9 +10,12 @@ using System.Windows.Forms;
 using System.Configuration;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
+using Security;
+using Utilities;
+
 namespace HRMS
 {
-    public partial class FrmCPUAttendanceReport : Form
+    public partial class FrmCPUAttendanceReport : FormExtention
     {
         public FrmCPUAttendanceReport()
         {
@@ -24,7 +27,8 @@ namespace HRMS
         {
             InitializeComponent();
         }
-
+        
+        public MasterUserCreation m_objUser = Security.Session.getObject(null).MasterUserCreation;
         public static bool IsLoaded = false;
         DataTable dtDepartment = new DataTable();
         DataTable dtDesignation = new DataTable();
@@ -44,7 +48,7 @@ namespace HRMS
         
         public frmReportViewer objReportViewer = new frmReportViewer();
         
-        Attendance objAttendance = new Attendance();
+        AttendanceDB objAttendance = new AttendanceDB();
        
         private void FrmAttandenceReport_Load(object sender, EventArgs e)
         {
@@ -151,32 +155,6 @@ namespace HRMS
            
         }
 
-
-        private void GetAllAssignLocation()
-        {
-            //SqlConnection conn = new SqlConnection();
-            ////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
-            //conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
-            SqlConnection conn = Connection.FACEIDConnectionString;
-            conn.Open();
-            SqlCommand cmd2 = new SqlCommand();
-            cmd2.Connection = conn;
-
-            //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
-            cmd2.CommandText = "SELECT L.Location,lA.LocationID From tblLocationAllocated as la inner join tblLocation as l ON LA.LocationID=L.LocationID WHERE LA.UserID = '" + Convert.ToString(Global.dtUserLoginInfo.Rows[0]["userid"].ToString()) + "' order by l.LocationID";
-            SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
-            //dtUserLogin = new DataTable();
-            sda2.Fill(dtLocation);
-            conn.Close();
-            //dr = dtLocation.NewRow();
-            //dr["Location"] = "Select";
-            //dr["LocationID"] = -1;
-            //dtLocation.Rows.InsertAt(dr, 0);
-            cmbLocation.DataSource = dtLocation;
-            cmbLocation.DisplayMember = "Location";
-            cmbLocation.ValueMember = "LocationID";
-
-        }
 
         private void FrmAttandenceReport_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -402,28 +380,8 @@ namespace HRMS
             }
         }
 
-        private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            
-            frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
-            objfrmRousterUpdate.Show();
-        }
-
-        private void cmbReportType_SelectedIndexChanged(object sender, EventArgs e)
-        {
-           
-        }
-
-        private void cmbDesignation_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmEmployeeLocationInsert objfrmEmployeeLocationUpdate = new frmEmployeeLocationInsert();
-            objfrmEmployeeLocationUpdate.Show();
-        }
+       
+      
 
       
 }

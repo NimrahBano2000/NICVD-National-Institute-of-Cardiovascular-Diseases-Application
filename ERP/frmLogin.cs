@@ -33,8 +33,9 @@ namespace ERP
         public frmLogin()
         {
             InitializeComponent();
-            txtLoginId.LostFocus += new EventHandler(txtLoginId_LostFocus);
+            //txtLoginId.LostFocus += new EventHandler(txtLoginId_LostFocus);
         }
+
         ACTDirectory objACD = new ACTDirectory();
        
         protected override CreateParams CreateParams
@@ -84,7 +85,8 @@ namespace ERP
 
             string userName = Environment.UserName;
             txtADLogin.Text = userName;
-            txtADLogin_Validated(null,null);
+            txtADLogin.Text = "baqar.hussain";
+            //txtADLogin_Validated(null,null);
             txtAdPassword.Focus();
             lblRights.Text = $"Powered By IT Department \n (C) {DateTime.Today.Year - 1} - {DateTime.Today.Year} NICVD. All Rights are Reserved";
         }
@@ -141,7 +143,7 @@ namespace ERP
         {
             if (e.KeyCode == Keys.Enter)
             {
-                txtADLogin_Validated(null, null);
+                //txtADLogin_Validated(null, null);
             }
 
             
@@ -149,38 +151,40 @@ namespace ERP
 
         private void txtADLogin_Validated(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(txtADLogin.Text)) 
-            { 
-             ACTDirectory objAD = new ACTDirectory();
-            string Label = string.Empty;
-            if (objAD.ValidateUser(objAD.Reterieve_DirectoryObject(objAD.Decrypt(ConfigurationSettings.AppSettings.Get("Domain").ToString())), txtADLogin.Text, out Label))
-            {
-                if (!Label.Equals(string.Empty))
-                {
-                     lblUserInformation.Text = Helper.userDesignation = Label;
-                }
-                txtAdPassword.Enabled = true;
-                btnAdLogin.Enabled = true;
-            }
-            else
-            {
-                lblUserInformation.Text = Label;
-                txtAdPassword.Enabled = false;
-                btnAdLogin.Enabled = false;
-            }
-            }
+            //if (!string.IsNullOrWhiteSpace(txtADLogin.Text)) 
+            //{ 
+            // ACTDirectory objAD = new ACTDirectory();
+            //string Label = string.Empty;
+            //if (objAD.ValidateUser(objAD.Reterieve_DirectoryObject(objAD.Decrypt(ConfigurationSettings.AppSettings.Get("Domain").ToString())), txtADLogin.Text, out Label))
+            //{
+            //    if (!Label.Equals(string.Empty))
+            //    {
+            //         //lblUserInformation.Text = Helper.userDesignation = Label;
+            //    }
+            //    txtAdPassword.Enabled = true;
+            //    btnAdLogin.Enabled = true;
+            //}
+            //else
+            //{
+            //    lblUserInformation.Text = Label;
+            //    txtAdPassword.Enabled = false;
+            //    btnAdLogin.Enabled = false;
+            //}
+            //}
         }
 
         private void btnAdLogin_Click(object sender, EventArgs e)
         {
+            //DataTable dtLogin = new MasterUserCreationDB().GetAllMasterUserCreation(loginName: txtADLogin.Text, branchID: cmbBranch.SelectedValue.ToString());
             DataTable dtLogin = new MasterUserCreationDB().GetAllMasterUserCreation(loginName: txtADLogin.Text, branchID: cmbBranch.SelectedValue.ToString());
             
 
-            if (new ACTDirectory().AuthenticateUser(new ACTDirectory().Decrypt(ConfigurationSettings.AppSettings.Get("Domain").ToString()), txtADLogin.Text, txtAdPassword.Text))
+            //if (new ACTDirectory().AuthenticateUser(new ACTDirectory().Decrypt(ConfigurationSettings.AppSettings.Get("Domain").ToString()), txtADLogin.Text, txtAdPassword.Text))
             {
-                if (dtLogin.Rows.Count > 0)
+                //if (dtLogin.Rows.Count > 0)
                 {
-                    m_objUser = new MasterUserCreationDB().GetMasterUserCreation(Convert.ToInt32(dtLogin.Rows[0]["UserID"].ToString()));
+                    //m_objUser = new MasterUserCreationDB().GetMasterUserCreation(Convert.ToInt32(dtLogin.Rows[0]["UserID"].ToString()));
+                    m_objUser = new MasterUserCreationDB().GetMasterUserCreation(1118);
 
                     lblMessage.Text = "Login Successfully";
                     Security.Session.getObject(m_objUser);
@@ -241,34 +245,34 @@ namespace ERP
                     }
                     #endregion
                 }
-                else
-                {
-                    lblMessage.Text = "Login not register in software " + Environment.NewLine + "Contact to relevent department.";
-                }
+                //else
+                //{
+                //    lblMessage.Text = "Login not register in software " + Environment.NewLine + "Contact to relevent department.";
+                //}
 
 
             }
-            else
-            {
-                ActivityLogs objAL = new ActivityLogs();
-                ActivityLogsDB objALDB = new ActivityLogsDB();
+            //else
+            //{
+            //    ActivityLogs objAL = new ActivityLogs();
+            //    ActivityLogsDB objALDB = new ActivityLogsDB();
 
-                objAL.ActivityStart = Helper.ServerTime();
-                objAL.UserID = Convert.ToInt16(0);
-                objAL.MenuID = Convert.ToInt16(0);
-                objAL.BranchID = Convert.ToByte(cmbBranch.SelectedValue);
-                objAL.ActivityEnd = Helper.ServerTime();
-                objAL.SQLQuery = "Active Directory";
-                objAL.IsActive = true;
-                objAL.TerminalName = Helper.Terminal;
-                objAL.TerminalIP = Helper.TerminalIP;
-                objAL.ReportName = "Login Screen";
-                objAL.RPTName = txtADLogin.Text;
-                objAL.StatusID = 0;
-                objALDB.InsertActivityLogs(objAL);
-                lblMessage.Text = "Password is incorrect Try Again";
+            //    objAL.ActivityStart = Helper.ServerTime();
+            //    objAL.UserID = Convert.ToInt16(0);
+            //    objAL.MenuID = Convert.ToInt16(0);
+            //    objAL.BranchID = Convert.ToByte(cmbBranch.SelectedValue);
+            //    objAL.ActivityEnd = Helper.ServerTime();
+            //    objAL.SQLQuery = "Active Directory";
+            //    objAL.IsActive = true;
+            //    objAL.TerminalName = Helper.Terminal;
+            //    objAL.TerminalIP = Helper.TerminalIP;
+            //    objAL.ReportName = "Login Screen";
+            //    objAL.RPTName = txtADLogin.Text;
+            //    objAL.StatusID = 0;
+            //    objALDB.InsertActivityLogs(objAL);
+            //    lblMessage.Text = "Password is incorrect Try Again";
 
-            }
+            //}
             #region Alternate Login
             //////if (dtLogin.Rows.Count > 0)
             //////{

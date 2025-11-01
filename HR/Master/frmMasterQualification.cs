@@ -42,7 +42,7 @@ namespace HRMS.MasterSetup
 
         private void LoadQualificationData()
         {
-            DataTable dt = _qualificationMasterDB.GetAllQualificationMaster(isActive:true);
+            DataTable dt = _qualificationMasterDB.GetAllQualificationMaster();
             dtMasterQualification.AutoGenerateColumns = false;
             dtMasterQualification.DataSource = dt;
         }
@@ -81,25 +81,33 @@ namespace HRMS.MasterSetup
                 _qualification = new QualificationMaster();
                 _qualification.EducationLevel = txtQualification.Text;
                 _qualification.EducationID = educationID;
-                if (companyUpdate)
+
+                DataTable duplicate = _qualificationMasterDB.GetAllQualificationMaster(educationLevel:txtQualification.Text);
+                
+                if (duplicate.Rows.Count>0)
                 {
-                    _qualificationMasterDB.UpdateQualificationMaster(_qualification);
-                    Helper.UpdateMessage("Qualification");
+                    Helper.CustomMessage("Value already Exists!","Duplicate",RadMessageIcon.Exclamation);
+
                 }
                 else
                 {
-                    DataTable duplicate = _qualificationMasterDB.GetAllQualificationMaster(educationLevel:txtQualification.Text);
-                    if (duplicate.Rows.Count>0)
+                    if (companyUpdate)
                     {
-                        Helper.CustomMessage("Value already Exists!","Duplicate",RadMessageIcon.Exclamation);
 
+                        _qualificationMasterDB.UpdateQualificationMaster(_qualification);
+                        Helper.UpdateMessage("Qualification");
                     }
                     else
                     {
                         _qualificationMasterDB.InsertQualificationMaster(_qualification);
-                         Helper.SaveMessage("Qualification");
+                        Helper.SaveMessage("Qualification");
+                   
                     }
+
+                    btnClear_Click(null,null);
                 }
+
+                
             }
 
             LoadQualificationData();
@@ -115,9 +123,14 @@ namespace HRMS.MasterSetup
                     educationID = Convert.ToInt32(dtMasterQualification.Rows[e.RowIndex].Cells[0].Value);
                     isGradeActive = Convert.ToBoolean(dtMasterQualification.Rows[e.RowIndex].Cells[2].Value);
 
+                    _qualification = new QualificationMaster();
+                    _qualification.EducationLevel = txtQualification.Text;
+                    _qualification.EducationID = educationID;
+
+
                     if (MessageBox.Show("Are you sure you want to Enable/Disable this Record", "Activate/Deactivate Qualification", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        _qualificationMasterDB.ToggleQualificationActive(educationID, isGradeActive);
+                        _qualificationMasterDB.ToggleQualificationActive(_qualification, !isGradeActive);
                         LoadQualificationData();
                     }
                     else
@@ -136,6 +149,9 @@ namespace HRMS.MasterSetup
 
         private void dgvMasterDepartment_CellDoubleClick(object sender, Telerik.WinControls.UI.GridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0)
+                return;
+
             try
             {
                 txtQualification.Text = dtMasterQualification.Rows[e.RowIndex].Cells[1].Value.ToString();

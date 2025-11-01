@@ -26,29 +26,24 @@ namespace HRMS
 
  /*Input Parameters*/
 			dbCom.Parameters.Add("@p_strgrade",objMasterGrade.Grade);
-			dbCom.Parameters.Add("@p_strTerminal",objMasterGrade.Terminal);
-			dbCom.Parameters.Add("@p_strUpdatedTerminal",objMasterGrade.UpdatedTerminal);
-			dbCom.Parameters.Add("@p_strTerminalIP",objMasterGrade.TerminalIP);
-			dbCom.Parameters.Add("@p_strUpdatedTerminalIP",objMasterGrade.UpdatedTerminalIP);
-			dbCom.Parameters.Add("@p_strCreatedBy",objMasterGrade.CreatedBy);
+			dbCom.Parameters.Add("@p_nSessionID",objMasterGrade.SessionID_Create);
 			dbCom.Parameters.Add("@p_dtCreatedOn",objMasterGrade.CreatedOn);
-			dbCom.Parameters.Add("@p_strUpdatedBy",objMasterGrade.UpdatedBy);
-			dbCom.Parameters.Add("@p_dtUpdatedOn",objMasterGrade.UpdatedOn);
+
 			dbCom.Parameters.Add("@p_nBranchId",objMasterGrade.BranchID);
 			dbCom.Parameters.Add("@p_bIsActive",objMasterGrade.IsActive);
 
- /*Output Parameters*/
-			SqlParameter pid=new SqlParameter();
-			pid.ParameterName="@p_nid";
-			pid.SqlDbType = SqlDbType.Int;
-			pid.Direction=ParameterDirection.Output;
-            dbCom.Parameters.Add(pid);
+ ///*Output Parameters*/
+	//		SqlParameter pid=new SqlParameter();
+	//		pid.ParameterName="@p_nid";
+	//		pid.SqlDbType = SqlDbType.Int;
+	//		pid.Direction=ParameterDirection.Output;
+ //           dbCom.Parameters.Add(pid);
             dbConn.Open();
 				dbCom.ExecuteNonQuery();
 				dbConn.Close();
-			objMasterGrade.Id = Int32.Parse(pid.Value.ToString());
+			//objMasterGrade.Id = Int32.Parse(pid.Value.ToString());
 
-			return Int32.Parse(pid.Value.ToString());
+			return 0;
 		}
 
 		public MasterGrade GetMasterGrade(Int32 id)
@@ -72,59 +67,17 @@ namespace HRMS
 			pgrade.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pgrade);
 
-			SqlParameter pTerminal=new SqlParameter();
-			pTerminal.ParameterName="@p_strTerminal";
-			pTerminal.SqlDbType = SqlDbType.NVarChar;
-			pTerminal.Size = 50;
-			pTerminal.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pTerminal);
-
-			SqlParameter pUpdatedTerminal=new SqlParameter();
-			pUpdatedTerminal.ParameterName="@p_strUpdatedTerminal";
-			pUpdatedTerminal.SqlDbType = SqlDbType.NVarChar;
-			pUpdatedTerminal.Size = 50;
-			pUpdatedTerminal.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pUpdatedTerminal);
-
-			SqlParameter pTerminalIP=new SqlParameter();
-			pTerminalIP.ParameterName="@p_strTerminalIP";
-			pTerminalIP.SqlDbType = SqlDbType.NVarChar;
-			pTerminalIP.Size = 50;
-			pTerminalIP.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pTerminalIP);
-
-			SqlParameter pUpdatedTerminalIP=new SqlParameter();
-			pUpdatedTerminalIP.ParameterName="@p_strUpdatedTerminalIP";
-			pUpdatedTerminalIP.SqlDbType = SqlDbType.NVarChar;
-			pUpdatedTerminalIP.Size = 50;
-			pUpdatedTerminalIP.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pUpdatedTerminalIP);
-
-			SqlParameter pCreatedBy=new SqlParameter();
-			pCreatedBy.ParameterName="@p_strCreatedBy";
-			pCreatedBy.SqlDbType = SqlDbType.NVarChar;
-			pCreatedBy.Size = 50;
-			pCreatedBy.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pCreatedBy);
+			SqlParameter pSessionID=new SqlParameter();
+			pSessionID.ParameterName="@p_nSessionID";
+			pSessionID.SqlDbType = SqlDbType.Int;
+			pSessionID.Direction=ParameterDirection.Output;
+			dbCom.Parameters.Add(pSessionID);
 
 			SqlParameter pCreatedOn=new SqlParameter();
 			pCreatedOn.ParameterName="@p_dtCreatedOn";
 			pCreatedOn.SqlDbType = SqlDbType.DateTime;
 			pCreatedOn.Direction=ParameterDirection.Output;
 			dbCom.Parameters.Add(pCreatedOn);
-
-			SqlParameter pUpdatedBy=new SqlParameter();
-			pUpdatedBy.ParameterName="@p_strUpdatedBy";
-			pUpdatedBy.SqlDbType = SqlDbType.NVarChar;
-			pUpdatedBy.Size = 50;
-			pUpdatedBy.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pUpdatedBy);
-
-			SqlParameter pUpdatedOn=new SqlParameter();
-			pUpdatedOn.ParameterName="@p_dtUpdatedOn";
-			pUpdatedOn.SqlDbType = SqlDbType.DateTime;
-			pUpdatedOn.Direction=ParameterDirection.Output;
-			dbCom.Parameters.Add(pUpdatedOn);
 
 			SqlParameter pBranchId=new SqlParameter();
 			pBranchId.ParameterName="@p_nBranchId";
@@ -145,14 +98,8 @@ namespace HRMS
 			MasterGrade objMasterGrade = new MasterGrade();
 
 			objMasterGrade.Grade = pgrade.Value.ToString();
-			objMasterGrade.Terminal = pTerminal.Value.ToString();
-			objMasterGrade.UpdatedTerminal = pUpdatedTerminal.Value.ToString();
-			objMasterGrade.TerminalIP = pTerminalIP.Value.ToString();
-			objMasterGrade.UpdatedTerminalIP = pUpdatedTerminalIP.Value.ToString();
-			objMasterGrade.CreatedBy = Int32.Parse(pCreatedBy.Value.ToString());
+			objMasterGrade.SessionID_Create = Int32.Parse(pSessionID.Value.ToString());
 			objMasterGrade.CreatedOn = DateTime.Parse(pCreatedOn.Value.ToString());
-			objMasterGrade.UpdatedBy = Int32.Parse(pUpdatedBy.Value.ToString());
-			objMasterGrade.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
 			objMasterGrade.BranchID = Int16.Parse(pBranchId.Value.ToString());
 			objMasterGrade.IsActive = Boolean.Parse(pIsActive.Value.ToString());
 			objMasterGrade.Id = id;
@@ -203,7 +150,7 @@ namespace HRMS
 			return dtMasterGrade;
 		}
 
-		public void ToggleGradeStatus(int gradeId, bool status)
+		public void ToggleGradeStatus(int gradeId, bool status, int sessionid)
 		{
 			if (Connection.HMSConnection.State == ConnectionState.Open)
             Connection.HMSConnection.Close();
@@ -215,6 +162,7 @@ namespace HRMS
 			/*Input Parameters*/
 			dbCom.Parameters.Add("@p_strgrade",gradeId);
 			dbCom.Parameters.Add("@p_bIsActive",status);
+            dbCom.Parameters.Add("@p_nSessionID_Update",sessionid);
 
 			dbConn.Open();
 			dbCom.ExecuteNonQuery();
@@ -234,13 +182,7 @@ namespace HRMS
  /*Input Parameters*/
 			dbCom.Parameters.Add("@p_nid",objMasterGrade.Id);
 			dbCom.Parameters.Add("@p_strgrade",objMasterGrade.Grade);
-			
-			dbCom.Parameters.Add("@p_strUpdatedTerminal",objMasterGrade.UpdatedTerminal);
-			
-			dbCom.Parameters.Add("@p_strUpdatedTerminalIP",objMasterGrade.UpdatedTerminalIP);
-			
-			dbCom.Parameters.Add("@p_strUpdatedBy",objMasterGrade.UpdatedBy);
-			
+			dbCom.Parameters.Add("@p_nSessionID",objMasterGrade.SessionID_Update);
 			dbCom.Parameters.Add("@p_nBranchId",objMasterGrade.BranchID);
 			dbCom.Parameters.Add("@p_bIsActive",objMasterGrade.IsActive);
 

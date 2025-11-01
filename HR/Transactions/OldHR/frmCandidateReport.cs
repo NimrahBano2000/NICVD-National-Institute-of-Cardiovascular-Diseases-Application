@@ -10,6 +10,8 @@ using System.Windows.Forms;
 using System.Configuration;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
+using Security;
+using Utilities;
 
 namespace HRMS
 {
@@ -326,13 +328,13 @@ namespace HRMS
 
         }
 
-      
-        private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            
-            frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
-            objfrmRousterUpdate.Show();
-        }
+        //
+        // private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        // {
+        //     
+        //     frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
+        //     objfrmRousterUpdate.Show();
+        // }
 
         
 

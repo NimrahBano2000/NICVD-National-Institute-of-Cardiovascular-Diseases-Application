@@ -10,9 +10,12 @@ using System.Windows.Forms;
 using System.Configuration;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
+using Security;
+using Utilities;
+
 namespace HRMS
 {
-    public partial class FrmPGAttendanceReport : Form
+    public partial class FrmPGAttendanceReport : FormExtention
     {
         public FrmPGAttendanceReport()
         {
@@ -24,7 +27,8 @@ namespace HRMS
         {
             InitializeComponent();
         }
-
+        public MasterUserCreation m_objUser = Security.Session.getObject(null).MasterUserCreation;
+        public SecurityManagerDB objSecManagerDB = new SecurityManagerDB();
         public static bool IsLoaded = false;
         DataTable dtDepartment = new DataTable();
         DataTable dtDesignation = new DataTable();
@@ -45,17 +49,26 @@ namespace HRMS
         object oManagerID;
         public frmReportViewer objReportViewer = new frmReportViewer();
         
-        Attendance objAttendance = new Attendance();
+        AttendanceDB objAttendance = new AttendanceDB();
        
         private void FrmAttandenceReport_Load(object sender, EventArgs e)
         {
             IsLoaded = true;
-            GetAllDepartment();
-            GetAllDesignation();
-            GetAllAssignLocation();
+            if (m_objUser.UserTypeID ==1 || m_objUser.UserID==70)
+            {
+                Helper.FillCombo(1, cmbDeparment, 109, m_objUser.BranchID);
+                Helper.FillCombo(1, cmbLocation, 303, m_objUser.BranchID);
+            }
+            else
+            {
+                Helper.FillCombo(1, cmbDeparment, 307, m_objUser.BranchID);
+                Helper.FillCombo(1, cmbLocation, 306, m_objUser.BranchID);
+            }
+            
             GetAllManager();
-            GetAllLeaveType();
-            lblUserName.Text = Global.dtUserLoginInfo.Rows[0]["username"].ToString();
+            //GetAllLeaveType();
+            Helper.FillCombo(1, cmbLeave, 146, m_objUser.BranchID);
+            lblUserName.Text = m_objUser.EmployeeName;
 
             Dictionary<string, int> dictionary = new Dictionary<string, int>();
             // ' dictionary.Add("Select", 0)
@@ -104,65 +117,65 @@ namespace HRMS
         }
 
 
-        private void GetAllDepartment() 
-        {
-            //SqlConnection conn = new SqlConnection();
-            ////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
-            //conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
-            SqlConnection conn = Connection.FACEIDConnectionString;
-            conn.Open();
-            SqlCommand cmd2 = new SqlCommand();
-            cmd2.Connection = conn;
+        // private void GetAllDepartment() 
+        // {
+        //     //SqlConnection conn = new SqlConnection();
+        //     ////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
+        //     //conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
+        //     SqlConnection conn = Connection.FACEIDConnectionString;
+        //     conn.Open();
+        //     SqlCommand cmd2 = new SqlCommand();
+        //     cmd2.Connection = conn;
+        //
+        //     //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
+        //     cmd2.CommandType = CommandType.StoredProcedure;
+        //     cmd2.CommandText = "usp_GetAllPGDepartment";
+        //     SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
+        //     //dtUserLogin = new DataTable();
+        //     sda2.Fill(dtDepartment);
+        //     conn.Close();
+        //     dr = dtDepartment.NewRow();
+        //     dr["DepartmentName"] = "SELECT";
+        //     dr["DepartmentID"] = -1;
+        //     dtDepartment.Rows.InsertAt(dr, 0);
+        //     cmbDeparment.DataSource = dtDepartment;
+        //     cmbDeparment.DisplayMember = "DepartmentName";
+        //     cmbDeparment.ValueMember = "DepartmentID";
+        //    
+        // }
 
-            //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
-            cmd2.CommandType = CommandType.StoredProcedure;
-            cmd2.CommandText = "usp_GetAllPGDepartment";
-            SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
-            //dtUserLogin = new DataTable();
-            sda2.Fill(dtDepartment);
-            conn.Close();
-            dr = dtDepartment.NewRow();
-            dr["DepartmentName"] = "SELECT";
-            dr["DepartmentID"] = -1;
-            dtDepartment.Rows.InsertAt(dr, 0);
-            cmbDeparment.DataSource = dtDepartment;
-            cmbDeparment.DisplayMember = "DepartmentName";
-            cmbDeparment.ValueMember = "DepartmentID";
-           
-        }
-
-        private void GetAllLeaveType()
-        {
-            try
-            {
-                ////SqlConnection conn = new SqlConnection();
-                //////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
-                ////conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
-                SqlConnection conn = Connection.FACEIDConnectionString;
-                conn.Open();
-                SqlCommand cmd2 = new SqlCommand();
-                cmd2.Connection = conn;
-
-                //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
-                cmd2.CommandText = "Select LeaveType from tblLeaveType Where IsActive = 'true' ";
-                SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
-                //dtUserLogin = new DataTable();
-                sda2.Fill(dtLeave);
-                conn.Close();
-                dr = dtLeave.NewRow();
-                dr["LeaveType"] = "SELECT";
-
-                dtLeave.Rows.InsertAt(dr, 0);
-                cmbLeave.DataSource = dtLeave;
-                cmbLeave.DisplayMember = "LeaveType";
-                cmbLeave.ValueMember = "LeaveType";
-            }
-            catch (Exception ex)
-            {
-                System.Windows.Forms.MessageBox.Show(ex.ToString());
-            }
-
-        }
+        // private void GetAllLeaveType()
+        // {
+        //     try
+        //     {
+        //         ////SqlConnection conn = new SqlConnection();
+        //         //////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
+        //         ////conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
+        //         SqlConnection conn = Connection.FACEIDConnectionString;
+        //         conn.Open();
+        //         SqlCommand cmd2 = new SqlCommand();
+        //         cmd2.Connection = conn;
+        //
+        //         //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
+        //         cmd2.CommandText = "Select LeaveType from tblLeaveType Where IsActive = 'true' ";
+        //         SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
+        //         //dtUserLogin = new DataTable();
+        //         sda2.Fill(dtLeave);
+        //         conn.Close();
+        //         dr = dtLeave.NewRow();
+        //         dr["LeaveType"] = "SELECT";
+        //
+        //         dtLeave.Rows.InsertAt(dr, 0);
+        //         cmbLeave.DataSource = dtLeave;
+        //         cmbLeave.DisplayMember = "LeaveType";
+        //         cmbLeave.ValueMember = "LeaveType";
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         System.Windows.Forms.MessageBox.Show(ex.ToString());
+        //     }
+        //
+        // }
 
         private void GetAllManager() 
         {
@@ -177,63 +190,8 @@ namespace HRMS
             cmbMananger.DataSource = dtManager;
         }
 
-        private void GetAllDesignation()
-        {
-            //SqlConnection conn = new SqlConnection();
-            ////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
-            //conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
-            SqlConnection conn = Connection.FACEIDConnectionString;
-            conn.Open();
-            SqlCommand cmd2 = new SqlCommand();
-            cmd2.Connection = conn;
-            dtDesignation.Rows.Clear();
-            //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
-           // Comment on 26072019
-            //if(cmbDeparment.Text.ToString().Equals("SELECT"))
-            //cmd2.CommandText = "Select Distinct Designation from Employee  Where Designation is not NULL Order by Designation ASC";
-            //else
-            //cmd2.CommandText = "Select Distinct E.Designation from Employee as E INNER JOIN Department as D ON d.DepartmentID=e.fkDepartmentID Where Designation IS NOT NULL AND E.fkDepartmentID= "+ cmbDeparment.SelectedValue +" Order by Designation ASC";
-            cmd2.CommandText = "usp_GetAllPGDesignation";
-            SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
-            //dtUserLogin = new DataTable();
-            sda2.Fill(dtDesignation);
-            conn.Close();
-            dr = dtDesignation.NewRow();
-            dr["Designation"] = "SELECT";
-            dr["Designation"] = "SELECT";
-            dtDesignation.Rows.InsertAt(dr, 0);
-            cmbDesignation.DataSource = dtDesignation;
-            cmbDesignation.DisplayMember = "Designation";
-            cmbDesignation.ValueMember = "Designation";
-           
-        }
+       
 
-
-        private void GetAllAssignLocation()
-        {
-            //SqlConnection conn = new SqlConnection();
-            ////conn.ConnectionString = ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString();
-            //conn.ConnectionString = ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString;
-            SqlConnection conn = Connection.FACEIDConnectionString;
-            conn.Open();
-            SqlCommand cmd2 = new SqlCommand();
-            cmd2.Connection = conn;
-
-            //cmd2.CommandText = "SELECT max (registration) from tblMax_Regis WHERE BranchId = '" + cmbBranch.SelectedValue + "' ";
-            cmd2.CommandText = "SELECT L.Location,lA.LocationID From tblLocationAllocated as la inner join tblLocation as l ON LA.LocationID=L.LocationID WHERE LA.UserID = '" + Convert.ToString(Global.dtUserLoginInfo.Rows[0]["userid"].ToString()) + "' order by l.LocationID";
-            SqlDataAdapter sda2 = new SqlDataAdapter(cmd2);
-            //dtUserLogin = new DataTable();
-            sda2.Fill(dtLocation);
-            conn.Close();
-            //dr = dtLocation.NewRow();
-            //dr["Location"] = "Select";
-            //dr["LocationID"] = -1;
-            //dtLocation.Rows.InsertAt(dr, 0);
-            cmbLocation.DataSource = dtLocation;
-            cmbLocation.DisplayMember = "Location";
-            cmbLocation.ValueMember = "LocationID";
-
-        }
 
         private void FrmAttandenceReport_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -313,7 +271,7 @@ namespace HRMS
                 if (cmbReportType.SelectedValue.ToString().Equals("1"))
                 {
                    // dtEmployeeAttendance = GetITEmployeeAttandenceReport(oFromDate, oToDate, oEmployeeCode, oDesignation, oDerpartmentID, oInLocationID, oOutLocationID, oManagerID);
-                    dtEmployeeAttendance = objAttendance.GetPGAttandenceReport(oFromDate, oToDate, oEmployeeCode, oDesignation, oDerpartmentID, oInLocationID, oOutLocationID);
+                    dtEmployeeAttendance = objAttendance.GetPGAttandenceReport(isNICVD:true, oFromDate, oToDate, oEmployeeCode, oDesignation, oDerpartmentID, oInLocationID, oOutLocationID);
                     // dtEmployeeAttendance = GetITEmployeeAttandenceReport(oFromDate, oToDate, oEmployeeCode, oDesignation, oDerpartmentID, oLocationID);
                     // dtEmployeeAttendance = GetITEmployeeAttandenceReport();
                     if (dtEmployeeAttendance.Rows.Count > 0)
@@ -672,30 +630,6 @@ namespace HRMS
                 Cursor.Current = Cursors.Default;
         }
 
-        public void GetITReport()
-        {
-            //object FromDate = null, object ToDate = null, string employeeCode = null, object desgination = null, object departmentID = null, object locationID = null, object ManagerID = null
-            //SqlConnection dbConn = new SqlConnection(ConfigurationSettings.AppSettings.Get("HRMSConnectionString").ToString());
-            SqlConnection dbConn = new SqlConnection(ConfigurationManager.ConnectionStrings["HRMSConnectionString"].ConnectionString);
-            DataSet ds = new DataSet();
-            string SQL = "EXEC	 [dbo].[usp_GetITEmployeeAttandence] @FromDate = N'2018-11-01 00:00:00', @ToDate = N'2018-11-01 23:59:59',@EmployeeCode = NULL,@DepartmentID = NULL,@Designation = NULL,@LocationID = NULL,@ManagerID = 2953";
-
-            // string SQL = "EXEC usp_GetITEmployeeAttandence '2018-11-01 00:00:00','2018-11-01 23:59:59',Null,NULL,NULL,NULL,2953";
-            SqlCommand cmd = new SqlCommand(SQL, dbConn);
-            //cmd.CommandType = CommandType.StoredProcedure;
-            dbConn.Open();
-            cmd.CommandTimeout = 0;
-            SqlDataAdapter dbAdapter = new SqlDataAdapter(cmd);
-
-            SqlDataReader reader = cmd.ExecuteReader();
-            while (reader.Read())
-            {
-                System.Windows.Forms.MessageBox.Show(string.Format("{0}", reader[0]));
-            }
-
-
-        }
-
 
         public ReportDocument LoadReport(string reportName, string reportTitle, bool IsChkPrintCriteria, string ReportCriteria, DataTable dtRadAppt)
         {
@@ -798,18 +732,14 @@ namespace HRMS
         {
             if (cmbDeparment.SelectedIndex != 0)
             {
-                GetAllDesignation();
-                cmbDesignation.SelectedIndex = 0;
+                
+                int departmentId = Int32.Parse(cmbDeparment.SelectedValue.ToString());
+                Helper.FillCombo(1,cmbDesignation, 11, m_objUser.BranchID,departmentId.ToString(),0);
+                
             }
         }
 
-        private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            
-            frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
-            objfrmRousterUpdate.Show();
-        }
-
+       
         private void cmbReportType_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbReportType.SelectedValue.ToString().Equals("6") || cmbReportType.SelectedValue.ToString().Equals("7"))
@@ -833,11 +763,7 @@ namespace HRMS
 
         }
 
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmEmployeeLocationInsert objfrmEmployeeLocationUpdate = new frmEmployeeLocationInsert();
-            objfrmEmployeeLocationUpdate.Show();
-        }
+       
 
 
         private void AddReportAudtis()
@@ -849,18 +775,16 @@ namespace HRMS
                 ReportAudits objReportAudits = new ReportAudits();
                 ReportAuditsDB objReportAuditsdb = new ReportAuditsDB();
 
-                objReportAudits.LoginID = Global.dtUserLoginInfo.Rows[0]["userlogin"].ToString();
-                objReportAudits.UserID = Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["userid"].ToString());
-                objReportAudits.UserName = Global.dtUserLoginInfo.Rows[0]["userName"].ToString();
-                objReportAudits.EmpID = Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["fkemployeeid"].ToString());
-                objReportAudits.Terminal = System.Windows.Forms.SystemInformation.ComputerName;
-                objReportAudits.TerminalIP = Global.GetLocalIPAddress();
+                objReportAudits.LoginID = m_objUser.LoginName;// Global.dtUserLoginInfo.Rows[0]["userlogin"].ToString();
+                objReportAudits.UserID = m_objUser.UserID;// Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["userid"].ToString());
+                objReportAudits.UserName = m_objUser.EmployeeName;// Global.dtUserLoginInfo.Rows[0]["userName"].ToString();
+                objReportAudits.EmpID = m_objUser.EmployeeId;//Convert.ToInt32(Global.dtUserLoginInfo.Rows[0]["fkemployeeid"].ToString());
                 objReportAudits.ActivityTime = System.DBNull.Value;
                 objReportAudits.InsertedOn = System.DBNull.Value;
 
                 objReportAudits.ParamEmployee = oEmployeeCode;
                 objReportAudits.ParamLocation = oInLocationID;
-                if (cmbDeparment.SelectedValue.ToString().Equals("-1"))
+                if (cmbDeparment.SelectedValue.ToString().Equals("0"))
                     objReportAudits.ParamDepartment = System.DBNull.Value;
 
                 else
@@ -869,10 +793,11 @@ namespace HRMS
                 objReportAudits.ParamToDate = oToDate;
                 objReportAudits.ParamDesignation = oDesignation;
                 objReportAudits.ParamReport = cmbReportType.Text;
+                if (cmbLeave.SelectedValue.ToString().Equals("SELECT"))
+                    objReportAudits.ParamLeaveType = System.DBNull.Value;
 
-                objReportAudits.ParamLeaveType = System.DBNull.Value;
-
-
+                else
+                    objReportAudits.ParamLeaveType = cmbLeave.Text;
                 objReportAuditsdb.InsertReportAudits(objReportAudits);
             }
             catch (Exception ex)

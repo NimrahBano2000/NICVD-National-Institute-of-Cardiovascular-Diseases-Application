@@ -45,6 +45,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.cmbReportType = new System.Windows.Forms.ComboBox();
+            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
             // 
             // dtFrom
@@ -61,7 +62,7 @@
             this.lblFromDate.AutoSize = true;
             this.lblFromDate.Location = new System.Drawing.Point(7, 54);
             this.lblFromDate.Name = "lblFromDate";
-            this.lblFromDate.Size = new System.Drawing.Size(56, 13);
+            this.lblFromDate.Size = new System.Drawing.Size(60, 13);
             this.lblFromDate.TabIndex = 2;
             this.lblFromDate.Text = "From Date";
             // 
@@ -86,7 +87,7 @@
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(7, 29);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(63, 13);
+            this.label2.Size = new System.Drawing.Size(66, 13);
             this.label2.TabIndex = 5;
             this.label2.Text = "Employee #";
             // 
@@ -106,7 +107,7 @@
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(5, 170);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(62, 13);
+            this.label3.Size = new System.Drawing.Size(68, 13);
             this.label3.TabIndex = 7;
             this.label3.Text = "Department";
             this.label3.Visible = false;
@@ -126,7 +127,7 @@
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(231, 167);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(48, 13);
+            this.label4.Size = new System.Drawing.Size(51, 13);
             this.label4.TabIndex = 9;
             this.label4.Text = "Location";
             this.label4.Visible = false;
@@ -136,7 +137,7 @@
             this.lblUserName.AutoSize = true;
             this.lblUserName.Location = new System.Drawing.Point(324, 198);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(84, 13);
+            this.lblUserName.Size = new System.Drawing.Size(88, 13);
             this.lblUserName.TabIndex = 10;
             this.lblUserName.Text = "Employee Name";
             this.lblUserName.Visible = false;
@@ -150,14 +151,14 @@
             this.cmbDesignation.Size = new System.Drawing.Size(173, 21);
             this.cmbDesignation.TabIndex = 11;
             this.cmbDesignation.Visible = false;
-            this.cmbDesignation.SelectedIndexChanged += new System.EventHandler(this.cmbDesignation_SelectedIndexChanged);
+            
             // 
             // lblDesignation
             // 
             this.lblDesignation.AutoSize = true;
             this.lblDesignation.Location = new System.Drawing.Point(229, 140);
             this.lblDesignation.Name = "lblDesignation";
-            this.lblDesignation.Size = new System.Drawing.Size(63, 13);
+            this.lblDesignation.Size = new System.Drawing.Size(70, 13);
             this.lblDesignation.TabIndex = 12;
             this.lblDesignation.Text = "Designation";
             this.lblDesignation.Visible = false;
@@ -186,7 +187,7 @@
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(269, 198);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(58, 13);
+            this.label6.Size = new System.Drawing.Size(62, 13);
             this.label6.TabIndex = 17;
             this.label6.Text = "User Login";
             this.label6.Visible = false;
@@ -196,7 +197,7 @@
             this.label8.AutoSize = true;
             this.label8.Location = new System.Drawing.Point(231, 26);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(39, 13);
+            this.label8.Size = new System.Drawing.Size(42, 13);
             this.label8.TabIndex = 21;
             this.label8.Text = "Report";
             // 
@@ -208,12 +209,13 @@
             this.cmbReportType.Name = "cmbReportType";
             this.cmbReportType.Size = new System.Drawing.Size(172, 21);
             this.cmbReportType.TabIndex = 22;
-            this.cmbReportType.SelectedIndexChanged += new System.EventHandler(this.cmbReportType_SelectedIndexChanged);
+            
             // 
             // FrmCPUAttendanceReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(483, 220);
             this.Controls.Add(this.cmbReportType);
             this.Controls.Add(this.label8);
@@ -234,10 +236,15 @@
             this.Controls.Add(this.dtFrom);
             this.MaximizeBox = false;
             this.Name = "FrmCPUAttendanceReport";
+            // 
+            // 
+            // 
+            this.RootElement.ApplyShapeToControl = true;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Employee Attendance Report";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmAttandenceReport_FormClosed);
             this.Load += new System.EventHandler(this.FrmAttandenceReport_Load);
+            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

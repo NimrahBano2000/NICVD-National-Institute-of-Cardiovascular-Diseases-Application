@@ -40,7 +40,6 @@
             this.radLabel1 = new Telerik.WinControls.UI.RadLabel();
             this.txtDept = new Telerik.WinControls.UI.RadTextBox();
             this.txtDeptCode = new Telerik.WinControls.UI.RadTextBox();
-            this.checkDeptActive = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.btnClear)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnSave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnClose)).BeginInit();
@@ -54,20 +53,20 @@
             // 
             // btnClear
             // 
-            this.btnClear.Location = new System.Drawing.Point(269, 90);
+            this.btnClear.Location = new System.Drawing.Point(298, 90);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(75, 23);
-            this.btnClear.TabIndex = 50;
+            this.btnClear.TabIndex = 3;
             this.btnClear.Text = "Clear";
             this.btnClear.ThemeName = "ControlDefault";
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(188, 90);
+            this.btnSave.Location = new System.Drawing.Point(217, 90);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(75, 23);
-            this.btnSave.TabIndex = 50;
+            this.btnSave.TabIndex = 2;
             this.btnSave.Text = "Save";
             this.btnSave.ThemeName = "ControlDefault";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -77,7 +76,7 @@
             this.btnClose.Location = new System.Drawing.Point(307, 527);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(75, 23);
-            this.btnClose.TabIndex = 54;
+            this.btnClose.TabIndex = 4;
             this.btnClose.Text = "Exit";
             this.btnClose.ThemeName = "ControlDefault";
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -102,6 +101,7 @@
             gridViewTextBoxColumn6.FieldName = "Code";
             gridViewTextBoxColumn6.HeaderText = "Code";
             gridViewTextBoxColumn6.Name = "Code";
+            gridViewTextBoxColumn6.ReadOnly = true;
             gridViewTextBoxColumn6.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             gridViewTextBoxColumn6.Width = 91;
             gridViewCheckBoxColumn2.AllowFiltering = false;
@@ -146,35 +146,21 @@
             this.txtDept.Location = new System.Drawing.Point(12, 55);
             this.txtDept.Name = "txtDept";
             this.txtDept.NullText = "Department Name";
-            this.txtDept.Size = new System.Drawing.Size(251, 20);
-            this.txtDept.TabIndex = 62;
+            this.txtDept.Size = new System.Drawing.Size(289, 20);
+            this.txtDept.TabIndex = 0;
             this.txtDept.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtDept.ThemeName = "ControlDefault";
             // 
             // txtDeptCode
             // 
             this.txtDeptCode.BackColor = System.Drawing.Color.Transparent;
-            this.txtDeptCode.Location = new System.Drawing.Point(269, 55);
+            this.txtDeptCode.Location = new System.Drawing.Point(307, 55);
             this.txtDeptCode.Name = "txtDeptCode";
             this.txtDeptCode.NullText = "Code";
             this.txtDeptCode.Size = new System.Drawing.Size(66, 20);
-            this.txtDeptCode.TabIndex = 62;
+            this.txtDeptCode.TabIndex = 1;
             this.txtDeptCode.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtDeptCode.ThemeName = "ControlDefault";
-            // 
-            // checkDeptActive
-            // 
-            this.checkDeptActive.AutoSize = true;
-            this.checkDeptActive.CheckAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.checkDeptActive.Checked = true;
-            this.checkDeptActive.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.checkDeptActive.Location = new System.Drawing.Point(341, 49);
-            this.checkDeptActive.Name = "checkDeptActive";
-            this.checkDeptActive.Size = new System.Drawing.Size(41, 31);
-            this.checkDeptActive.TabIndex = 63;
-            this.checkDeptActive.Text = "Active";
-            this.checkDeptActive.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.checkDeptActive.UseVisualStyleBackColor = true;
             // 
             // frmMasterDepartment
             // 
@@ -183,7 +169,6 @@
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(394, 562);
             this.ControlBox = false;
-            this.Controls.Add(this.checkDeptActive);
             this.Controls.Add(this.txtDeptCode);
             this.Controls.Add(this.txtDept);
             this.Controls.Add(this.radLabel1);
@@ -224,6 +209,5 @@
         private Telerik.WinControls.UI.RadLabel radLabel1;
         private Telerik.WinControls.UI.RadTextBox txtDept;
         private Telerik.WinControls.UI.RadTextBox txtDeptCode;
-        private System.Windows.Forms.CheckBox checkDeptActive;
     }
 }

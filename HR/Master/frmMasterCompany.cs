@@ -41,7 +41,7 @@ namespace HRMS.MasterSetup
 
         private void LoadCompanyData()
         {
-            DataTable dt = _companyMasterDB.GetAllCompanyMaster(isActive:true);
+            DataTable dt = _companyMasterDB.GetAllCompanyMaster();
             dgvCompanyMaster.AutoGenerateColumns = false;
             dgvCompanyMaster.DataSource = dt;
         }
@@ -86,18 +86,19 @@ namespace HRMS.MasterSetup
                _company = new CompanyMaster();
                 _company.CompanyName = txtCompanyName.Text;
                 _company.CompanyID = companyID;
-                if (companyUpdate)
+                DataTable duplicate = _companyMasterDB.GetAllCompanyMaster(companyName:txtCompanyName.Text);
+               
+                if (duplicate.Rows.Count>0)
                 {
-                    _companyMasterDB.UpdateCompanyMaster(_company);
-                    Helper.UpdateMessage("Company");
+                    Helper.CustomMessage("Company with that name already Exists!","Duplicate",RadMessageIcon.Exclamation);
+
                 }
                 else
-                {
-                    DataTable duplicate = _companyMasterDB.GetAllCompanyMaster(companyName:txtCompanyName.Text);
-                    if (duplicate.Rows.Count>0)
+                { 
+                    if (companyUpdate)
                     {
-                        Helper.CustomMessage("Value already Exists!","Duplicate",RadMessageIcon.Exclamation);
-
+                        _companyMasterDB.UpdateCompanyMaster(_company);
+                        Helper.UpdateMessage("Company");
                     }
                     else
                     {
@@ -106,8 +107,8 @@ namespace HRMS.MasterSetup
                     }
                 }
                 
-                LoadCompanyData();   
-                
+                LoadCompanyData();
+                btnClear_Click(null,null);
             }
         }
 
@@ -117,13 +118,35 @@ namespace HRMS.MasterSetup
             {
                 if (dgvCompanyMaster.Columns[e.ColumnIndex].Name == "IsActive")
                 {
+                    
                     companyID = Convert.ToInt32(dgvCompanyMaster.Rows[e.RowIndex].Cells[0].Value);
                     isCompanyActive = Convert.ToBoolean(dgvCompanyMaster.Rows[e.RowIndex].Cells[2].Value);
+                    
+                    _company = new CompanyMaster();
+                    _company.CompanyName = txtCompanyName.Text;
+                    _company.CompanyID = companyID;
 
                     if (MessageBox.Show("Are you sure you want to Enable/Disable this Record", "Activate/Deactivate Company", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        _companyMasterDB.ToggleCompanyStatus(companyID, isCompanyActive);
-                        LoadCompanyData();
+                        try
+                        {
+
+                            _companyMasterDB.ToggleCompanyStatus(_company, !isCompanyActive);
+                            if (isCompanyActive)
+                            {
+                                Helper.CustomMessage("The Company is not Active Anymore", "Info", RadMessageIcon.Exclamation);
+                            }
+                            else
+                            {
+                                Helper.CustomMessage("The Company is Active now", "Info", RadMessageIcon.Info);
+                            }
+                            //ClearControls();
+                            LoadCompanyData();
+                        }
+                        catch (Exception ex)
+                        {
+
+                        }
                     }
                     else
                     {
@@ -141,6 +164,9 @@ namespace HRMS.MasterSetup
 
         private void dgvMasterDepartment_CellDoubleClick(object sender, Telerik.WinControls.UI.GridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0)
+                return;
+
             try
             {
                 txtCompanyName.Text = dgvCompanyMaster.Rows[e.RowIndex].Cells[1].Value.ToString();

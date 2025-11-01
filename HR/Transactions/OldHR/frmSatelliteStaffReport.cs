@@ -10,9 +10,12 @@ using System.Windows.Forms;
 using System.Configuration;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
+using Security;
+using Utilities;
+
 namespace HRMS
 {
-    public partial class frmSatelliteStaffReport : MetroFramework.Forms.MetroForm
+    public partial class frmSatelliteStaffReport : FormExtention
     {
         public frmSatelliteStaffReport()
         {
@@ -24,7 +27,7 @@ namespace HRMS
         {
             InitializeComponent();
         }
-
+        public MasterUserCreation m_objUser = Security.Session.getObject(null).MasterUserCreation;
         public static bool IsLoaded = false;
         DataTable dtDepartment = new DataTable();
         DataTable dtDesignation = new DataTable();
@@ -45,7 +48,7 @@ namespace HRMS
 
         public frmReportViewer objReportViewer = new frmReportViewer();
 
-        Attendance objAttendance = new Attendance();
+        AttendanceDB objAttendance = new AttendanceDB();
 
 
         private void ClearSatelliteInputFields()
@@ -62,16 +65,16 @@ namespace HRMS
         private void FrmAttandenceReport_Load(object sender, EventArgs e)
         {
             IsLoaded = true;
-            frmEmployeeRegisteration.FillCombo(cmbLocation, 13);
-            cmbLocation.SelectedIndex = -1;
-            frmEmployeeRegisteration.FillCombo(cmbDeparment, 12);
-            cmbDeparment.SelectedIndex = -1;
-            frmEmployeeRegisteration.FillCombo(cmbGrade, 16);
-            cmbGrade.SelectedIndex = -1;
-            frmEmployeeRegisteration.FillCombo(cmbJobType, 18);
-            cmbJobType.SelectedValue = -1;
-            frmEmployeeRegisteration.FillCombo(cmbStatus, 15);
-            cmbStatus.SelectedValue = -1;
+            Helper.TelerikFillCombo(1, cmbLocation, 19, m_objUser.BranchID,null,1);
+            
+            Helper.TelerikFillCombo(1, cmbDeparment, 6, m_objUser.BranchID,null,1);
+            
+            Helper.TelerikFillCombo(1, cmbGrade, 111, m_objUser.BranchID,null,1);
+            
+            Helper.TelerikFillCombo(1, cmbJobType, 115, m_objUser.BranchID,null,1);
+            
+            Helper.TelerikFillCombo(1, cmbStatus, 144, m_objUser.BranchID,null,1);
+            
 
 
         }
@@ -84,28 +87,28 @@ namespace HRMS
         }
 
 
-        private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
+        //private void llUpdateScreen_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        //{
 
-            frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
-            objfrmRousterUpdate.Show();
-        }
+        //    frmRousterUpdate objfrmRousterUpdate = new frmRousterUpdate();
+        //    objfrmRousterUpdate.Show();
+        //}
 
 
 
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmEmployeeLocationInsert objfrmEmployeeLocationUpdate = new frmEmployeeLocationInsert();
-            objfrmEmployeeLocationUpdate.Show();
+        //private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        //{
+        //    frmEmployeeLocationInsert objfrmEmployeeLocationUpdate = new frmEmployeeLocationInsert();
+        //    objfrmEmployeeLocationUpdate.Show();
 
-        }
+        //}
 
         private void cmbDeparment_SelectedIndexChanged(object sender, Telerik.WinControls.UI.Data.PositionChangedEventArgs e)
         {
             if (cmbDeparment.SelectedValue != null && cmbDeparment.SelectedValue.ToString() != "System.Data.DataRowView")
             {
-                int deptid = Convert.ToInt32(cmbDeparment.SelectedValue);
-                frmEmployeeRegisteration.FillCombo(cmbDesignation, 11, deptid);
+                object deptid = cmbDeparment.SelectedValue;
+                Helper.TelerikFillCombo(1, cmbDesignation, 110, m_objUser.BranchID,deptid.ToString(),1);
                 cmbDesignation.SelectedIndex = -1;
             }
         }

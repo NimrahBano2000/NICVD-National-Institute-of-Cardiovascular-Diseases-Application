@@ -32,12 +32,13 @@ namespace ERP
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
-            this.Menu_ShortCut = new System.Windows.Forms.ContextMenuStrip();
+            this.Menu_ShortCut = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnAddShortcut = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.timerForBackGroundProcess = new System.Windows.Forms.Timer();
-            this.timerForNotification = new System.Windows.Forms.Timer();
+            this.timerForBackGroundProcess = new System.Windows.Forms.Timer(this.components);
+            this.timerForNotification = new System.Windows.Forms.Timer(this.components);
             this.cbo_Application = new System.Windows.Forms.ComboBox();
             this.lblLoginInStatus = new System.Windows.Forms.Label();
             this.radStatusStrip1 = new Telerik.WinControls.UI.RadStatusStrip();
@@ -118,9 +119,9 @@ namespace ERP
             // 
             // radStatusStrip1
             // 
-            this.radStatusStrip1.Location = new System.Drawing.Point(0, 1073);
+            this.radStatusStrip1.Location = new System.Drawing.Point(0, 858);
             this.radStatusStrip1.Name = "radStatusStrip1";
-            this.radStatusStrip1.Size = new System.Drawing.Size(1104, 27);
+            this.radStatusStrip1.Size = new System.Drawing.Size(1112, 26);
             this.radStatusStrip1.TabIndex = 44;
             this.radStatusStrip1.ThemeName = "VisualStudio2022Light";
             // 
@@ -129,7 +130,7 @@ namespace ERP
             this.radMenu1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.radMenu1.Location = new System.Drawing.Point(0, 0);
             this.radMenu1.Name = "radMenu1";
-            this.radMenu1.Size = new System.Drawing.Size(1104, 26);
+            this.radMenu1.Size = new System.Drawing.Size(1112, 21);
             this.radMenu1.TabIndex = 45;
             this.radMenu1.ThemeName = "VisualStudio2022Light";
             // 
@@ -163,7 +164,7 @@ namespace ERP
             this.radClock1.Dock = System.Windows.Forms.DockStyle.Top;
             this.radClock1.Location = new System.Drawing.Point(0, 0);
             this.radClock1.Name = "radClock1";
-            this.radClock1.Size = new System.Drawing.Size(134, 135);
+            this.radClock1.Size = new System.Drawing.Size(137, 135);
             this.radClock1.TabIndex = 48;
             this.radClock1.ThemeName = "VisualStudio2022Light";
             // 
@@ -172,9 +173,9 @@ namespace ERP
             this.radPanel1.BackColor = System.Drawing.Color.Transparent;
             this.radPanel1.Controls.Add(this.radClock1);
             this.radPanel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.radPanel1.Location = new System.Drawing.Point(967, 26);
+            this.radPanel1.Location = new System.Drawing.Point(975, 21);
             this.radPanel1.Name = "radPanel1";
-            this.radPanel1.Size = new System.Drawing.Size(137, 1047);
+            this.radPanel1.Size = new System.Drawing.Size(137, 837);
             this.radPanel1.TabIndex = 49;
             // 
             // lblLogin
@@ -191,11 +192,10 @@ namespace ERP
             // 
             // frmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackgroundImage = global::ERP.Properties.Resources.hims_background2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1104, 1100);
+            this.ClientSize = new System.Drawing.Size(1112, 884);
             this.Controls.Add(this.lblLogin);
             this.Controls.Add(this.lblModuleName);
             this.Controls.Add(this.lblLoginInStatus);

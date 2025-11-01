@@ -28,59 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn1 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn2 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewCheckBoxColumn gridViewCheckBoxColumn1 = new Telerik.WinControls.UI.GridViewCheckBoxColumn();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
-            this.txtCompanyName = new MetroFramework.Controls.MetroTextBox();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn3 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn4 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewCheckBoxColumn gridViewCheckBoxColumn2 = new Telerik.WinControls.UI.GridViewCheckBoxColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition2 = new Telerik.WinControls.UI.TableViewDefinition();
             this.btnSave = new Telerik.WinControls.UI.RadButton();
             this.btnClear = new Telerik.WinControls.UI.RadButton();
             this.btnClose = new Telerik.WinControls.UI.RadButton();
             this.dgvCompanyMaster = new Telerik.WinControls.UI.RadGridView();
             this.radLabel1 = new Telerik.WinControls.UI.RadLabel();
+            this.txtCompanyName = new Telerik.WinControls.UI.RadTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.btnSave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnClear)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnClose)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanyMaster)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanyMaster.MasterTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCompanyName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
             // 
-            // txtCompanyName
-            // 
-            // 
-            // 
-            // 
-            this.txtCompanyName.CustomButton.Image = null;
-            this.txtCompanyName.CustomButton.Location = new System.Drawing.Point(280, 1);
-            this.txtCompanyName.CustomButton.Name = "";
-            this.txtCompanyName.CustomButton.Size = new System.Drawing.Size(21, 21);
-            this.txtCompanyName.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
-            this.txtCompanyName.CustomButton.TabIndex = 1;
-            this.txtCompanyName.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.txtCompanyName.CustomButton.UseSelectable = true;
-            this.txtCompanyName.CustomButton.Visible = false;
-            this.txtCompanyName.Lines = new string[0];
-            this.txtCompanyName.Location = new System.Drawing.Point(23, 43);
-            this.txtCompanyName.MaxLength = 32767;
-            this.txtCompanyName.Name = "txtCompanyName";
-            this.txtCompanyName.PasswordChar = '\0';
-            this.txtCompanyName.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            this.txtCompanyName.SelectedText = "";
-            this.txtCompanyName.SelectionLength = 0;
-            this.txtCompanyName.SelectionStart = 0;
-            this.txtCompanyName.ShortcutsEnabled = true;
-            this.txtCompanyName.Size = new System.Drawing.Size(302, 23);
-            this.txtCompanyName.TabIndex = 0;
-            this.txtCompanyName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCompanyName.UseSelectable = true;
-            this.txtCompanyName.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
-            this.txtCompanyName.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
-            // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(319, 43);
+            this.btnSave.Location = new System.Drawing.Point(439, 15);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(75, 23);
             this.btnSave.TabIndex = 1;
@@ -90,7 +60,7 @@
             // 
             // btnClear
             // 
-            this.btnClear.Location = new System.Drawing.Point(238, 484);
+            this.btnClear.Location = new System.Drawing.Point(358, 483);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(75, 23);
             this.btnClear.TabIndex = 2;
@@ -100,7 +70,7 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(319, 484);
+            this.btnClose.Location = new System.Drawing.Point(439, 483);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(75, 23);
             this.btnClose.TabIndex = 3;
@@ -110,42 +80,42 @@
             // 
             // dgvCompanyMaster
             // 
-            this.dgvCompanyMaster.Location = new System.Drawing.Point(23, 85);
+            this.dgvCompanyMaster.Location = new System.Drawing.Point(12, 44);
             // 
             // 
             // 
             this.dgvCompanyMaster.MasterTemplate.AllowAddNewRow = false;
             this.dgvCompanyMaster.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill;
-            gridViewTextBoxColumn1.FieldName = "CompanyID";
-            gridViewTextBoxColumn1.HeaderText = "CompanyID";
-            gridViewTextBoxColumn1.IsVisible = false;
-            gridViewTextBoxColumn1.Name = "CompanyID";
-            gridViewTextBoxColumn2.FieldName = "CompanyName";
-            gridViewTextBoxColumn2.HeaderText = "Company Name";
-            gridViewTextBoxColumn2.Name = "CompanyName";
-            gridViewTextBoxColumn2.ReadOnly = true;
-            gridViewTextBoxColumn2.Width = 270;
-            gridViewCheckBoxColumn1.AllowFiltering = false;
-            gridViewCheckBoxColumn1.AllowReorder = false;
-            gridViewCheckBoxColumn1.AllowSearching = false;
-            gridViewCheckBoxColumn1.AllowSort = false;
-            gridViewCheckBoxColumn1.CheckFilteredRows = false;
-            gridViewCheckBoxColumn1.EditMode = Telerik.WinControls.UI.EditMode.OnValueChange;
-            gridViewCheckBoxColumn1.EnableExpressionEditor = false;
-            gridViewCheckBoxColumn1.FieldName = "IsActive";
-            gridViewCheckBoxColumn1.HeaderCheckBoxPosition = System.Windows.Forms.HorizontalAlignment.Left;
-            gridViewCheckBoxColumn1.HeaderText = "Is Active";
-            gridViewCheckBoxColumn1.Name = "IsActive";
-            gridViewCheckBoxColumn1.Width = 81;
+            gridViewTextBoxColumn3.FieldName = "CompanyID";
+            gridViewTextBoxColumn3.HeaderText = "CompanyID";
+            gridViewTextBoxColumn3.IsVisible = false;
+            gridViewTextBoxColumn3.Name = "CompanyID";
+            gridViewTextBoxColumn4.FieldName = "CompanyName";
+            gridViewTextBoxColumn4.HeaderText = "Company Name";
+            gridViewTextBoxColumn4.Name = "CompanyName";
+            gridViewTextBoxColumn4.ReadOnly = true;
+            gridViewTextBoxColumn4.Width = 401;
+            gridViewCheckBoxColumn2.AllowFiltering = false;
+            gridViewCheckBoxColumn2.AllowReorder = false;
+            gridViewCheckBoxColumn2.AllowSearching = false;
+            gridViewCheckBoxColumn2.AllowSort = false;
+            gridViewCheckBoxColumn2.CheckFilteredRows = false;
+            gridViewCheckBoxColumn2.EditMode = Telerik.WinControls.UI.EditMode.OnValueChange;
+            gridViewCheckBoxColumn2.EnableExpressionEditor = false;
+            gridViewCheckBoxColumn2.FieldName = "IsActive";
+            gridViewCheckBoxColumn2.HeaderCheckBoxPosition = System.Windows.Forms.HorizontalAlignment.Left;
+            gridViewCheckBoxColumn2.HeaderText = "Is Active";
+            gridViewCheckBoxColumn2.Name = "IsActive";
+            gridViewCheckBoxColumn2.Width = 81;
             this.dgvCompanyMaster.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewTextBoxColumn1,
-            gridViewTextBoxColumn2,
-            gridViewCheckBoxColumn1});
+            gridViewTextBoxColumn3,
+            gridViewTextBoxColumn4,
+            gridViewCheckBoxColumn2});
             this.dgvCompanyMaster.MasterTemplate.EnableFiltering = true;
-            this.dgvCompanyMaster.MasterTemplate.ViewDefinition = tableViewDefinition1;
+            this.dgvCompanyMaster.MasterTemplate.ViewDefinition = tableViewDefinition2;
             this.dgvCompanyMaster.Name = "dgvCompanyMaster";
             this.dgvCompanyMaster.ShowGroupPanel = false;
-            this.dgvCompanyMaster.Size = new System.Drawing.Size(371, 388);
+            this.dgvCompanyMaster.Size = new System.Drawing.Size(502, 429);
             this.dgvCompanyMaster.TabIndex = 56;
             this.dgvCompanyMaster.ThemeName = "ControlDefault";
             this.dgvCompanyMaster.CellClick += new Telerik.WinControls.UI.GridViewCellEventHandler(this.dgvMasterDepartment_CellClick);
@@ -154,26 +124,33 @@
             // radLabel1
             // 
             this.radLabel1.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.radLabel1.Location = new System.Drawing.Point(23, 13);
+            this.radLabel1.Location = new System.Drawing.Point(16, 14);
             this.radLabel1.Name = "radLabel1";
             this.radLabel1.Size = new System.Drawing.Size(112, 25);
             this.radLabel1.TabIndex = 62;
             this.radLabel1.Text = "Add Compnay";
             this.radLabel1.ThemeName = "ControlDefault";
             // 
+            // txtCompanyName
+            // 
+            this.txtCompanyName.Location = new System.Drawing.Point(135, 16);
+            this.txtCompanyName.Name = "txtCompanyName";
+            this.txtCompanyName.Size = new System.Drawing.Size(280, 20);
+            this.txtCompanyName.TabIndex = 63;
+            // 
             // frmMasterCompany
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
-            this.ClientSize = new System.Drawing.Size(416, 517);
+            this.ClientSize = new System.Drawing.Size(526, 517);
             this.ControlBox = false;
+            this.Controls.Add(this.txtCompanyName);
             this.Controls.Add(this.radLabel1);
             this.Controls.Add(this.dgvCompanyMaster);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.txtCompanyName);
             this.Name = "frmMasterCompany";
             // 
             // 
@@ -191,6 +168,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanyMaster.MasterTemplate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanyMaster)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCompanyName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -198,11 +176,12 @@
         }
 
         #endregion
-        private MetroFramework.Controls.MetroTextBox txtCompanyName;
+     
         private Telerik.WinControls.UI.RadButton btnSave;
         private Telerik.WinControls.UI.RadButton btnClear;
         private Telerik.WinControls.UI.RadButton btnClose;
         private Telerik.WinControls.UI.RadGridView dgvCompanyMaster;
         private Telerik.WinControls.UI.RadLabel radLabel1;
+        private Telerik.WinControls.UI.RadTextBox txtCompanyName;
     }
 }

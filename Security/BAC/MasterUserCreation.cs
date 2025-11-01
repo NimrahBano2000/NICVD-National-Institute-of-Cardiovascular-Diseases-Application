@@ -21,9 +21,9 @@ namespace Security
         private Int32 m_nUserID = 0;
         public bool IsPurchaseHOD { get; set; } = false;
         public bool IsHOD { get; set; } = false;
-
+        public int SesssionId { get; set; }=0;
         private String m_strLoginName = String.Empty;
-
+        public short OrganizationID { get; set; } = 0;
         private Int32 m_nEmployeeId = 0;
 
         private String m_strEmployeeName = String.Empty;
@@ -31,7 +31,6 @@ namespace Security
         private String m_strPassword = String.Empty;
 
         private Int32 m_nCommitteeTypeID = 0;
-        public int SesssionId { get; set; }=0;
 
         private Boolean m_bIsADUser = false;
 

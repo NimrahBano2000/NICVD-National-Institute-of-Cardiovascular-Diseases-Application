@@ -32,51 +32,21 @@
             Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn2 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
             Telerik.WinControls.UI.GridViewCheckBoxColumn gridViewCheckBoxColumn1 = new Telerik.WinControls.UI.GridViewCheckBoxColumn();
             Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
-            this.txtGrade = new MetroFramework.Controls.MetroTextBox();
             this.btnClear = new Telerik.WinControls.UI.RadButton();
             this.btnSave = new Telerik.WinControls.UI.RadButton();
             this.btnClose = new Telerik.WinControls.UI.RadButton();
             this.dtGradeMaster = new Telerik.WinControls.UI.RadGridView();
             this.radLabel1 = new Telerik.WinControls.UI.RadLabel();
+            this.txtGrade = new Telerik.WinControls.UI.RadTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.btnClear)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnSave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnClose)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtGradeMaster)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtGradeMaster.MasterTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrade)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.SuspendLayout();
-            // 
-            // txtGrade
-            // 
-            // 
-            // 
-            // 
-            this.txtGrade.CustomButton.Image = null;
-            this.txtGrade.CustomButton.Location = new System.Drawing.Point(97, 1);
-            this.txtGrade.CustomButton.Name = "";
-            this.txtGrade.CustomButton.Size = new System.Drawing.Size(21, 21);
-            this.txtGrade.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
-            this.txtGrade.CustomButton.TabIndex = 1;
-            this.txtGrade.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.txtGrade.CustomButton.UseSelectable = true;
-            this.txtGrade.CustomButton.Visible = false;
-            this.txtGrade.Lines = new string[0];
-            this.txtGrade.Location = new System.Drawing.Point(127, 12);
-            this.txtGrade.MaxLength = 32767;
-            this.txtGrade.Name = "txtGrade";
-            this.txtGrade.PasswordChar = '\0';
-            this.txtGrade.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            this.txtGrade.SelectedText = "";
-            this.txtGrade.SelectionLength = 0;
-            this.txtGrade.SelectionStart = 0;
-            this.txtGrade.ShortcutsEnabled = true;
-            this.txtGrade.Size = new System.Drawing.Size(119, 23);
-            this.txtGrade.TabIndex = 45;
-            this.txtGrade.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtGrade.UseSelectable = true;
-            this.txtGrade.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
-            this.txtGrade.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
             // btnClear
             // 
@@ -161,6 +131,14 @@
             this.radLabel1.Text = "Add Grade";
             this.radLabel1.ThemeName = "ControlDefault";
             // 
+            // txtGrade
+            // 
+            this.txtGrade.Location = new System.Drawing.Point(114, 12);
+            this.txtGrade.Name = "txtGrade";
+            this.txtGrade.Size = new System.Drawing.Size(132, 20);
+            this.txtGrade.TabIndex = 62;
+            this.txtGrade.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
             // frmMasterGrade
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -168,12 +146,12 @@
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(267, 427);
             this.ControlBox = false;
+            this.Controls.Add(this.txtGrade);
             this.Controls.Add(this.radLabel1);
             this.Controls.Add(this.dtGradeMaster);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.txtGrade);
             this.Name = "frmMasterGrade";
             // 
             // 
@@ -191,6 +169,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dtGradeMaster.MasterTemplate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtGradeMaster)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrade)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -198,11 +177,12 @@
         }
 
         #endregion
-        private MetroFramework.Controls.MetroTextBox txtGrade;
+        
         private Telerik.WinControls.UI.RadButton btnClear;
         private Telerik.WinControls.UI.RadButton btnSave;
         private Telerik.WinControls.UI.RadButton btnClose;
         private Telerik.WinControls.UI.RadGridView dtGradeMaster;
         private Telerik.WinControls.UI.RadLabel radLabel1;
+        private Telerik.WinControls.UI.RadTextBox txtGrade;
     }
 }

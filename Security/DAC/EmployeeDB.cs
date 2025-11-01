@@ -427,7 +427,37 @@ namespace Security
             dbConn.Close();
         }
 
+        public List<int> GetEmployeeOrganizations(int empId, ComboBox cb)
+        {
+            if (Connection.HMSConnection.State == ConnectionState.Open)
+                Connection.HMSConnection.Close();
+            SqlConnection dbConn = Connection.HMSConnection;
+            SqlDataAdapter dbAdapter = new SqlDataAdapter("usp_GetEmployeeOrganizations", dbConn);
+            dbAdapter.SelectCommand.CommandType = CommandType.StoredProcedure;
 
+            dbAdapter.SelectCommand.Parameters.AddWithValue("@p_nEmployeeID", empId);
+
+            DataTable dtEmployee = new DataTable("Employee");
+
+            dbAdapter.Fill(dtEmployee);
+
+            if (dtEmployee.Rows.Count <= 0)
+                return new List<int> { 0 };
+
+            cb.ValueMember = "OrganizationId";
+            cb.DisplayMember = "Organization";
+            cb.DataSource = dtEmployee;
+            cb.SelectedIndex = 0;
+
+            var list = new List<int>();
+
+            foreach (DataRow row in dtEmployee.Rows)
+            {
+                list.Add(Convert.ToInt32(row["OrganizationId"].ToString()));
+            }
+
+            return list;
+        }
         public  int GetDepartmentID(int LoginId)
         {
             //if (Connection.HMSConnection.State == ConnectionState.Open)

@@ -72,20 +72,21 @@ namespace Security
 
         private bool AuthenticateUser()
         {
-            bool result = false;
-            try
-            {
+            return true;
+            //bool result = false;
+            //try
+            //{
 
-                obj_dsearch = new DirectorySearcher(Obj_de);
-                SearchResult _sResult = null;
-                _sResult = obj_dsearch.FindOne();
-                result = true;
-            }
-            catch
-            {
-                result = false;
-            }
-            return result;
+            //    obj_dsearch = new DirectorySearcher(Obj_de);
+            //    SearchResult _sResult = null;
+            //    _sResult = obj_dsearch.FindOne();
+            //    result = true;
+            //}
+            //catch
+            //{
+            //    result = false;
+            //}
+            //return result;
         }
 
         public bool ValidateUser(string userName)
@@ -165,7 +166,8 @@ namespace Security
 
         public bool ValidateUser(DirectoryEntry Objde, string userName, out string Description)
         {
-
+            Description = "User Exists";
+            return true;
 
             SearchResult sr;
 

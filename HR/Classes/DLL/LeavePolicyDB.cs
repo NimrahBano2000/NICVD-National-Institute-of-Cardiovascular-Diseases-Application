@@ -36,7 +36,7 @@ namespace HRMS
 			dbCom.Parameters.Add("@p_byTotalDays",objLeavePolicy.TotalDays);
 			dbCom.Parameters.Add("@p_nResetTypeId",objLeavePolicy.ResetTypeId);
 			dbCom.Parameters.Add("@p_nSessionID_Create",objLeavePolicy.SessionID_Create);
-			
+			dbCom.Parameters.Add("@p_bFemaleOnly",objLeavePolicy.FemaleOnly);
 
 
 				dbConn.Open();
@@ -45,7 +45,7 @@ namespace HRMS
 			
 		}
 
-		public LeavePolicy GetLeavePolicy(Int32 iD)
+		public LeavePolicy GetLeavePolicyByID(Int32 id)
 		{
 			try
 			{
@@ -58,11 +58,11 @@ namespace HRMS
 
 
 				/*Input Parameters*/
-				dbCom.Parameters.Add("@p_nID",iD);
+				dbCom.Parameters.Add("@p_nID",id);
 
 				/*Output Parameters*/
 				SqlParameter pEmployeeTypeID=new SqlParameter();
-				pEmployeeTypeID.ParameterName="@p_nEmployeeTypeID";
+				pEmployeeTypeID.ParameterName="p_nEmployeeTypeID";
 				pEmployeeTypeID.SqlDbType = SqlDbType.Int;
 				pEmployeeTypeID.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pEmployeeTypeID);
@@ -70,14 +70,14 @@ namespace HRMS
 				SqlParameter pPolicyName=new SqlParameter();
 				pPolicyName.ParameterName="@PolicyName";
 				pPolicyName.SqlDbType = SqlDbType.NVarChar;
-				pPolicyName.Size = 25;
+				pPolicyName.Size = 30;
 				pPolicyName.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pPolicyName);
 
-				SqlParameter pLeaveTypeID=new SqlParameter();
-				pLeaveTypeID.ParameterName="@p_nLeaveTypeID";
+				SqlParameter pLeaveTypeID = new SqlParameter();
+				pLeaveTypeID.ParameterName = "@p_nLeaveTypeID";
 				pLeaveTypeID.SqlDbType = SqlDbType.Int;
-				pLeaveTypeID.Direction=ParameterDirection.Output;
+				pLeaveTypeID.Direction = ParameterDirection.Output;
 				dbCom.Parameters.Add(pLeaveTypeID);
 
 				SqlParameter pMaxDays=new SqlParameter();
@@ -88,7 +88,7 @@ namespace HRMS
 
 				SqlParameter pNoOfAttendanceMax=new SqlParameter();
 				pNoOfAttendanceMax.ParameterName="@p_byNoOfAttendanceMax";
-				pNoOfAttendanceMax.SqlDbType = SqlDbType.TinyInt;
+				pNoOfAttendanceMax.SqlDbType = SqlDbType.Int;
 				pNoOfAttendanceMax.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pNoOfAttendanceMax);
 
@@ -107,13 +107,13 @@ namespace HRMS
 
 				SqlParameter pMinDays=new SqlParameter();
 				pMinDays.ParameterName="@p_byMinDays";
-				pMinDays.SqlDbType = SqlDbType.TinyInt;
+				pMinDays.SqlDbType = SqlDbType.Int;
 				pMinDays.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pMinDays);
 
 				SqlParameter pTotalDays=new SqlParameter();
 				pTotalDays.ParameterName="@p_byTotalDays";
-				pTotalDays.SqlDbType = SqlDbType.TinyInt;
+				pTotalDays.SqlDbType = SqlDbType.Int;
 				pTotalDays.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pTotalDays);
 
@@ -134,6 +134,13 @@ namespace HRMS
 				pCreatedOn.SqlDbType = SqlDbType.DateTime;
 				pCreatedOn.Direction=ParameterDirection.Output;
 				dbCom.Parameters.Add(pCreatedOn);
+
+				SqlParameter pFemaleOnly=new SqlParameter();
+				pFemaleOnly.ParameterName="@p_bFemaleOnly";
+				pFemaleOnly.SqlDbType = SqlDbType.Bit;
+				pFemaleOnly.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pFemaleOnly);
+
 
 				//SqlParameter pSessionID_Update=new SqlParameter();
 				//pSessionID_Update.ParameterName="@p_nSessionID_Update";
@@ -160,14 +167,21 @@ namespace HRMS
 				objLeavePolicy.MaxDays = Int32.Parse(pMaxDays.Value.ToString());
 				objLeavePolicy.NoOfAttendanceMax = Byte.Parse(pNoOfAttendanceMax.Value.ToString());
 				objLeavePolicy.IsActive = Boolean.Parse(pIsActive.Value.ToString());
-				objLeavePolicy.MinDays = Byte.Parse(pMinDays.Value.ToString());
-				objLeavePolicy.TotalDays = Byte.Parse(pTotalDays.Value.ToString());
+				objLeavePolicy.MinDays = Int32.Parse(pMinDays.Value.ToString());
+				objLeavePolicy.TotalDays = Int32.Parse(pTotalDays.Value.ToString());
 				objLeavePolicy.ResetTypeId = Int32.Parse(pResetTypeId.Value.ToString());
 				objLeavePolicy.SessionID_Create = Int32.Parse(pSessionID_Create.Value.ToString());
 				objLeavePolicy.CreatedOn = DateTime.Parse(pCreatedOn.Value.ToString());
 				//objLeavePolicy.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
 				//objLeavePolicy.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
-				objLeavePolicy.ID = iD;
+				
+				if (pFemaleOnly.Value != DBNull.Value)
+					objLeavePolicy.FemaleOnly = (bool)pFemaleOnly.Value;
+
+				//objLeavePolicy.FemaleOnly = Boolean.Parse(pFemaleOnly.Value.ToString());;
+
+				objLeavePolicy.ID= id;
+				
 
 				return objLeavePolicy;
 			}
@@ -178,7 +192,152 @@ namespace HRMS
 			}
 		}
 
-		public DataTable GetAllLeavePolicy(object iD=null, object employeeTypeID=null, object leaveTypeID=null,  object isActive=null)
+		public LeavePolicy GetLeavePolicyByTypes(Int32 empTypeId, int leaveTypeId)
+		{
+			try
+			{
+				
+				if (Connection.HMSConnection.State == ConnectionState.Open)
+						Connection.HMSConnection.Close();
+					SqlConnection dbConn = Connection.HMSConnection;
+				SqlCommand dbCom=new SqlCommand("usp_GetLeavePolicyByTypes", dbConn);
+				dbCom.CommandType=CommandType.StoredProcedure;
+
+
+				/*Input Parameters*/
+				dbCom.Parameters.Add("@p_nEmployeeTypeID",empTypeId);
+				dbCom.Parameters.Add("@p_nLeaveTypeID",leaveTypeId);
+
+				/*Output Parameters*/
+				SqlParameter pID=new SqlParameter();
+				pID.ParameterName="@p_nID";
+				pID.SqlDbType = SqlDbType.Int;
+				pID.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pID);
+
+				SqlParameter pPolicyName=new SqlParameter();
+				pPolicyName.ParameterName="@PolicyName";
+				pPolicyName.SqlDbType = SqlDbType.NVarChar;
+				pPolicyName.Size = 25;
+				pPolicyName.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pPolicyName);
+
+				//SqlParameter pLeaveTypeID=new SqlParameter();
+				//pLeaveTypeID.ParameterName="@p_nLeaveTypeID";
+				//pLeaveTypeID.SqlDbType = SqlDbType.Int;
+				//pLeaveTypeID.Direction=ParameterDirection.Output;
+				//dbCom.Parameters.Add(pLeaveTypeID);
+
+				SqlParameter pMaxDays=new SqlParameter();
+				pMaxDays.ParameterName="@p_byMaxDays";
+				pMaxDays.SqlDbType = SqlDbType.Int;
+				pMaxDays.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pMaxDays);
+
+				SqlParameter pNoOfAttendanceMax=new SqlParameter();
+				pNoOfAttendanceMax.ParameterName="@p_byNoOfAttendanceMax";
+				pNoOfAttendanceMax.SqlDbType = SqlDbType.Int;
+				pNoOfAttendanceMax.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pNoOfAttendanceMax);
+
+				SqlParameter pIsActive=new SqlParameter();
+				pIsActive.ParameterName="@p_bIsActive";
+				pIsActive.SqlDbType = SqlDbType.Bit;
+				pIsActive.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pIsActive);
+				
+
+				SqlParameter pBackYearAllowed=new SqlParameter();
+				pBackYearAllowed.ParameterName="@BackYearAllowed";
+				pBackYearAllowed.SqlDbType = SqlDbType.Int;
+				pBackYearAllowed.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pBackYearAllowed);
+
+				SqlParameter pMinDays=new SqlParameter();
+				pMinDays.ParameterName="@p_byMinDays";
+				pMinDays.SqlDbType = SqlDbType.Int;
+				pMinDays.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pMinDays);
+
+				SqlParameter pTotalDays=new SqlParameter();
+				pTotalDays.ParameterName="@p_byTotalDays";
+				pTotalDays.SqlDbType = SqlDbType.Int;
+				pTotalDays.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pTotalDays);
+
+				SqlParameter pResetTypeId=new SqlParameter();
+				pResetTypeId.ParameterName="@p_nResetTypeId";
+				pResetTypeId.SqlDbType = SqlDbType.Int;
+				pResetTypeId.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pResetTypeId);
+
+				SqlParameter pSessionID_Create=new SqlParameter();
+				pSessionID_Create.ParameterName="@p_nSessionID_Create";
+				pSessionID_Create.SqlDbType = SqlDbType.Int;
+				pSessionID_Create.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pSessionID_Create);
+
+				SqlParameter pCreatedOn=new SqlParameter();
+				pCreatedOn.ParameterName="@p_dtCreatedOn";
+				pCreatedOn.SqlDbType = SqlDbType.DateTime;
+				pCreatedOn.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pCreatedOn);
+
+				SqlParameter pFemaleOnly=new SqlParameter();
+				pFemaleOnly.ParameterName="@p_bFemaleOnly";
+				pFemaleOnly.SqlDbType = SqlDbType.Bit;
+				pFemaleOnly.Direction=ParameterDirection.Output;
+				dbCom.Parameters.Add(pFemaleOnly);
+
+
+				//SqlParameter pSessionID_Update=new SqlParameter();
+				//pSessionID_Update.ParameterName="@p_nSessionID_Update";
+				//pSessionID_Update.SqlDbType = SqlDbType.Int;
+				//pSessionID_Update.Direction=ParameterDirection.Output;
+				//dbCom.Parameters.Add(pSessionID_Update);
+
+				//SqlParameter pUpdatedOn=new SqlParameter();
+				//pUpdatedOn.ParameterName="@p_dtUpdatedOn";
+				//pUpdatedOn.SqlDbType = SqlDbType.DateTime;
+				//pUpdatedOn.Direction=ParameterDirection.Output;
+				//dbCom.Parameters.Add(pUpdatedOn);
+
+					dbConn.Open();
+					dbCom.ExecuteNonQuery();
+					dbConn.Close();
+
+				LeavePolicy objLeavePolicy = new LeavePolicy();
+
+				objLeavePolicy.ID = Int32.Parse(pID.Value.ToString());
+				objLeavePolicy.PolicyName = pPolicyName.Value.ToString();
+				objLeavePolicy.BackYearAllowed = Int32.Parse(pBackYearAllowed.Value.ToString());
+				//objLeavePolicy.LeaveTypeID = Int32.Parse(pLeaveTypeID.Value.ToString());
+				objLeavePolicy.MaxDays = Int32.Parse(pMaxDays.Value.ToString());
+				objLeavePolicy.NoOfAttendanceMax = Byte.Parse(pNoOfAttendanceMax.Value.ToString());
+				objLeavePolicy.IsActive = Boolean.Parse(pIsActive.Value.ToString());
+				objLeavePolicy.MinDays = int.Parse(pMinDays.Value.ToString());
+				objLeavePolicy.TotalDays = int.Parse(pTotalDays.Value.ToString());
+				objLeavePolicy.ResetTypeId = Int32.Parse(pResetTypeId.Value.ToString());
+				objLeavePolicy.SessionID_Create = Int32.Parse(pSessionID_Create.Value.ToString());
+				objLeavePolicy.CreatedOn = DateTime.Parse(pCreatedOn.Value.ToString());
+				//objLeavePolicy.SessionID_Update = Int32.Parse(pSessionID_Update.Value.ToString());
+				//objLeavePolicy.UpdatedOn = DateTime.Parse(pUpdatedOn.Value.ToString());
+				objLeavePolicy.LeaveTypeID = leaveTypeId;
+				objLeavePolicy.EmployeeTypeID = empTypeId;
+
+				if (pFemaleOnly.Value != DBNull.Value)
+					objLeavePolicy.FemaleOnly = (bool)pFemaleOnly.Value;
+
+				return objLeavePolicy;
+			}
+			catch (Exception e)
+			{
+				Helper.CustomMessage("Policy is not Defined for the Leave Type","Not Defined",Telerik.WinControls.RadMessageIcon.Exclamation);
+				return null;
+			}
+		}
+
+		public DataTable GetAllLeavePolicy(object iD=null, object employeeTypeID=null, object leaveTypeID=null,  object isActive=null, object femaleOnly=null)
 		{
 
 			if (Connection.HMSConnection.State == ConnectionState.Open)
@@ -220,6 +379,15 @@ namespace HRMS
 			{
 				dbAdapter.SelectCommand.Parameters.Add("@p_bIsActive",System.DBNull.Value);
 			}
+
+			//if(femaleOnly!=null)
+			//{
+			//	dbAdapter.SelectCommand.Parameters.Add("@p_bFemaleOnly",femaleOnly);
+			//}
+			//else
+			//{
+			//	dbAdapter.SelectCommand.Parameters.Add("@p_bFemaleOnly",System.DBNull.Value);
+			//}
 			
 
 			DataTable dtLeavePolicy=new DataTable("LeavePolicy");
@@ -271,7 +439,7 @@ namespace HRMS
 			dbCom.Parameters.Add("@p_nResetTypeId",objLeavePolicy.ResetTypeId);
 			
 			dbCom.Parameters.Add("@p_nSessionID_Update",objLeavePolicy.SessionID_Update);
-			
+			dbCom.Parameters.Add("@p_bFemaleOnly",objLeavePolicy.FemaleOnly);
 
 				dbConn.Open();
 				dbCom.ExecuteNonQuery();

@@ -8,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>ERP</RootNamespace>
     <AssemblyName>ERP</AssemblyName>
-    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
@@ -17,6 +17,7 @@
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
     <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
     <PublishUrl>\\filesrv02\SOFTWARE_UPDATES\NICVDNewERP\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Unc</InstallFrom>
@@ -160,6 +161,10 @@
     <ProjectReference Include="..\HR\HR.csproj">
       <Project>{170e3d3f-6185-43a7-ac66-e4abef439403}</Project>
       <Name>HR</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Payroll\Payroll.csproj">
+      <Project>{3e16e224-8fc6-4fe1-81be-e1e0db834b86}</Project>
+      <Name>Payroll</Name>
     </ProjectReference>
     <ProjectReference Include="..\Security\Security.csproj">
       <Project>{d0acc953-f8e4-412b-b28d-41dcece5bc7b}</Project>

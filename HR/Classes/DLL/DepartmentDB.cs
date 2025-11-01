@@ -34,7 +34,7 @@ namespace HRMS.Classes.DLL
 
 		public void InsertDepartment(Department objDepartment)
 		{
-			  if (Connection.HMSConnection.State == ConnectionState.Open)
+			if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
             SqlConnection dbConn = Connection.HMSConnection;
 			SqlCommand dbCom=new SqlCommand("usp_InsertDepartment", dbConn);
@@ -180,65 +180,84 @@ namespace HRMS.Classes.DLL
 			return objDepartment;
 		}
 
-		public DataTable GetAllDepartments(object departmentID=null, object departmentName=null,  object isRevenue=null,object isActive=null, object branchID=null)
+		public DataTable GetAllDepartments(object departmentID=null, object code=null, object departmentName=null,  object isRevenue=null,object isActive=null, object branchID=null)
 		{
-			  if (Connection.HMSConnection.State == ConnectionState.Open)
-                Connection.HMSConnection.Close();
-            SqlConnection dbConn = Connection.HMSConnection;
-			SqlDataAdapter dbAdapter=new SqlDataAdapter("usp_GetAllDepartment", dbConn);
-			dbAdapter.SelectCommand.CommandType=CommandType.StoredProcedure;
+            try
+            {
+                if (Connection.HMSConnection.State == ConnectionState.Open)
+                    Connection.HMSConnection.Close();
+                SqlConnection dbConn = Connection.HMSConnection;
+                SqlDataAdapter dbAdapter = new SqlDataAdapter("usp_GetAllDepartment", dbConn);
+                dbAdapter.SelectCommand.CommandType = CommandType.StoredProcedure;
 
-			if(departmentID!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_nDepartmentID",departmentID);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_nDepartmentID",System.DBNull.Value);
-			}
-			if(departmentName!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_strDepartmentName",departmentName);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_strDepartmentName",System.DBNull.Value);
-			}
-			
-			if(isRevenue!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_bIsRevenue",isRevenue);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_bIsRevenue",System.DBNull.Value);
-			}
-			
-			if(isActive!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_bIsActive",isActive);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_bIsActive",System.DBNull.Value);
-			}
-			if(branchID!=null)
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_byBranchID",branchID);
-			}
-			else
-			{
-				dbAdapter.SelectCommand.Parameters.Add("@p_byBranchID",System.DBNull.Value);
-			}
+                if (departmentID != null)
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_nDepartmentID", departmentID);
+                }
+                else
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_nDepartmentID", DBNull.Value);
+                }
 
-			DataTable dtDepartment=new DataTable("Department");
+                if (code != null)
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_strCode", code);
+                }
+                else
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_strCode", DBNull.Value);
+                }
 
-			dbAdapter.Fill(dtDepartment);
+                if (departmentName != null)
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_strDepartmentName", departmentName);
+                }
+                else
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_strDepartmentName", DBNull.Value);
+                }
 
-			return dtDepartment;
+                if (isRevenue != null)
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_bIsRevenue", isRevenue);
+                }
+                else
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_bIsRevenue", DBNull.Value);
+                }
+
+                if (isActive != null)
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_bIsActive", isActive);
+                }
+                else
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_bIsActive", DBNull.Value);
+                }
+
+                if (branchID != null)
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_byBranchID", branchID);
+                }
+                else
+                {
+                    dbAdapter.SelectCommand.Parameters.Add("@p_byBranchID", DBNull.Value);
+                }
+
+                DataTable dtDepartment = new DataTable("Department");
+
+                dbAdapter.Fill(dtDepartment);
+
+                return dtDepartment;
+            }
+            catch (Exception e)
+            {
+               Helper.ErrorMessage(e);
+			   return null;
+            }
 		}
 
-		public void ToggleDepartmentStatus(int departmentID, bool status)
+		public void ToggleDepartmentStatus(Department objDepartment, bool status)
 		{
 			  if (Connection.HMSConnection.State == ConnectionState.Open)
                 Connection.HMSConnection.Close();
@@ -248,8 +267,13 @@ namespace HRMS.Classes.DLL
 
 
 			/*Input Parameters*/
-			dbCom.Parameters.Add("@p_nDepartmentID",departmentID);
-			dbCom.Parameters.Add("@p_bIsActive",status);
+			dbCom.Parameters.Add("@p_nDepartmentID",objDepartment.DepartmentID);
+		    dbCom.Parameters.Add("@p_bIsActive",status);
+
+            dbCom.Parameters.Add("@p_nUpdatedBy",objDepartment.UpdatedBy);
+            dbCom.Parameters.Add("@p_strUpdatedTerminal",objDepartment.UpdatedTerminal);
+            dbCom.Parameters.Add("@p_strUpdatedTerminalIP",objDepartment.UpdatedTerminalIP);
+
 
 				dbConn.Open();
 				dbCom.ExecuteNonQuery();

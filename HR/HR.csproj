@@ -8,14 +8,18 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>HRMS</RootNamespace>
     <AssemblyName>HRMS</AssemblyName>
-    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
-    <SccProjectName>SAK</SccProjectName>
-    <SccLocalPath>SAK</SccLocalPath>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccProvider>SAK</SccProvider>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -31,6 +35,7 @@
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -55,16 +60,21 @@
     <NoWin32Manifest>true</NoWin32Manifest>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MetroFramework">
-      <HintPath>DLL\MetroFramework.dll</HintPath>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
     </Reference>
-    <Reference Include="MetroFramework.Design">
-      <HintPath>DLL\MetroFramework.Design.dll</HintPath>
+    <Reference Include="CrystalDecisions.Enterprise.Viewing.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
-    <Reference Include="MetroFramework.Fonts">
-      <HintPath>DLL\MetroFramework.Fonts.dll</HintPath>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL\CrystalDecisions.Shared.dll</HintPath>
     </Reference>
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.Xml.Linq" />
@@ -88,16 +98,37 @@
     <Reference Include="TelerikCommon, Version=2022.2.622.40, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL">
       <HintPath>..\..\ERP05122023\Debug\TelerikCommon.dll</HintPath>
     </Reference>
+    <Reference Include="Utilities, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL\Utilities.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classes\BLL\EmployeeRoster.cs" />
     <Compile Include="Classes\BLL\Advertisement.cs" />
     <Compile Include="Classes\BLL\AdvertisementDetail.cs" />
+    <Compile Include="Classes\BLL\AllowanceMaster.cs" />
+    <Compile Include="Classes\BLL\AllowancesByDesignation.cs" />
+    <Compile Include="Classes\BLL\AllowancesByGrade.cs" />
+    <Compile Include="Classes\BLL\AllowancesByEmployee.cs" />
     <Compile Include="Classes\BLL\Candidate.cs" />
     <Compile Include="Classes\BLL\CandidateEvaluation.cs" />
     <Compile Include="Classes\BLL\CompanyMaster.cs" />
     <Compile Include="Classes\BLL\Department.cs" />
     <Compile Include="Classes\BLL\DeptDesignationMapping.cs" />
     <Compile Include="Classes\BLL\DesignationMaster.cs" />
+    <Compile Include="Classes\BLL\JobAdvertisement.cs" />
+    <Compile Include="Classes\BLL\MasterLocation.cs" />
+    <Compile Include="Classes\BLL\PGTrainings.cs" />
+    <Compile Include="Classes\BLL\PositionAgainstAdvertisement.cs" />
+    <Compile Include="Classes\BLL\ReportAudits.cs" />
+    <Compile Include="Classes\BLL\RosterAllocations.cs" />
+    <Compile Include="Classes\DLL\AttendanceDB.cs" />
+    <Compile Include="Classes\DLL\EmployeeRosterDB.cs" />
+    <Compile Include="Classes\DLL\HolidayMasterDB.cs" />
+    <Compile Include="Classes\BLL\HolidayMaster.cs" />
+    <Compile Include="Classes\BLL\LoanDetail.cs" />
+    <Compile Include="Classes\BLL\Loan.cs" />
     <Compile Include="Classes\BLL\Employee.cs" />
     <Compile Include="Classes\BLL\EmployeeBankInfo.cs" />
     <Compile Include="Classes\BLL\EmployeeBeneficiaries.cs" />
@@ -107,7 +138,16 @@
     <Compile Include="Classes\BLL\LeavePolicy.cs" />
     <Compile Include="Classes\BLL\Leaves.cs" />
     <Compile Include="Classes\BLL\MasterGrade.cs" />
+    <Compile Include="Classes\BLL\AllowancesByDepartment.cs" />
+    <Compile Include="Classes\BLL\OneTimeAllowances.cs" />
+    <Compile Include="Classes\BLL\PayrollAttendance.cs" />
+    <Compile Include="Classes\BLL\PayrollAttendanceDetail.cs" />
     <Compile Include="Classes\BLL\QualificationsDetail.cs" />
+    <Compile Include="Classes\DLL\AllowanceMasterDB.cs" />
+    <Compile Include="Classes\DLL\AllowancesByEmployeeDB.cs" />
+    <Compile Include="Classes\DLL\AllowancesByDesignationDB.cs" />
+    <Compile Include="Classes\DLL\AllowancesByGradeDB.cs" />
+    <Compile Include="Classes\DLL\AllowancesByDepartmentDB.cs" />
     <Compile Include="Classes\DLL\CandidateDB.cs" />
     <Compile Include="Classes\BLL\PositionApprovalCycle.cs" />
     <Compile Include="Classes\BLL\AdvertisementNewspaperMapping.cs" />
@@ -129,14 +169,202 @@
     <Compile Include="Classes\DLL\EmployeeDependentsDB.cs" />
     <Compile Include="Classes\DLL\EmploymentHistoryDetailDB.cs" />
     <Compile Include="Classes\DLL\HRMasterDataDB.cs" />
+    <Compile Include="Classes\DLL\JobAdvertisementDB.cs" />
     <Compile Include="Classes\DLL\LeavePolicyDB.cs" />
     <Compile Include="Classes\DLL\LeavesDB.cs" />
+    <Compile Include="Classes\DLL\LoanDetailDB.cs" />
+    <Compile Include="Classes\DLL\LoanDB.cs" />
     <Compile Include="Classes\DLL\MasterGradeDB.cs" />
+    <Compile Include="Classes\DLL\MasterLocationDB.cs" />
+    <Compile Include="Classes\DLL\OneTimeAllowancesDB.cs" />
+    <Compile Include="Classes\DLL\PayrollAttendanceDB.cs" />
+    <Compile Include="Classes\DLL\PayrollAttendanceDetailDB.cs" />
+    <Compile Include="Classes\DLL\PositionAgainstAdvertisementDB.cs" />
     <Compile Include="Classes\DLL\PositionApprovalCycleDB.cs" />
     <Compile Include="Classes\DLL\PositionRequirementsDB.cs" />
     <Compile Include="Classes\BLL\HRMasterData.cs" />
     <Compile Include="Classes\DLL\QualificationMasterDB.cs" />
     <Compile Include="Classes\DLL\QualificationsDetailDB.cs" />
+    <Compile Include="Classes\DLL\ReportAuditsDB.cs" />
+    <Compile Include="Classes\DLL\RosterAllocationDB.cs" />
+    <Compile Include="Master\frmMasterHolidays.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\frmMasterHolidays.Designer.cs">
+      <DependentUpon>frmMasterHolidays.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterDesignationAllowance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterDesignationAllowance.Designer.cs">
+      <DependentUpon>frmMasterDesignationAllowance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterEmployeeWiseAllowance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterEmployeeWiseAllowance.Designer.cs">
+      <DependentUpon>frmMasterEmployeeWiseAllowance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\frmMasterHRLocationAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\frmMasterHRLocationAllocation.Designer.cs">
+      <DependentUpon>frmMasterHRLocationAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\frmMasterHRDepartmentAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\frmMasterHRDepartmentAllocation.Designer.cs">
+      <DependentUpon>frmMasterHRDepartmentAllocation.cs</DependentUpon>
+    </Compile>
+    <Content Include="Reports\AttendanceComparison.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\CPUEmployeeAttendance.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\DoctorsLeaveReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAbsent.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendance.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendanceDetail.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendanceWIthoutLocation.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendance_IT.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendance_PG.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeCancelLeave.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeCrossTab.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeHRReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLateReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLateSummaryReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLateSummaryReportII.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLeave.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLeaveSummary.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeMissingINOutReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeSummaryReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\frmReportViewer.cs">
+      <SubType>Form</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Compile Include="Reports\frmReportViewer.Designer.cs">
+      <DependentUpon>frmReportViewer.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Content Include="Reports\HRReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\HRSummaryReport.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\LeaveCancelReport.cs">
+      <SubType>Form</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Compile Include="Reports\LeaveCancelReport.Designer.cs">
+      <DependentUpon>LeaveCancelReport.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Content Include="Reports\PGEmployeeLeave.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rptEmployeeAbsentRegister.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rptEmployeeAttendanceRegister.cs">
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Compile Include="Transactions\frmEmployeeRoster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmEmployeeRoster.Designer.cs">
+      <DependentUpon>frmEmployeeRoster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmLoanManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmLoanManagement.Designer.cs">
+      <DependentUpon>frmLoanManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterOneTimeAllowance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterOneTimeAllowance.Designer.cs">
+      <DependentUpon>frmMasterOneTimeAllowance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterGradeAllowance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterGradeAllowance.Designer.cs">
+      <DependentUpon>frmMasterGradeAllowance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterDepartmentAllowance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterDepartmentAllowance.Designer.cs">
+      <DependentUpon>frmMasterDepartmentAllowance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterAllowance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Allowances\frmMasterAllowance.Designer.cs">
+      <DependentUpon>frmMasterAllowance.cs</DependentUpon>
+    </Compile>
     <Compile Include="Master\frmMasterLeavePolicy.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -197,6 +425,12 @@
     </Compile>
     <Compile Include="Transactions\Approvals\frmAuditPositionsApproval.Designer.cs">
       <DependentUpon>frmAuditPositionsApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\frmHRAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmHRAttendance.Designer.cs">
+      <DependentUpon>frmHRAttendance.cs</DependentUpon>
     </Compile>
     <Compile Include="Transactions\frmLeaveRequest.cs">
       <SubType>Form</SubType>
@@ -266,6 +500,103 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Transactions\frmUpdateRosterCalender.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\frmUpdateRosterCalender.Designer.cs">
+      <DependentUpon>frmUpdateRosterCalender.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmAttendanceReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmAttendanceReport.Designer.cs">
+      <DependentUpon>FrmAttendanceReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmCPUAttendanceReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmCPUAttendanceReport.Designer.cs">
+      <DependentUpon>FrmCPUAttendanceReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmDepartmentwiseAttendanceReports .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmDepartmentwiseAttendanceReports .Designer.cs">
+      <DependentUpon>frmDepartmentwiseAttendanceReports .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmEmpLedgerReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmEmpLedgerReport.Designer.cs">
+      <DependentUpon>FrmEmpLedgerReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmEmployeeContinousAbsentReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmEmployeeContinousAbsentReport.Designer.cs">
+      <DependentUpon>frmEmployeeContinousAbsentReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmHODAttendanceReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmHODAttendanceReports.Designer.cs">
+      <DependentUpon>frmHODAttendanceReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmPGAttendanceReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\FrmPGAttendanceReport.Designer.cs">
+      <DependentUpon>FrmPGAttendanceReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmSatAttendanceReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmSatAttendanceReports.Designer.cs">
+      <DependentUpon>frmSatAttendanceReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmSatelliteStaffReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\OldHR\frmSatelliteStaffReport.Designer.cs">
+      <DependentUpon>frmSatelliteStaffReport.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Master\frmMasterHolidays.resx">
+      <DependentUpon>frmMasterHolidays.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\Allowances\frmMasterDesignationAllowance.resx">
+      <DependentUpon>frmMasterDesignationAllowance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\Allowances\frmMasterEmployeeWiseAllowance.resx">
+      <DependentUpon>frmMasterEmployeeWiseAllowance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\frmMasterHRLocationAllocation.resx">
+      <DependentUpon>frmMasterHRLocationAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\frmMasterHRDepartmentAllocation.resx">
+      <DependentUpon>frmMasterHRDepartmentAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\frmReportViewer.resx">
+      <DependentUpon>frmReportViewer.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmEmployeeRoster.resx">
+      <DependentUpon>frmEmployeeRoster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmLoanManagement.resx">
+      <DependentUpon>frmLoanManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\Allowances\frmMasterOneTimeAllowance.resx">
+      <DependentUpon>frmMasterOneTimeAllowance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\Allowances\frmMasterGradeAllowance.resx">
+      <DependentUpon>frmMasterGradeAllowance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\Allowances\frmMasterDepartmentAllowance.resx">
+      <DependentUpon>frmMasterDepartmentAllowance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\Allowances\frmMasterAllowance.resx">
+      <DependentUpon>frmMasterAllowance.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Master\frmMasterLeavePolicy.resx">
       <DependentUpon>frmMasterLeavePolicy.cs</DependentUpon>
     </EmbeddedResource>
@@ -295,6 +626,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\Approvals\frmAuditPositionsApproval.resx">
       <DependentUpon>frmAuditPositionsApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\frmHRAttendance.resx">
+      <DependentUpon>frmHRAttendance.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\frmLeaveRequest.resx">
       <DependentUpon>frmLeaveRequest.cs</DependentUpon>
@@ -340,7 +674,36 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <None Include="packages.config" />
+    <EmbeddedResource Include="Transactions\frmUpdateRosterCalender.resx">
+      <DependentUpon>frmUpdateRosterCalender.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\FrmAttendanceReport.resx">
+      <DependentUpon>FrmAttendanceReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\FrmCPUAttendanceReport.resx">
+      <DependentUpon>FrmCPUAttendanceReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\frmDepartmentwiseAttendanceReports .resx">
+      <DependentUpon>frmDepartmentwiseAttendanceReports .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\FrmEmpLedgerReport.resx">
+      <DependentUpon>FrmEmpLedgerReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\frmEmployeeContinousAbsentReport.resx">
+      <DependentUpon>frmEmployeeContinousAbsentReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\frmHODAttendanceReports.resx">
+      <DependentUpon>frmHODAttendanceReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\FrmPGAttendanceReport.resx">
+      <DependentUpon>FrmPGAttendanceReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\frmSatAttendanceReports.resx">
+      <DependentUpon>frmSatAttendanceReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\OldHR\frmSatelliteStaffReport.resx">
+      <DependentUpon>frmSatelliteStaffReport.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -359,12 +722,81 @@
       <Project>{d0acc953-f8e4-412b-b28d-41dcece5bc7b}</Project>
       <Name>Security</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Utilities\Utilities.csproj">
-      <Project>{1762aec3-e1e2-4f83-b666-5a9e326cf00a}</Project>
-      <Name>Utilities</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Reports\AttendanceComparison.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\CPUEmployeeAttendance.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\DoctorsLeaveReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAbsent.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendance_old.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendanceDetail.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendanceWIthoutLocation.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendance_IT.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeAttendance_PG.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeCancelLeave.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeCrossTab.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeHRReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLateReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLateSummaryReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLateSummaryReportII.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLeave.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeLeaveSummary.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeMissingINOutReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\EmployeeSummaryReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\HRReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\HRSummaryReport.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\PGEmployeeLeave.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rptEmployeeAbsentRegister.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rptEmployeeAttendanceRegister.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Reports\EmployeeAttendance.rpt" />
     <None Include="Resources\animated search.gif" />
   </ItemGroup>
   <ItemGroup>
@@ -407,10 +839,10 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="MetroFramework.txt" />
+    <Folder Include="DLL\" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="DLL\" />
+    <None Include="Resources\printer.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

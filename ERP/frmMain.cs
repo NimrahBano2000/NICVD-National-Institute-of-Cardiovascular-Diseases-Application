@@ -50,7 +50,7 @@ namespace ERP
             {
                 this.ClientSize = screenzSize;
                 Cursor.Current = Cursors.WaitCursor;
-                Thread.Sleep(3000);
+                //Thread.Sleep(3000);
                 SplashScreen.CloseSplashScreen();
                 this.Activate();
 

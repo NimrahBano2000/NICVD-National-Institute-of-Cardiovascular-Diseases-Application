@@ -14,7 +14,7 @@ using Utilities;
 
 namespace HRMS.Transactions
 {
-       public partial class frmMaternityLeavesTable : FormExtention
+    public partial class frmMaternityLeavesTable : FormExtention
     {
         LeavesDB leavedb = new LeavesDB();
         public static string lastLeaveType = "";
@@ -41,7 +41,7 @@ namespace HRMS.Transactions
             lastLeaveType = dataGridView1.Rows[0].Cells[1].Value.ToString();
             HRUserlast = dataGridView1.Rows[0].Cells[5].Value.ToString().Trim();
             lastLeaveEndDate = Convert.ToDateTime(dataGridView1.Rows[0].Cells[3].Value);
-            
+
             if (dataGridView1.RowCount > 1)
             {
                 secondlastLeaveType = dataGridView1.Rows[1].Cells[1].Value.ToString();
